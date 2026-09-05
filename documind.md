@@ -1,0 +1,226 @@
+# DocuMind — Asistente Documental Inteligente
+ 
+**Extracción estructurada sobre tickets de soporte · Proyecto FullStack · Empresa colaboradora: 4i Intelligent Insights · NLP aplicado sin desarrollo web**
+ 
+`⏱ 4 semanas` · `👥 3 personas` · `🐍 Python 3.11+` · `🖥 Inferencia local (Ollama)` · `🤖 Claude API como oráculo` · `📄 Salida estructurada` · `🚫 Sin web / sin API REST`
+ 
+> **Versión 2 — adaptada.** Este documento sustituye al enunciado original. El cambio principal es de arquitectura: el motor de producción pasa a ser un **modelo local servido con Ollama sobre hardware propio**, y Claude conserva un papel acotado de **oráculo de referencia**. El registro completo de cambios está al final.
+ 
+---
+ 
+## 🎯 Objetivo del proyecto
+ 
+Construir un pipeline de procesamiento de lenguaje natural que reciba **tickets de soporte técnico** sin estructura, los analice usando un LLM como motor de razonamiento, y devuelva información estructurada y verificable (JSON + informe legible).
+ 
+El proyecto no es una web ni una API REST: la IA es el núcleo funcional, no un asistente pegado a un CRUD.
+ 
+A esto se añade un segundo objetivo, propio de esta versión: **medir con criterio dónde un modelo local basta y dónde no**, comparándolo contra un modelo de referencia sobre el mismo dataset.
+ 
+## 🏢 Por qué encaja con 4i
+ 
+4i desarrolla sistemas conversacionales multimodales y soluciones NLP orientadas a fiabilidad, precisión y ausencia de sesgo. Este proyecto trabaja justo esa capa: extracción robusta de información con lenguaje natural, control de calidad de las salidas del modelo y despliegue sin dependencia de interfaz web.
+ 
+La arquitectura local refuerza el encaje en lugar de debilitarlo. En vez de consumir una API cerrada, el equipo asume la ingeniería completa: servir el modelo, forzar el esquema, detectar los fallos y **cuantificar la degradación frente a un modelo de referencia**. Eso es exactamente criterio de ingeniería sobre LLMs, no consumo de una API.
+ 
+---
+ 
+## Alcance funcional
+ 
+El sistema es una aplicación de línea de comandos / script orquestador que procesa un lote de tickets y produce resultados.
+ 
+**Dominio fijado: tickets de soporte técnico.** No se amplía a otros dominios durante las 4 semanas.
+ 
+### ✅ Incluido (núcleo)
+ 
+- Ingesta de documentos (`.txt`, `.pdf`) desde una carpeta.
+- Extracción de campos estructurados vía LLM local (entidades, resumen, categoría, prioridad, sentimiento…).
+- Mecanismo de **salida estructurada forzada** (JSON Schema o tool calling) con la fiabilidad como criterio de elección.
+- Validación de las salidas (esquema JSON, campos obligatorios).
+- Generación de informe final (JSON + resumen en texto/Markdown).
+- Batería de casos de prueba y evaluación de calidad.
+- **Servidor de inferencia local compartido** accesible por los tres integrantes.
+- **Comparativa local vs. modelo de referencia (Claude)** sobre una muestra del dataset.
+### 🚫 Fuera de alcance
+ 
+- Frontend web, Angular, HTML de interfaz.
+- API REST / endpoints / Spring Boot.
+- Base de datos relacional como protagonista (basta con ficheros o SQLite si acaso).
+- Autenticación de usuarios, despliegue en producción, Docker complejo.
+- Fine-tuning o entrenamiento de modelos propios.
+- Cuantización propia de modelos: se usan cuantizaciones publicadas.
+---
+ 
+## Infraestructura
+ 
+Dos nodos de inferencia, ambos administrados por **Daniel**.
+ 
+| Nodo | Hardware | SO / backend | Papel |
+|---|---|---|---|
+| **Servidor principal** | Ryzen 7 5800X3D · 32 GB DDR4 · **RX 7900XTX 24 GB** | Linux · ROCm | Servidor Ollama del equipo. Corridas del lote completo y de las métricas oficiales. |
+| **Nodo secundario** | MacBook (Apple Silicon, M2 Max) | macOS · MLX/llama.cpp | Iteración de Daniel y respaldo si el principal cae. |
+ 
+**Acceso remoto: Tailscale.** Los tres integrantes acceden al servidor por la red privada. Ollama **no tiene autenticación integrada**, por lo que el puerto 11434 no se expone a internet bajo ninguna circunstancia.
+ 
+Configuración del servidor:
+ 
+```bash
+export OLLAMA_HOST=0.0.0.0          # escuchar en la interfaz de red, no solo localhost
+export OLLAMA_NUM_PARALLEL=3        # una petición simultánea por integrante
+export OLLAMA_MAX_LOADED_MODELS=1   # un solo modelo cargado: clave para la consistencia
+export OLLAMA_KEEP_ALIVE=30m        # evita recargar el modelo entre peticiones
+```
+ 
+### ⚠️ Dos advertencias que condicionan las métricas
+ 
+1. **Mismo modelo y misma cuantización en ambos nodos.** Si un integrante mide con 14B y otro con 32B, la tabla de resultados estará midiendo hardware y modelos distintos, no calidad del pipeline.
+2. **Los dos nodos usan backends distintos** (MLX/llama.cpp vs. ROCm/HIP). La misma cuantización puede dar salidas ligeramente diferentes por precisión numérica. Toda métrica publicada debe indicar en qué nodo se generó; por defecto, las oficiales se generan en el servidor AMD.
+---
+ 
+## Stack técnico
+ 
+| Área | Herramienta | Notas |
+|---|---|---|
+| Lenguaje | Python 3.11+ | Sin frameworks web. Script + módulos. |
+| Servidor de inferencia | **Ollama** | Servido sobre ROCm en Linux. Endpoint por variable de entorno, nunca hardcodeado. |
+| Modelo | **Qwen2.5-14B-Instruct Q4** *o* **Qwen2.5-32B-Instruct Q4** | **Sin decidir: se comparan en la Semana 1.** Ver criterios abajo. |
+| Salida estructurada | JSON Schema (`format` de Ollama) o tool calling | Se elige el que dé mayor tasa de JSON válido; la decisión se documenta y justifica. |
+| Modelo de referencia | Claude API (Sonnet) | Solo ground truth y validación cruzada. No es motor de producción. |
+| Red | Tailscale | Acceso privado entre los tres equipos. |
+| Lectura PDF | `pdfplumber` / `pypdf` | Extracción de texto de los documentos de entrada. |
+| Validación | `pydantic` v2 | Garantizar que la salida cumple el esquema. |
+| Informe | Markdown → PDF (opcional) | Salida legible además del JSON. |
+| Entorno | VS Code + venv | IDE universal del curso. |
+ 
+### Criterio de elección del modelo (decisión al cierre de la Semana 1)
+ 
+Sobre los mismos 3 tickets y el mismo prompt, se mide:
+ 
+- **Tasa de JSON válido a la primera** (sin reintento ni reparación) — criterio dominante.
+- **Precisión aparente** de los campos frente al resultado esperado escrito a mano.
+- **Velocidad** (tokens/s y tiempo por documento) — importa porque determina cuántas iteraciones caben en 4 semanas.
+Si 14B alcanza una fiabilidad suficiente, se elige 14B: la velocidad de iteración vale más que un margen pequeño de precisión.
+ 
+---
+ 
+## Reparto de roles
+ 
+> **⚠️ Diseño pensado para nivelar el equipo.** El reparto aísla el núcleo crítico (integración LLM + salida estructurada) del trabajo periférico de alto valor y baja dependencia. Así el integrante de menor nivel aporta trabajo real y visible sin ser cuello de botella.
+ 
+| Rol | Persona | Responsabilidad principal | Tareas |
+|---|---|---|---|
+| **A** — Integración LLM e infraestructura | **Daniel** | Núcleo: servidor de inferencia, cliente, salida estructurada, esquema. | Levantar Ollama+ROCm y exponerlo por Tailscale, benchmark de modelos, diseño del schema, llamadas al modelo, manejo de errores y reintentos, parseo y reparación de respuesta. |
+| **B** — Pipeline y datos | **Ángela** | Ingesta, orquestación del lote, validación y generación de informe. | Lectura de carpeta, extracción de texto de PDFs, recorrido del lote, validación pydantic, informe final. |
+| **C** — Prompts, pruebas y documentación | **Antonio** | Calidad del sistema y entregables de comunicación. | Dataset de tickets, diseño y ajuste de prompts, ground truth revisado a mano, casos de validación, medición de aciertos, README y guion de la demo. |
+ 
+### 💡 Sobre el rol C
+ 
+Es un rol ideal para aprender mucho sin bloquear a nadie: preparar los tickets de ejemplo, probar variantes de prompt y documentar cuáles funcionan mejor, y montar la demo. Aprende prompting real, criterio sobre LLMs y comunicación técnica. A medida que avance, puede asumir parte de la validación (rol B) en pareja.
+ 
+En esta versión el rol C gana peso: es quien **produce la tabla comparativa local vs. Claude**, que es uno de los resultados más presentables del proyecto ante 4i.
+ 
+### ⚠️ Riesgo de reparto a vigilar
+ 
+Daniel concentra la integración LLM **y** la administración de los dos nodos. Es un punto único de fallo: si su semana se complica, el equipo entero se queda sin servidor. Mitigación mínima: dejar documentado el procedimiento de arranque del servidor en la Semana 1 (no en la 4) y que Ángela lo haya ejecutado al menos una vez.
+ 
+---
+ 
+## Planificación por semanas
+ 
+### Semana 1 · Arranque, infraestructura y prueba de concepto
+ 
+- **Todos** — Definir los campos a extraer del ticket. Pocos y bien elegidos: 6-8 como máximo.
+- **Daniel (A)** — Instalar Linux + ROCm en el equipo AMD, levantar Ollama en modo servidor, exponerlo por Tailscale y **verificar que responde desde los equipos de Ángela y Antonio**.
+- **Daniel (A)** — Benchmark 14B vs 32B sobre 3 tickets. **Decisión de modelo antes de cerrar la semana.**
+- **Daniel (A)** — Primera llamada al modelo local que devuelva JSON válido conforme al esquema para un ticket.
+- **Ángela (B)** — Lectura de un documento desde disco (`.txt` y `.pdf`).
+- **Antonio (C)** — Reunir 8-10 tickets de ejemplo. Escribir **a mano** el resultado esperado de 2 de ellos.
+> 🎯 **Hito:** procesar 1 ticket de principio a fin contra el servidor local, con el modelo ya elegido.
+>
+> ⏱ **Reservad medio día extra** para el setup de ROCm. Si va bien son 1-2 horas; si hay fricción de drivers puede comerse una jornada. Hacerlo el primer día, no la víspera del hito.
+ 
+### Semana 2 · Pipeline en lote
+ 
+- **Ángela (B)** — Recorrer una carpeta completa y procesar todos los tickets.
+- **Daniel (A)** — Manejo de errores, reintentos y reparación de JSON malformado. Con modelo local esta capa es más gruesa que con una API comercial: presupuestad tiempo real para ella.
+- **Antonio (C)** — Ajuste de prompts para mejorar precisión; ampliar el dataset a 20-30 tickets.
+- **Antonio (C)** — Generar con Claude un **primer borrador del ground truth** del dataset y **revisarlo y corregirlo a mano**. El borrador automático no es la referencia: la referencia es la versión revisada por una persona.
+> 🎯 **Hito:** lote completo procesado y JSON guardados + dataset con ground truth revisado.
+ 
+### Semana 3 · Validación y calidad
+ 
+- **Ángela (B)** — Validación con pydantic; descartar y registrar salidas inválidas.
+- **Antonio (C)** — Batería de casos de prueba con resultado esperado; medir % de aciertos **por campo**.
+- **Antonio (C)** — Pasar por Claude la misma muestra y construir la **tabla comparativa local vs. referencia**.
+- **Daniel (A)** — Refinar schema y prompt según los fallos detectados; si la vía elegida de salida estructurada no rinde, probar la alternativa.
+> 🎯 **Hito:** métrica de calidad sobre el dataset (precisión por campo, tasa de JSON inválido, tiempo por documento) **y** tabla local vs. referencia.
+ 
+### Semana 4 · Informe, documentación y demo
+ 
+- **Ángela (B)** — Generación del informe final (JSON + resumen legible).
+- **Antonio (C)** — README completo, guion y ensayo de la demo.
+- **Daniel (A)** — Limpieza de código, revisión final, pruebas de robustez. Verificar que el pipeline arranca en una máquina limpia siguiendo solo el README.
+- **Todos** — Redactar la **sección de decisión de arquitectura** del README: por qué local, dónde se apoya en Claude, y qué dice la comparativa.
+> 🎯 **Hito:** demo en vivo procesando tickets nuevos ante 4i.
+ 
+---
+ 
+## Entregables
+ 
+| # | Entregable | Formato |
+|---|---|---|
+| 1 | Repositorio con el pipeline funcional | Git (código Python + requirements.txt) |
+| 2 | Dataset de tickets de prueba **con ground truth revisado a mano** | Carpeta con ejemplos + fichero de resultados esperados |
+| 3 | Salidas generadas (JSON + informe) | Ficheros de ejemplo |
+| 4 | Batería de pruebas y métrica de calidad | Script + tabla de resultados |
+| 5 | **Tabla comparativa: modelo local vs. modelo de referencia** | Tabla con precisión por campo, tasa de JSON inválido y tiempo por documento |
+| 6 | Documentación técnica | `README.md`: instalación, uso, **decisión de arquitectura** y **guía de reproducción del entorno** (Ollama + ROCm + Tailscale) |
+| 7 | Demo en vivo | Presentación ~10 min ante 4i |
+ 
+---
+ 
+## Criterios de evaluación
+ 
+### Técnico (60%)
+ 
+- Salida estructurada fiable, con la vía elegida justificada.
+- Robustez del pipeline (errores, casos límite, reintentos, reparación de JSON).
+- Validación real de las salidas.
+- **Infraestructura de inferencia reproducible**: que otra persona pueda levantarla siguiendo la documentación.
+- Calidad y organización del código.
+### Producto y comunicación (40%)
+ 
+- Métrica de calidad presentada con criterio.
+- **Lectura honesta de la comparativa local vs. referencia**: dónde el modelo local basta y dónde no, dicho con datos.
+- Claridad de la documentación.
+- Demo convincente ante la empresa.
+- Reparto equilibrado y aportación de todos.
+---
+ 
+## 🧭 Consejo para el equipo
+ 
+Empezad por lo pequeño: un solo ticket de principio a fin en la Semana 1. La tentación es diseñar un esquema enorme; es preferible **pocos campos bien extraídos y verificados** que muchos campos poco fiables. La fiabilidad de la salida es exactamente lo que valora una empresa como 4i.
+ 
+Y un añadido propio de esta versión: **no escondáis la degradación del modelo local, medidla**. Un informe que dice "en categoría acertamos el 94%, en prioridad el 71%, y aquí está por qué" vale más ante 4i que uno que afirma que todo funciona.
+ 
+---
+ 
+## 📋 Registro de cambios respecto al enunciado original
+ 
+| Área | Original | Versión 2 |
+|---|---|---|
+| Motor LLM | Claude API (tool use) como motor de producción | Modelo local vía Ollama; Claude acotado a oráculo de referencia y borrador de ground truth |
+| Dominio | A elegir entre tickets o actas | **Fijado: tickets de soporte técnico** |
+| Infraestructura | No contemplada | Dos nodos (7900XTX/Linux/ROCm como principal, Mac como secundario), acceso por Tailscale |
+| Salida estructurada | "Tool use / function calling" | Tool use **o** JSON Schema, eligiendo el más fiable con el modelo local y justificando la decisión |
+| Semana 1 | Primera llamada a Claude + lectura de fichero | Se añade el montaje del servidor y el **benchmark 14B vs 32B con decisión de modelo** |
+| Semana 2 | Ajuste de prompts y ampliación del dataset | Se añade la generación y **revisión manual** del ground truth |
+| Semana 3 | % de aciertos | Se añade la **comparativa local vs. referencia** como tabla propia |
+| Entregables | 6 | 7 — se añade la tabla comparativa; el README incorpora decisión de arquitectura y guía de entorno |
+| Evaluación | 60/40 | Mismos pesos; se añade "infraestructura reproducible" (técnico) y "lectura honesta de la comparativa" (producto) |
+| Fuera de alcance | — | Se añade explícitamente la cuantización propia de modelos |
+ 
+**Decisiones aún abiertas al cierre de este documento:** modelo definitivo (14B vs 32B, fin de Semana 1), campos exactos del esquema, vía de salida estructurada, y tamaño de la muestra para la comparativa.
+ 
+---
+ 
+*Proyecto FullStack · Empresa colaboradora: 4i Intelligent Insights · Documento de enunciado adaptado — versión 2*
