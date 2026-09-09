@@ -1,0 +1,65 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TicketExtraido",
+  "description": "Esquema de extracción estructurada para tickets de soporte técnico — DocuMind",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "resumen",
+    "categoria",
+    "prioridad",
+    "producto",
+    "accion",
+    "sentimiento",
+    "meta"
+  ],
+  "properties": {
+    "resumen": {
+      "type": "string",
+      "description": "Síntesis en lenguaje natural (1-2 frases) del problema descrito en el ticket."
+    },
+    "categoria": {
+      "type": "string",
+      "enum": ["acceso", "hardware", "software", "conexion", "facturacion", "consulta", "otros"],
+      "description": "Tipo de incidencia según lista cerrada."
+    },
+    "prioridad": {
+      "type": "string",
+      "enum": ["baja", "media", "alta", "critica"],
+      "description": "Impacto + urgencia inferidos del ticket. No confundir con el tono emocional."
+    },
+    "producto": {
+      "type": "string",
+      "description": "Sistema, aplicación o dispositivo afectado según la descripción del ticket."
+    },
+    "accion": {
+      "type": "string",
+      "description": "Acción concreta requerida por el equipo de soporte, expresada con un verbo. No debe repetir el síntoma."
+    },
+    "sentimiento": {
+      "type": "string",
+      "enum": ["positivo", "neutro", "frustrado", "hostil"],
+      "description": "Tono emocional con el que el usuario describe la incidencia."
+    },
+    "meta": {
+      "type": "object",
+      "description": "Campos de depuración para diagnóstico del pipeline. No forman parte de la información de negocio del ticket.",
+      "additionalProperties": false,
+      "required": ["evidencia", "omitidos"],
+      "properties": {
+        "evidencia": {
+          "type": "string",
+          "description": "Fragmento literal del ticket original que respalda categoria/prioridad/accion. Debe ser texto copiado, no parafraseado."
+        },
+        "omitidos": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": ["resumen", "categoria", "prioridad", "producto", "accion", "sentimiento"]
+          },
+          "description": "Nombres de los campos de negocio para los que el ticket no daba información suficiente y el valor devuelto es una aproximación, no un dato firme."
+        }
+      }
+    }
+  }
+}
