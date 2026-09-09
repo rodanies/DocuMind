@@ -1,0 +1,10 @@
+Asunto: No me llegan las notificaciones por correo
+
+Buenas tardes,
+
+Desde hace aproximadamente una semana he dejado de recibir las notificaciones por correo electrónico cuando alguien comenta en mis proyectos. He revisado la carpeta de spam y no está ahí. También he comprobado la configuración de notificaciones en mi perfil y todo parece estar activado correctamente.
+
+Esto me está haciendo perder actualizaciones importantes del equipo. ¿Podríais revisar si hay algún problema en vuestro sistema de envío de correos, o si es algo de mi cuenta en particular?
+
+Gracias,
+David Ortiz

@@ -1,0 +1,10 @@
+Asunto: No puedo acceder a mi cuenta desde ayer
+
+Buenas,
+
+Desde ayer por la tarde no consigo iniciar sesión en la plataforma. Cuando introduzco mi usuario y contraseña me sale un mensaje de "error de autenticación" aunque estoy seguro de que los datos son correctos, porque los tengo guardados en el gestor de contraseñas.
+
+He probado a reiniciar el router y a usar otro navegador (Chrome y Firefox) y el problema persiste. Necesito entrar hoy mismo porque tengo que enviar un informe a un cliente y todo está en la plataforma.
+
+Un saludo,
+Marta G.

@@ -1,0 +1,12 @@
+Asunto: Error al exportar informes en PDF
+
+Hola,
+
+Cuando intento exportar cualquier informe a PDF desde el panel de analíticas, el archivo se descarga pero aparece en blanco, sin contenido. Antes funcionaba sin problema, empezó a fallar hace un par de días, creo que después de la última actualización.
+
+Lo he probado con varios informes distintos y pasa siempre lo mismo. La exportación a Excel sí funciona bien, el problema es solo con el PDF.
+
+Necesitaría que se solucionara pronto porque tengo que enviar estos informes a mi equipo cada semana.
+
+Saludos,
+Carlos Vega

@@ -1,0 +1,10 @@
+Asunto: URGENTE - Caída total del servicio en producción
+
+Esto es inaceptable. Llevamos más de 40 minutos con el servicio completamente caído en producción. Todos nuestros clientes están viendo un error 500 en la web y no podemos procesar ningún pedido.
+
+Ya es la TERCERA vez este mes que pasa esto. Necesito una solución YA o vamos a tener que plantearnos seriamente cambiar de proveedor. Estamos perdiendo dinero cada minuto que esto sigue así.
+
+Adjunto capturas de pantalla del error. Contactad conmigo por teléfono en cuanto veáis esto, es prioritario.
+
+Roberto Fernández
+Director de Operaciones

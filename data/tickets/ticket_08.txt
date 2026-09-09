@@ -1,0 +1,12 @@
+Asunto: Consulta sobre integración con Slack
+
+Hola equipo,
+
+Estamos valorando contratar el plan Business y queríamos saber si la integración con Slack permite recibir notificaciones en canales específicos, o solo en mensajes directos. También nos gustaría saber si hay límite de usuarios para esa integración.
+
+Somos un equipo de unas 25 personas y esto sería un factor importante para decidirnos.
+
+Quedo a la espera de vuestra respuesta.
+
+Un saludo,
+Equipo de Producto - Nébula Studios
