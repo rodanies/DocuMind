@@ -1,0 +1,13 @@
+{
+ "resumen": "El cliente pregunta a qué corresponde un cargo adicional de 15 € que no reconoce en su última factura, además de la cuota mensual de 29 €. Quiere entenderlo antes de que se cargue en su tarjeta a final de mes",
+ "categoria": "facturacion",
+ "prioridad": "baja",
+ "producto": "servicio de facturación",
+ "accion": "revisar la facturación y explicar al cliente",
+ "sentimiento": "neutro",
+ "meta":{
+    "evidencia":"Veo un cargo de 15€ adicionales que no reconozco, aparte de la cuota mensual habitual de 29€",
+    "omitidos":[]
+ }
+
+}

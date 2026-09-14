@@ -1,0 +1,12 @@
+{
+ "resumen" :"La exportación de informes a PDF desde el panel de analíticas genera archivos en blanco desde hace un par de días, al parecer tras la última actualización; la exportación a Excel funciona. El usuario necesita resolverlo pronto porque envía estos informes a su equipo cada semana",
+ "categoria": "software",
+ "prioridad": "media",
+ "producto": "exportación PDF",
+ "accion": "Investigar por qué los documentos de PDF salen vacíos y solucionar el problema",
+ "sentimiento": "neutro",
+ "meta":{
+    "evidencia":"el archivo se descarga pero aparece en blanco, sin contenido",
+    "omitidos":[]
+ }
+}

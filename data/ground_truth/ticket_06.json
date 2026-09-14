@@ -1,0 +1,12 @@
+{
+ "resumen": "El cliente agradece la atención recibida por chat: Ana resolvió en diez minutos un problema de sincronización de archivos y le explicó la causa. Indica que seguirá siendo cliente",
+ "categoria": "otros",
+ "prioridad": "baja",
+ "producto": "sincronización de archivos",
+ "accion": "agradecer a Ana",
+ "sentimiento": "positivo",
+ "meta":{
+    "evidencia":"en diez minutos me lo resolvió y además me explicó por qué pasaba para que no volviera a ocurrir",
+    "omitidos":[]
+ }
+}

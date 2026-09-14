@@ -1,0 +1,12 @@
+{
+   "resumen": "La aplicación se cierra sola cada pocos minutos desde hace dos días, sobre todo al subir una foto o un documento, con pérdida del trabajo en curso. Ocurre en un iPhone 13 con iOS y app actualizados y persiste tras reinstalar",
+   "categoria": "software",
+   "prioridad": "alta",
+   "producto": "app móvil",
+   "accion": "diagnosticar el cierre inesperado de la app al subir archivos multimedia",
+   "sentimiento": "frustrado",
+   "meta": {
+      "evidencia": "la aplicación cerrándose sola cada pocos minutos, sobre todo cuando intento subir una foto o un documento",
+      "omitidos": []
+   }
+}

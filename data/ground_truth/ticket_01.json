@@ -1,0 +1,12 @@
+{
+   "categoria": "acceso",
+   "resumen": "El usuario no puede iniciar sesión en la plataforma desde ayer: recibe un error de autenticación con credenciales correctas, aun tras reiniciar el router y cambiar de navegador. Necesita acceder hoy para enviar un informe a un cliente",
+   "prioridad": "alta",
+   "producto": "inicio de sesión",
+   "accion": "investigar la cuenta",
+   "sentimiento": "neutro",
+   "meta": {
+      "evidencia": "\"error de autenticación\" aunque estoy seguro de que los datos son correctos",
+      "omitidos": []
+   }
+}

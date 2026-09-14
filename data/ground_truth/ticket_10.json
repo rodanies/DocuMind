@@ -1,0 +1,12 @@
+{
+   "resumen": "El usuario pregunta dónde cambiar el idioma de la interfaz, que está en inglés, a español; no encuentra la opción en los ajustes generales",
+   "categoria": "consulta",
+   "prioridad": "baja",
+   "producto": "idioma de la interfaz",
+   "accion": "indicar dónde se cambia el idioma de la app",
+   "sentimiento": "neutro",
+   "meta": {
+      "evidencia": "¿dónde puedo cambiar el idioma de la interfaz? Actualmente está en inglés y me gustaría cambiarlo a español",
+      "omitidos": []
+   }
+}

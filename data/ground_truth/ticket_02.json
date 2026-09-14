@@ -1,0 +1,12 @@
+{
+   "categoria": "otros",
+   "resumen": "El usuario sugiere añadir un modo oscuro a la aplicación móvil porque la pantalla blanca cansa la vista al usarla de noche. Aclara que no es urgente y que la app funciona bien",
+   "prioridad": "baja",
+   "producto": "app móvil",
+   "accion": "estudiar la sugerencia del modo oscuro de la app",
+   "sentimiento": "positivo",
+   "meta": {
+      "evidencia": "sería genial si añadierais un modo oscuro a la aplicación móvil",
+      "omitidos": []
+   }
+}

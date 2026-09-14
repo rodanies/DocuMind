@@ -1,0 +1,12 @@
+{
+  "resumen": "El usuario dejó de recibir hace aproximadamente una semana las notificaciones por correo cuando comentan en sus proyectos; no están en spam y la configuración parece correcta. Pide revisar si el fallo está en el sistema de envío o en su cuenta, porque pierde actualizaciones importantes del equipo",
+  "categoria": "software",
+  "prioridad": "media",
+  "producto": "notificaciones correo electrónico",
+  "accion": "revisar problemas en nuestro sistema de correo electrónico y cuenta del cliente",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "he dejado de recibir las notificaciones por correo electrónico cuando alguien comenta en mis proyectos",
+    "omitidos": []
+  }
+}

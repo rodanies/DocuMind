@@ -1,0 +1,12 @@
+{
+   "resumen": "Un equipo de unas 25 personas, que valora contratar el plan Business, pregunta si la integración con Slack permite notificaciones en canales específicos o solo en mensajes directos, y si hay límite de usuarios. Es un factor importante para decidirse",
+   "categoria": "consulta",
+   "prioridad": "baja",
+   "producto": "integración Slack",
+   "accion": "informar de los canales a los que pueden llegar los mensajes y los límites del plan",
+   "sentimiento": "neutro",
+   "meta": {
+      "evidencia": "queríamos saber si la integración con Slack permite recibir notificaciones en canales específicos, o solo en mensajes directos",
+      "omitidos": []
+   }
+}
