@@ -1,0 +1,36 @@
+{
+  "ticket": "data/tickets/ticket_05.txt",
+  "modo": "tools",
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://100.83.230.55:11434",
+  "datos": {
+    "resumen": "El usuario reporta que los informes exportados a PDF desde el panel de analíticas aparecen en blanco. El problema comenzó hace dos días y afecta a varios informes. Se requiere una solución rápida.",
+    "categoria": "software",
+    "prioridad": "alta",
+    "producto": "exportación PDF",
+    "accion": "investigar el comportamiento de la exportación a PDF desde el panel de analíticas",
+    "sentimiento": "neutro",
+    "meta": {
+      "evidencia": "Cuando intento exportar cualquier informe a PDF desde el panel de analíticas, el archivo se descarga pero aparece en blanco, sin contenido.",
+      "omitidos": []
+    }
+  },
+  "crudo": "{\"resumen\": \"El usuario reporta que los informes exportados a PDF desde el panel de analíticas aparecen en blanco. El problema comenzó hace dos días y afecta a varios informes. Se requiere una solución rápida.\", \"categoria\": \"software\", \"prioridad\": \"alta\", \"producto\": \"exportación PDF\", \"accion\": \"investigar el comportamiento de la exportación a PDF desde el panel de analíticas\", \"sentimiento\": \"neutro\", \"meta\": {\"evidencia\": \"Cuando intento exportar cualquier informe a PDF desde el panel de analíticas, el archivo se descarga pero aparece en blanco, sin contenido.\", \"omitidos\": []}}",
+  "json_valido": true,
+  "errores_esquema": [],
+  "evidencia_literal": true,
+  "metricas": {
+    "tiempo_pared_s": 3.421,
+    "tiempo_total_s": 3.408,
+    "carga_modelo_s": 0.002,
+    "tokens_prompt": 2928,
+    "tokens_salida": 168,
+    "tokens_por_s": 67.36
+  },
+  "conforme": true,
+  "opciones_generacion": {
+    "temperature": 0,
+    "seed": 42,
+    "num_ctx": 8192
+  }
+}
