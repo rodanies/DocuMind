@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "TicketExtraido",
-  "description": "Esquema de extracción estructurada para tickets de soporte técnico — DocuMind",
+  "description": "Extracción estructurada de un ticket de soporte técnico — DocuMind. Todos los valores se deducen exclusivamente del texto del ticket; no se inventan datos que no aparezcan en él.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -16,48 +16,76 @@
   "properties": {
     "resumen": {
       "type": "string",
-      "description": "Síntesis en lenguaje natural (1-2 frases) del problema descrito en el ticket."
+      "description": "Síntesis del ticket en 1-2 frases, en tercera persona y con redacción propia (no copiar frases del ticket). Recoge qué ocurre o qué se solicita y, si el ticket lo menciona, el dato que más condiciona la gestión: plazo, alcance o impacto. Sin saludos, firmas ni valoraciones propias."
     },
     "categoria": {
       "type": "string",
-      "enum": ["acceso", "hardware", "software", "conexion", "facturacion", "consulta", "otros"],
-      "description": "Tipo de incidencia según lista cerrada."
+      "enum": [
+        "acceso",
+        "hardware",
+        "software",
+        "conexion",
+        "facturacion",
+        "consulta",
+        "otros"
+      ],
+      "description": "Área a la que pertenece el ticket. Se clasifica por el tema, no por la forma del mensaje: una pregunta sobre un cobro es 'facturacion', no 'consulta'. Criterios — acceso: inicio de sesión, contraseñas, autenticación, permisos o bloqueo de cuenta. hardware: fallo de un dispositivo físico o periférico, no de la aplicación que se ejecuta en él. software: una funcionalidad de la aplicación o del servicio no se comporta como debe (errores, cierres inesperados, resultados incorrectos, procesos automáticos que no se ejecutan) o el servicio está caído. conexion: problemas de conectividad de red entre el usuario y el servicio (sin conexión, VPN, cortes de red) cuando el servicio en sí funciona. facturacion: cargos, facturas, cobros, precios o métodos de pago. consulta: dudas sobre cómo usar el producto o sobre sus funciones y planes, sin reportar ningún fallo. otros: el ticket se puede clasificar pero no encaja en ninguna categoría anterior (sugerencias de mejora, agradecimientos, felicitaciones). No usar 'otros' por falta de información: eso se indica en meta.omitidos."
     },
     "prioridad": {
       "type": "string",
-      "enum": ["baja", "media", "alta", "critica"],
-      "description": "Impacto + urgencia inferidos del ticket. No confundir con el tono emocional."
+      "enum": [
+        "baja",
+        "media",
+        "alta",
+        "critica"
+      ],
+      "description": "Urgencia de gestión según el impacto y el alcance descritos, nunca según el tono: un mensaje enfadado no sube la prioridad y uno cortés con impacto grave no la baja. Criterios — critica: servicio caído o inutilizable en producción o para muchos usuarios, con impacto de negocio en curso. alta: el usuario no puede hacer su trabajo, o una función esencial falla de forma continua sin alternativa, o hay un plazo inmediato. media: fallo real con impacto parcial: existe una alternativa, afecta a una función secundaria o no bloquea el trabajo. baja: dudas, sugerencias, agradecimientos o incidencias sin impacto ni urgencia."
     },
     "producto": {
       "type": "string",
-      "description": "Sistema, aplicación o dispositivo afectado según la descripción del ticket."
+      "description": "Componente concreto afectado o sobre el que se pregunta, tan específico como permita el texto: la función o el módulo antes que la aplicación entera (p. ej. 'filtros de búsqueda' mejor que 'aplicación web'). Nombre breve, de 2 a 5 palabras, sin describir el fallo ni la acción."
     },
     "accion": {
       "type": "string",
-      "description": "Acción concreta requerida por el equipo de soporte, expresada con un verbo. No debe repetir el síntoma."
+      "description": "Siguiente paso concreto que debe dar el equipo de soporte, redactado como verbo en infinitivo seguido de su objeto (p. ej. 'revisar los permisos del usuario en el proyecto'); un verbo suelto no es válido. Describe qué hacer, no el síntoma. Si el ticket no requiere intervención técnica (sugerencia, agradecimiento), indicar igualmente la gestión que corresponde. Nunca valores vacíos o de relleno como 'N/A' o 'ninguna'."
     },
     "sentimiento": {
       "type": "string",
-      "enum": ["positivo", "neutro", "frustrado", "hostil"],
-      "description": "Tono emocional con el que el usuario describe la incidencia."
+      "enum": [
+        "positivo",
+        "neutro",
+        "frustrado",
+        "hostil"
+      ],
+      "description": "Tono emocional del mensaje, independiente de la prioridad. Criterios — positivo: expresa agradecimiento, satisfacción o una valoración favorable. neutro: tono informativo o cortés; mencionar el impacto, pedir rapidez o describir consecuencias no basta por sí solo para dejar de ser neutro. frustrado: expresa malestar de forma explícita (queja, hartazgo, decepción) sin atacar ni amenazar. hostil: lenguaje agresivo, reproches, exigencias en tono de ultimátum o amenazas (p. ej. de cancelar el servicio)."
     },
     "meta": {
       "type": "object",
-      "description": "Campos de depuración para diagnóstico del pipeline. No forman parte de la información de negocio del ticket.",
+      "description": "Datos de depuración del pipeline. No son información de negocio del ticket y no se puntúan como extracción.",
       "additionalProperties": false,
-      "required": ["evidencia", "omitidos"],
+      "required": [
+        "evidencia",
+        "omitidos"
+      ],
       "properties": {
         "evidencia": {
           "type": "string",
-          "description": "Fragmento literal del ticket original que respalda categoria/prioridad/accion. Debe ser texto copiado, no parafraseado."
+          "description": "Fragmento copiado literalmente del ticket, carácter a carácter (misma ortografía, tildes y signos), que justifica la categoria, la prioridad y la accion. Una o dos frases consecutivas del texto original: no parafrasear, no resumir, no unir fragmentos separados y no copiar el ticket entero. Si el fragmento contiene comillas dobles se conservan, escapadas según JSON, sin cambiarlas por comillas simples."
         },
         "omitidos": {
           "type": "array",
           "items": {
             "type": "string",
-            "enum": ["resumen", "categoria", "prioridad", "producto", "accion", "sentimiento"]
+            "enum": [
+              "resumen",
+              "categoria",
+              "prioridad",
+              "producto",
+              "accion",
+              "sentimiento"
+            ]
           },
-          "description": "Nombres de los campos de negocio para los que el ticket no daba información suficiente y el valor devuelto es una aproximación, no un dato firme."
+          "description": "Campos de negocio cuyo valor es una aproximación porque el ticket no aporta información suficiente para determinarlo. Lista vacía si todos los valores se apoyan en el texto. No incluir un campo porque el ticket no requiera intervención técnica o porque su categoría sea 'otros': eso no es falta de información."
         }
       }
     }

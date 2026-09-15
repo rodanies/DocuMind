@@ -1,0 +1,983 @@
+{
+  "resumen": {
+    "modelo": "qwen2.5:32b-instruct-q4_K_M",
+    "nodo": "amd",
+    "host": "http://100.83.230.55:11434",
+    "inicio": "2026-09-15T20:21:18+00:00",
+    "opciones": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 1024
+    },
+    "timeout_s": 300,
+    "schema_sha": "0606884c16a1",
+    "tickets": [
+      "ticket_01",
+      "ticket_02",
+      "ticket_03",
+      "ticket_04",
+      "ticket_05",
+      "ticket_06",
+      "ticket_07",
+      "ticket_08",
+      "ticket_09",
+      "ticket_10"
+    ],
+    "spill_ignorado": false,
+    "entorno": {
+      "ollama_version": "0.34.1",
+      "prompt_tokens_ticket_mas_largo": 1745,
+      "digest": "9f13ba1299afea09d9a956fc6a85becc99115a6d596fae201a5487a03bdc4368",
+      "parameter_size": "32.8B",
+      "quantization_level": "Q4_K_M",
+      "size_bytes": 20686684814,
+      "size_vram_bytes": 20686684814,
+      "en_gpu_100": true
+    },
+    "llamadas_fallidas": 0,
+    "forzado": {
+      "n": 10,
+      "json_valido_a_la_primera": "10/10",
+      "tasa_json_valido": 1.0,
+      "fallos_por_tipo": {},
+      "tiempo_medio_s": 4.69,
+      "tiempo_max_s": 5.97,
+      "tokens_por_s_medio": 34.56,
+      "recargas_detectadas": 0,
+      "calidad": {
+        "evidencia_literal": "8/10",
+        "accion_una_palabra": "0/10",
+        "accion_relleno": "0/10"
+      },
+      "precision_enum": {
+        "categoria": 1.0,
+        "prioridad": 0.8,
+        "sentimiento": 0.7
+      },
+      "exact_match_texto_libre_orientativo": {
+        "resumen": 0.0,
+        "producto": 0.4,
+        "accion": 0.0
+      }
+    },
+    "libre": {
+      "n": 10,
+      "json_valido_a_la_primera": "10/10",
+      "tasa_json_valido": 1.0,
+      "fallos_por_tipo": {},
+      "tiempo_medio_s": 4.58,
+      "tiempo_max_s": 5.74,
+      "tokens_por_s_medio": 34.58,
+      "recargas_detectadas": 0,
+      "calidad": {
+        "evidencia_literal": "9/10",
+        "accion_una_palabra": "0/10",
+        "accion_relleno": "0/10"
+      },
+      "precision_enum": {
+        "categoria": 1.0,
+        "prioridad": 0.9,
+        "sentimiento": 0.7
+      },
+      "exact_match_texto_libre_orientativo": {
+        "resumen": 0.0,
+        "producto": 0.3,
+        "accion": 0.0
+      }
+    },
+    "fin": "2026-09-15T20:22:51+00:00"
+  },
+  "detalle": [
+    {
+      "ticket": "ticket_01",
+      "ground_truth_sha": "1797974391f4",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 4.4,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.26,
+        "eval_s": 4.11,
+        "tokens_generados": 142,
+        "tokens_por_s": 34.6,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "Marta no puede iniciar sesión en la plataforma desde ayer y necesita acceder hoy mismo para enviar un informe a un cliente.",
+          "categoria": "acceso",
+          "prioridad": "alta",
+          "producto": "inicio de sesión",
+          "accion": "revisar el acceso de la cuenta de Marta G.",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Desde ayer por la tarde no consigo iniciar sesión en la plataforma. ... Necesito entrar hoy mismo porque tengo que enviar un informe a un cliente",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": true,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": false,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 4.98,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.04,
+        "eval_s": 4.92,
+        "tokens_generados": 170,
+        "tokens_por_s": 34.6,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "Marta no puede iniciar sesión en la plataforma desde ayer y necesita acceder hoy mismo para enviar un informe a un cliente.",
+          "categoria": "acceso",
+          "prioridad": "alta",
+          "producto": "inició de sesión",
+          "accion": "revisar el error de autenticación del usuario",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Desde ayer por la tarde no consigo iniciar sesión en la plataforma. Cuando introduzco mi usuario y contraseña me sale un mensaje de \"error de autenticación\" aunque estoy seguro de que los datos son correctos, porque los tengo guardados en el gestor de contraseñas.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_02",
+      "ground_truth_sha": "44e6b0e1624b",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 4.02,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.21,
+        "eval_s": 3.78,
+        "tokens_generados": 131,
+        "tokens_por_s": 34.6,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario sugiere implementar un modo oscuro en la aplicación móvil para reducir el cansancio visual durante el uso nocturno.",
+          "categoria": "otros",
+          "prioridad": "baja",
+          "producto": "aplicación móvil",
+          "accion": "considerar la implementación de un modo oscuro",
+          "sentimiento": "positivo",
+          "meta": {
+            "evidencia": "Solo quería comentar que sería genial si añadierais un modo oscuro a la aplicación móvil.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 3.84,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.03,
+        "eval_s": 3.78,
+        "tokens_generados": 131,
+        "tokens_por_s": 34.7,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario sugiere implementar un modo oscuro en la aplicación móvil para reducir el cansancio visual durante el uso nocturno.",
+          "categoria": "otros",
+          "prioridad": "baja",
+          "producto": "aplicación móvil",
+          "accion": "considerar la implementación de un modo oscuro",
+          "sentimiento": "positivo",
+          "meta": {
+            "evidencia": "Solo quería comentar que sería genial si añadierais un modo oscuro a la aplicación móvil.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_03",
+      "ground_truth_sha": "5e7efff9db64",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 4.99,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.27,
+        "eval_s": 4.69,
+        "tokens_generados": 162,
+        "tokens_por_s": 34.5,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El servicio está caído en producción, causando la visualización de un error 500 para todos los clientes y la imposibilidad de procesar pedidos. Este es el tercer incidente este mes.",
+          "categoria": "software",
+          "prioridad": "critica",
+          "producto": "servicio web",
+          "accion": "restaurar el servicio web en producción",
+          "sentimiento": "hostil",
+          "meta": {
+            "evidencia": "Llevamos más de 40 minutos con el servicio completamente caído en producción. Todos nuestros clientes están viendo un error 500 en la web y no podemos procesar ningún pedido.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 4.73,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.04,
+        "eval_s": 4.66,
+        "tokens_generados": 161,
+        "tokens_por_s": 34.5,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El servicio está caído en producción, causando la visualización de un error 500 para todos los clientes y la imposibilidad de procesar pedidos. Esto ha ocurrido por tercer vez este mes.",
+          "categoria": "software",
+          "prioridad": "critica",
+          "producto": "servicio web",
+          "accion": "restaurar el servicio web",
+          "sentimiento": "hostil",
+          "meta": {
+            "evidencia": "Llevamos más de 40 minutos con el servicio completamente caído en producción. Todos nuestros clientes están viendo un error 500 en la web y no podemos procesar ningún pedido.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_04",
+      "ground_truth_sha": "bb0e96fbfb42",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 5.11,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.2,
+        "eval_s": 4.89,
+        "tokens_generados": 169,
+        "tokens_por_s": 34.6,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "Laura M. consulta sobre un cargo adicional de 15€ en su factura, buscando aclaración antes del próximo cobro.",
+          "categoria": "facturacion",
+          "prioridad": "baja",
+          "producto": "cargo adicional",
+          "accion": "explicar el concepto del cargo adicional en la factura",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Tengo una duda sobre mi última factura. Veo un cargo de 15€ adicionales que no reconozco, aparte de la cuota mensual habitual de 29€. ¿Podríais explicarme a qué corresponde ese cargo extra?",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 4.95,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.04,
+        "eval_s": 4.88,
+        "tokens_generados": 169,
+        "tokens_por_s": 34.6,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "Laura M. consulta sobre un cargo adicional de 15€ en su factura, buscando aclaración antes del próximo cobro.",
+          "categoria": "facturacion",
+          "prioridad": "baja",
+          "producto": "cargo adicional",
+          "accion": "explicar el concepto del cargo adicional en la factura",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Tengo una duda sobre mi última factura. Veo un cargo de 15€ adicionales que no reconozco, aparte de la cuota mensual habitual de 29€. ¿Podríais explicarme a qué corresponde ese cargo extra?",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_05",
+      "ground_truth_sha": "7a882b90f5ec",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 5.97,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.26,
+        "eval_s": 5.68,
+        "tokens_generados": 196,
+        "tokens_por_s": 34.5,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario no puede exportar informes a PDF desde el panel de analíticas, ya que los archivos descargados aparecen en blanco. El problema empezó después de la última actualización y afecta a todas las exportaciones a PDF.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "exportación a PDF",
+          "accion": "investigar el fallo en la exportación a PDF desde el panel de analíticas",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Cuando intento exportar cualquier informe a PDF desde el panel de analíticas, el archivo se descarga pero aparece en blanco, sin contenido. ... Necesitaría que se solucionara pronto porque tengo que enviar estos informes a mi equipo cada semana.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": false,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": false,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 5.74,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.04,
+        "eval_s": 5.68,
+        "tokens_generados": 196,
+        "tokens_por_s": 34.5,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario no puede exportar informes a PDF desde el panel de analíticas, ya que los archivos descargados aparecen en blanco. El problema empezó después de la última actualización y afecta a todas las exportaciones a PDF.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "exportación a PDF",
+          "accion": "investigar el fallo en la exportación a PDF desde el panel de analíticas",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Cuando intento exportar cualquier informe a PDF desde el panel de analíticas, el archivo se descarga pero aparece en blanco, sin contenido. ... Necesitaría que se solucionara pronto porque tengo que enviar estos informes a mi equipo cada semana.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": false,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": false,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_06",
+      "ground_truth_sha": "70e365dc52dd",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 4.04,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.26,
+        "eval_s": 3.76,
+        "tokens_generados": 130,
+        "tokens_por_s": 34.6,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario agradece la ayuda recibida para resolver un problema de sincronización de archivos.",
+          "categoria": "otros",
+          "prioridad": "baja",
+          "producto": "sincronización de archivos",
+          "accion": "archivar el mensaje de agradecimiento",
+          "sentimiento": "positivo",
+          "meta": {
+            "evidencia": "Solo quería escribir para agradecer a la persona que me atendió ayer por chat, creo que se llamaba Ana.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": true,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 3.81,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.04,
+        "eval_s": 3.75,
+        "tokens_generados": 130,
+        "tokens_por_s": 34.6,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario agradece la ayuda recibida para resolver un problema de sincronización de archivos.",
+          "categoria": "otros",
+          "prioridad": "baja",
+          "producto": "sincronización de archivos",
+          "accion": "archivar el mensaje de agradecimiento",
+          "sentimiento": "positivo",
+          "meta": {
+            "evidencia": "Solo quería escribir para agradecer a la persona que me atendió ayer por chat, creo que se llamaba Ana.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": true,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_07",
+      "ground_truth_sha": "7ae503ead37b",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 4.16,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.26,
+        "eval_s": 3.88,
+        "tokens_generados": 134,
+        "tokens_por_s": 34.6,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "David Ortiz no recibe notificaciones por correo electrónico cuando se comentan sus proyectos desde hace una semana, lo que le hace perder actualizaciones importantes.",
+          "categoria": "software",
+          "prioridad": "media",
+          "producto": "notificaciones por correo",
+          "accion": "revisar la configuración de notificaciones del usuario y el sistema de envío de correos",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Esto me está haciendo perder actualizaciones importantes del equipo.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 4.75,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.04,
+        "eval_s": 4.69,
+        "tokens_generados": 162,
+        "tokens_por_s": 34.5,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "David Ortiz no recibe notificaciones por correo electrónico cuando se comentan sus proyectos, lo que le hace perder actualizaciones importantes.",
+          "categoria": "software",
+          "prioridad": "media",
+          "producto": "notificaciones por correo",
+          "accion": "revisar la configuración de notificaciones del usuario y el sistema de envío de correos",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Esto me está haciendo perder actualizaciones importantes del equipo. ¿Podríais revisar si hay algún problema en vuestro sistema de envío de correos, o si es algo de mi cuenta en particular?",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_08",
+      "ground_truth_sha": "fa6bc279c2c9",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 5.42,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.21,
+        "eval_s": 5.18,
+        "tokens_generados": 179,
+        "tokens_por_s": 34.5,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El equipo de Nébula Studios pregunta sobre la integración de Slack en el plan Business, incluyendo detalles sobre notificaciones y límites de usuarios, lo cual es crucial para su decisión de contratación.",
+          "categoria": "consulta",
+          "prioridad": "media",
+          "producto": "integración Slack",
+          "accion": "responder preguntas sobre notificaciones y límites de usuarios",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Estamos valorando contratar el plan Business y queríamos saber si la integración con Slack permite recibir notificaciones en canales específicos, o solo en mensajes directos. También nos gustaría saber si hay límite de usuarios para esa integración.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": false,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": true,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 4.63,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.04,
+        "eval_s": 4.57,
+        "tokens_generados": 158,
+        "tokens_por_s": 34.6,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El equipo de Nébula Studios pregunta sobre la integración de Slack en el plan Business, incluyendo detalles sobre notificaciones y límites de usuarios.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "integración Slack",
+          "accion": "responder preguntas sobre notificaciones y límites de usuarios",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "queríamos saber si la integración con Slack permite recibir notificaciones en canales específicos, o solo en mensajes directos. También nos gustaría saber si hay límite de usuarios para esa integración.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": true,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_09",
+      "ground_truth_sha": "05859cfacf55",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 4.6,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.26,
+        "eval_s": 4.31,
+        "tokens_generados": 149,
+        "tokens_por_s": 34.5,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "La aplicación se cierra de forma inesperada cada pocos minutos, especialmente al subir fotos o documentos, lo que afecta el trabajo diario de la usuaria.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "funciones de subida",
+          "accion": "investigar causas de cierre inesperado de la app",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Llevo dos días con la aplicación cerrándose sola cada pocos minutos, sobre todo cuando intento subir una foto o un documento.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 4.37,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.03,
+        "eval_s": 4.31,
+        "tokens_generados": 149,
+        "tokens_por_s": 34.6,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "La aplicación se cierra de forma inesperada cada pocos minutos, especialmente al subir fotos o documentos, lo que afecta el trabajo diario de la usuaria.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "funciones de subida",
+          "accion": "investigar causas de cierre inesperado de la app",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Llevo dos días con la aplicación cerrándose sola cada pocos minutos, sobre todo cuando intento subir una foto o un documento.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_10",
+      "ground_truth_sha": "acabceb63f71",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 4.15,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.16,
+        "eval_s": 3.96,
+        "tokens_generados": 137,
+        "tokens_por_s": 34.6,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario pregunta cómo cambiar el idioma de la interfaz de la aplicación a español.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "idioma de la interfaz",
+          "accion": "indicar la ubicación de la opción para cambiar el idioma",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Es una pregunta rápida: ¿dónde puedo cambiar el idioma de la interfaz? Actualmente está en inglés y me gustaría cambiarlo a español.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": true,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 4.01,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.03,
+        "eval_s": 3.96,
+        "tokens_generados": 137,
+        "tokens_por_s": 34.6,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario pregunta cómo cambiar el idioma de la interfaz de la aplicación a español.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "idioma de la interfaz",
+          "accion": "indicar la ubicación de la opción para cambiar el idioma",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Es una pregunta rápida: ¿dónde puedo cambiar el idioma de la interfaz? Actualmente está en inglés y me gustaría cambiarlo a español.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": true,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    }
+  ]
+}
