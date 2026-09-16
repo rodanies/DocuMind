@@ -82,8 +82,8 @@ export OLLAMA_KEEP_ALIVE=30m        # evita recargar el modelo entre peticiones
 |---|---|---|
 | Lenguaje | Python 3.11+ | Sin frameworks web. Script + módulos. |
 | Servidor de inferencia | **Ollama** | Servido sobre ROCm en Linux. Endpoint por variable de entorno, nunca hardcodeado. |
-| Modelo | **Qwen2.5-14B-Instruct Q4** *o* **Qwen2.5-32B-Instruct Q4** | **Sin decidir: se comparan en la Semana 1.** Ver criterios abajo. |
-| Salida estructurada | JSON Schema (`format` de Ollama) o tool calling | Se elige el que dé mayor tasa de JSON válido; la decisión se documenta y justifica. |
+| Modelo | **Qwen2.5-14B-Instruct Q4** (`qwen2.5:14b-instruct-q4_K_M`) | **Decidido al cierre de la Semana 1.** Ver "Decisión de modelo" abajo. |
+| Salida estructurada | **JSON Schema (`format` de Ollama)** | **Decidido al cierre de la Semana 1.** Ver "Decisión de la vía de salida estructurada" abajo. |
 | Modelo de referencia | Claude API (Sonnet) | Solo ground truth y validación cruzada. No es motor de producción. |
 | Red | Tailscale | Acceso privado entre los tres equipos. |
 | Lectura PDF | `pdfplumber` / `pypdf` | Extracción de texto de los documentos de entrada. |
@@ -99,6 +99,30 @@ Sobre los mismos 3 tickets y el mismo prompt, se mide:
 - **Precisión aparente** de los campos frente al resultado esperado escrito a mano.
 - **Velocidad** (tokens/s y tiempo por documento) — importa porque determina cuántas iteraciones caben en 4 semanas.
 Si 14B alcanza una fiabilidad suficiente, se elige 14B: la velocidad de iteración vale más que un margen pequeño de precisión.
+
+### ✅ Decisión de modelo (cierre de la Semana 1): Qwen2.5-14B-Instruct Q4
+
+Benchmark en el servidor AMD (`benchmarks/benchmark_model.py`), sobre los **10 tickets** con ground truth revisado a mano (más que los 3 del criterio original), mismo prompt y esquema, `temperature=0`, `seed=42`, modelo 100 % en GPU. Cifras del modo forzado (`format`), que es el de producción:
+
+| | 14B (`7cdf5a0187d5`) | 32B (`9f13ba1299af`) |
+|---|---|---|
+| JSON válido a la primera | 10/10 | 10/10 |
+| Precisión `categoria` / `prioridad` / `sentimiento` | 100 % / 90 % / 70 % | 100 % / 80 % / 70 % |
+| Evidencia literal en el ticket | 9/10 | 8/10 |
+| Tiempo medio por documento | 2,6 s | 4,7 s |
+| Velocidad | 68,9 tok/s | 34,6 tok/s |
+
+**Razonamiento.** El criterio dominante (JSON válido a la primera) empata al 100 % en ambos, así que no discrimina. En precisión, el 32B no mejora al 14B (con `n = 10`, una diferencia de un ticket son 10 puntos: no es una señal significativa, pero desde luego no favorece al 32B). En velocidad, el 14B es 1,8 veces más rápido. Aplicando la regla del propio criterio —*si el 14B alcanza fiabilidad suficiente, se elige el 14B*— se elige el **14B**.
+
+**Limitaciones que conviene recordar.** El modo forzado deja de discriminar entre modelos porque la gramática restringe la sintaxis; por eso el benchmark mide también el modo libre (también 10/10 en ambos). `sentimiento` (70 %) es el campo más débil en los dos modelos: es el primero a vigilar en la Semana 3. Todas las cifras son del nodo AMD y con `num_ctx = 4096` (ver decisiones abiertas).
+
+### ✅ Decisión de la vía de salida estructurada: JSON Schema (`format`)
+
+Se usa el parámetro `format` de Ollama con el esquema del proyecto, no tool calling.
+
+- **Coste en tokens.** En la primera llamada sobre `ticket_05` (mismo prompt, mismo modelo), `format` consumió 1.585 tokens de entrada frente a 2.928 con `tools`: unos 1.350 tokens menos (−46 %). Con `tools`, el esquema completo (con sus `description`) viaja además como definición de la herramienta, lo que explica probablemente la diferencia; no se ha medido por separado.
+- **Fiabilidad.** Ambas vías devolvieron JSON válido y conforme al esquema en esa llamada, y `format` restringe la generación por gramática. La tasa de JSON válido no desempata entre vías (10/10 del 14B en el benchmark, también en modo libre).
+- **Alcance de la evidencia.** La comparación de coste sale de **un solo ticket**; la de fiabilidad, del benchmark en modo forzado. Si en las Semanas 2-3 aparecieran fallos atribuibles a la gramática, se reabre la decisión con datos.
  
 ---
  
@@ -219,7 +243,9 @@ Y un añadido propio de esta versión: **no escondáis la degradación del model
 | Evaluación | 60/40 | Mismos pesos; se añade "infraestructura reproducible" (técnico) y "lectura honesta de la comparativa" (producto) |
 | Fuera de alcance | — | Se añade explícitamente la cuantización propia de modelos |
  
-**Decisiones aún abiertas al cierre de este documento:** modelo definitivo (14B vs 32B, fin de Semana 1), campos exactos del esquema, vía de salida estructurada, y tamaño de la muestra para la comparativa.
+**Decisiones cerradas en la Semana 1:** modelo (Qwen2.5-14B-Instruct Q4) y vía de salida estructurada (JSON Schema con `format`).
+
+**Decisiones aún abiertas:** `num_ctx` definitivo (el benchmark usó 4096 y `src/llm_client.py` usa 8192; se decide la próxima semana), campos exactos del esquema (hay una versión en `documind_schema.json`, con ground truth de 10 tickets validado contra ella) y tamaño de la muestra para la comparativa.
  
 ---
  

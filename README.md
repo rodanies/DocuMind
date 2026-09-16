@@ -16,8 +16,8 @@ Recibe tickets de soporte técnico sin estructurar (`.txt`, `.pdf`) desde una ca
 
 | Componente | Elección |
 | --- | --- |
-| Modelo de producción | `<TBD — Qwen2.5-14B-Instruct Q4 o Qwen2.5-32B-Instruct Q4, decisión de cierre de Semana 1>` |
-| Vía de salida estructurada | `<TBD — JSON Schema (format de Ollama) o tool calling>` |
+| Modelo de producción | Qwen2.5-14B-Instruct Q4 (`qwen2.5:14b-instruct-q4_K_M`) — elegido en la Semana 1: mismo 100 % de JSON válido que el 32B, precisión no inferior y 1,8× más rápido (2,6 s vs 4,7 s por ticket). Detalle en `documind.md` |
+| Vía de salida estructurada | JSON Schema (`format` de Ollama) — elegida en la Semana 1 por su menor coste en tokens (≈ −46 % de entrada frente a tool calling en la primera llamada) |
 | Servidor de inferencia | Ollama, servidor principal (Ryzen 7 5800X3D · RX 7900XTX 24GB · Linux/ROCm) |
 | Nodo secundario | MacBook M2 Max (macOS · MLX/llama.cpp) — iteración y respaldo |
 | Acceso remoto | Tailscale (red privada; puerto 11434 nunca expuesto a internet) |
@@ -41,7 +41,14 @@ Recibe tickets de soporte técnico sin estructurar (`.txt`, `.pdf`) desde una ca
 
 ## 7. Infraestructura — guía de reproducción del entorno
 
-`<TBD — levantar nodo principal y documentar proceso para mitigar PUF>`
+El montaje completo del nodo principal (Ubuntu 26.04 + ROCm + Ollama + Tailscale), con verificación, protocolo de benchmark, problemas frecuentes y arranque/recuperación, está en [`docs/nodo_principal_ubuntu_2604.md`](docs/nodo_principal_ubuntu_2604.md). El registro del entorno real está en `docs/entorno_nodo_principal.txt`.
+
+Estado de verificación (Semana 1):
+
+- El servidor responde por Tailscale desde los equipos de Ángela y Antonio.
+- Ángela ha ejecutado el runbook, con lo que el procedimiento ya no depende solo de Daniel.
+
+Pendiente de decisión: `num_ctx`. El benchmark usó 4096 y el cliente (`src/llm_client.py`) usa 8192; se decide la próxima semana.
 
 ## 8. Métricas y comparativa local vs. referencia
 
