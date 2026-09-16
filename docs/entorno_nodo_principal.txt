@@ -1,0 +1,34 @@
+== fecha ==
+2026-09-16T07:37:56+00:00
+== host ==
+  Static hostname: ollama-amd
+        Icon name: computer-desktop
+          Chassis: desktop 🖥️
+== kernel ==
+7.0.0-31-generic
+== gpu ==
+  Name:                    gfx1100
+      Name:                    amdgcn-amd-amdhsa--gfx1100
+      Name:                    amdgcn-amd-amdhsa--gfx11-generic
+== rocm ==
+rocm-dev/resolute,now 7.1.0-0ubuntu6 amd64 [installed,automatic]
+rocm-device-libs-21/resolute,now 7.1.1+dfsg-0ubuntu1 amd64 [installed,automatic]
+rocm-tests/resolute,now 7.1.0-0ubuntu6 amd64 [installed,automatic]
+rocm/resolute,now 7.1.0-0ubuntu6 amd64 [installed]
+rocminfo/resolute,now 7.1.1-0ubuntu1 amd64 [installed,automatic]
+== amd-smi ==
+AMDSMI Tool: 26.2.1+unknown | AMDSMI Library version: 26.2.1 | ROCm version: N/A | amdgpu version: Linuxversion7.0.0-31-generic(buildd@lcy02-amd64-091)(x86_64-linux-gnu-gcc(Ubuntu15.2.0-16ubuntu1)15.2.0,GNUld(GNUBinutilsforUbuntu)2.46)#31-UbuntuSMPPREEMPT_DYNAMICSatAug104:26:38UTC2026 | hsmp version: N/A
+== ollama ==
+ollama version is 0.34.1
+== modelos ==
+NAME                           ID              SIZE      MODIFIED
+qwen2.5:32b-instruct-q4_K_M    9f13ba1299af    19 GB     3 days ago
+qwen2.5:14b-instruct-q4_K_M    7cdf5a0187d5    9.0 GB    3 days ago
+== env ==
+Environment=PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin OLLAMA_HOST=0.0.0.0:11434 OLLAMA_NUM_PARALLEL=3 OLLAMA_MAX_LOADED_MODELS=1 OLLAMA_KEEP_ALIVE=30m
+== tailscale ==
+1.102.4
+  tailscale commit: 3caf7d9e7dcaba589cfc58beda596929733e4fea
+  long version: 1.102.4-t3caf7d9e7-g084ee3b64
+  other commit: 084ee3b64537a1276e56fc38cdf0a711da9f4936
+  go version: go1.26.6 (tailscale/go 7275f792d4)
