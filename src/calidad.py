@@ -44,6 +44,16 @@ _RELLENO = {
     "null",
 }
 
+# Signos que se recortan de los extremos de un valor antes de compararlo.
+# El modelo tiende a entrecomillar lo que copia o a cerrarlo con un punto, y
+# eso no cambia el contenido. Solo afecta a los extremos: por dentro no se
+# toca nada.
+#
+# No hace falta incluir las comillas simples ni las tipográficas porque este
+# recorte se aplica siempre DESPUÉS de normalizar(), que ya las ha convertido
+# todas en comilla doble.
+_SIGNOS_EN_LOS_EXTREMOS = ' ".,;:'
+
 
 def normalizar(texto: str) -> str:
     """Deja el texto en la forma en que se comparan evidencia y ticket.
@@ -64,10 +74,10 @@ def normalizar(texto: str) -> str:
 
 def evidencia_literal(evidencia: str, ticket: str) -> bool:
     """¿El fragmento de `evidencia` aparece tal cual dentro de `ticket`?"""
-    # Se recortan los signos de los extremos porque el modelo tiende a
-    # entrecomillar el fragmento que copia o a cerrarlo con un punto, y eso
-    # no es parafrasear. Dentro del fragmento no se toca nada.
-    fragmento = normalizar(evidencia).strip(' ".,;:')
+    # El recorte se aplica solo al fragmento, no al ticket: se busca el
+    # fragmento DENTRO del ticket, así que un punto final de más en el
+    # fragmento rompería la búsqueda aunque el contenido esté copiado bien.
+    fragmento = normalizar(evidencia).strip(_SIGNOS_EN_LOS_EXTREMOS)
     return bool(fragmento) and fragmento in normalizar(ticket)
 
 
@@ -92,7 +102,7 @@ def evaluar_calidad(extraido: Any, ticket: str) -> dict[str, bool]:
 
     evidencia = meta.get("evidencia")
     accion = datos.get("accion") if isinstance(datos.get("accion"), str) else ""
-    es_relleno = normalizar(accion).strip(" .") in _RELLENO
+    es_relleno = normalizar(accion).strip(_SIGNOS_EN_LOS_EXTREMOS) in _RELLENO
 
     return {
         "evidencia_literal": isinstance(evidencia, str)
