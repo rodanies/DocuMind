@@ -146,6 +146,17 @@ def schema_para_ollama(schema: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in schema.items() if k != "$schema"}
 
 
+def _descripcion(prop: dict[str, Any]) -> str:
+    """Texto con el que se le explica un campo al modelo."""
+    descripcion = prop.get("description", "").strip()
+    # Los valores permitidos están en "enum" si el campo es un valor suelto,
+    # o en "items.enum" si es una lista (el caso de meta.omitidos).
+    valores = prop.get("enum") or prop.get("items", {}).get("enum")
+    if valores:
+        descripcion += f" Valores permitidos: {', '.join(valores)}."
+    return descripcion
+
+
 def describir_campos(schema: dict[str, Any]) -> str:
     """Convierte las `description` del esquema en la lista de campos del prompt.
 
@@ -153,25 +164,22 @@ def describir_campos(schema: dict[str, Any]) -> str:
     a ver las `description` del esquema: hay que dárselas en el prompt.
     Generarlas desde el fichero evita que prompt y esquema se desincronicen
     cuando alguien cambie uno de los dos.
-    """
-    # Primero se aplana el esquema a pares (nombre, definición). El único
-    # anidamiento es "meta", que pasa a "meta.evidencia" y "meta.omitidos".
-    campos: list[tuple[str, dict[str, Any]]] = []
-    for nombre, prop in schema["properties"].items():
-        if "properties" in prop:
-            campos += [(f"{nombre}.{s}", d) for s, d in prop["properties"].items()]
-        else:
-            campos.append((nombre, prop))
 
+    Los campos anidados se escriben indentados bajo su objeto, no aplanados a
+    "meta.evidencia". La versión aplanada se midió en la Semana 2 y el modelo
+    hacía justo lo que se le pedía: devolver una clave de primer nivel llamada
+    literalmente "meta.evidencia". En producción no se notaba porque la
+    gramática de `format` impone la estructura correcta, pero eso significaba
+    que el prompt describía una forma y el esquema otra.
+    """
     lineas = []
-    for nombre, prop in campos:
-        descripcion = prop.get("description", "").strip()
-        # Los valores permitidos están en "enum" si el campo es un valor
-        # suelto, o en "items.enum" si es una lista (el caso de meta.omitidos).
-        valores = prop.get("enum") or prop.get("items", {}).get("enum")
-        if valores:
-            descripcion += f" Valores permitidos: {', '.join(valores)}."
-        lineas.append(f"- {nombre}: {descripcion}")
+    for nombre, prop in schema["properties"].items():
+        subcampos = prop.get("properties")
+        if subcampos:
+            lineas.append(f"- {nombre}: {_descripcion(prop)} Es un objeto que contiene:")
+            lineas += [f"    - {sub}: {_descripcion(d)}" for sub, d in subcampos.items()]
+        else:
+            lineas.append(f"- {nombre}: {_descripcion(prop)}")
     return "\n".join(lineas)
 
 
