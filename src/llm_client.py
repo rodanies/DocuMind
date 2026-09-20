@@ -2,24 +2,23 @@
 llm_client.py
 -------------
 
-Cliente mínimo contra el servidor Ollama del equipo (Semana 1, rol A).
+Cliente contra el servidor Ollama del equipo (rol A).
 
 Dado el texto de un ticket, pide al modelo local la extracción estructurada
 y devuelve el resultado junto con las métricas de la llamada.
 
-Lo que este módulo NO hace (a propósito):
-  - Reintentos ni reparación de JSON malformado  -> Semana 2.
-  - Validación con pydantic                       -> Semana 3 (rol B).
-    Aquí se valida con jsonschema contra documind_schema.json solo para
-    comprobar el hito de la Semana 1 ("JSON válido conforme al esquema").
+Vía de salida estructurada: **JSON Schema en el parámetro `format` de Ollama**.
+Ollama convierte el esquema en una gramática que restringe la decodificación,
+así que el modelo no puede emitir un valor fuera de un `enum` ni omitir un
+campo obligatorio. La alternativa (tool calling) se midió en la Semana 1 y se
+descartó: mismo resultado con un 46% más de tokens de entrada. El razonamiento
+está en documind.md, la medición en output/primera_llamada/ticket_05.tools.json
+y el código en el historial de git.
 
-Dos vías de salida estructurada, seleccionables con `modo`:
-  - "format": JSON Schema en el parámetro `format` de Ollama. La generación
-    queda restringida por gramática.
-  - "tools":  tool calling. Sin gramática: el modelo decide si llama a la
-    herramienta y con qué argumentos.
-La elección entre ambas sigue ABIERTA (documind.md, "Decisiones aún
-abiertas"). Este módulo solo permite medirlas con el mismo prompt.
+Lo que este módulo NO hace (a propósito):
+  - Reintentos y reparación de JSON  -> Semana 2 (en curso).
+  - Validación con pydantic          -> Semana 3 (rol B).
+    Aquí se valida con jsonschema contra documind_schema.json.
 
 Configuración (variables de entorno, nunca hardcodeadas):
   DOCUMIND_OLLAMA_URL   p. ej. http://<host-tailscale>:11434
@@ -28,7 +27,6 @@ Configuración (variables de entorno, nunca hardcodeadas):
 
 from __future__ import annotations
 
-import copy
 import json
 import os
 import time
@@ -39,19 +37,27 @@ from typing import Any
 import requests
 from jsonschema import Draft202012Validator
 
+from calidad import evaluar_calidad
+
 RAIZ = Path(__file__).resolve().parent.parent
 RUTA_SCHEMA = RAIZ / "documind_schema.json"
 RUTA_PROMPT = RAIZ / "prompts" / "extraccion_v0.txt"
 
-MODOS = ("format", "tools")
-NOMBRE_TOOL = "registrar_ticket"
-
 # Generación determinista: sin esto, dos ejecuciones del mismo ticket no son
 # comparables y las métricas miden ruido de muestreo, no el pipeline.
+#
+# num_ctx = 4096: el prompt más largo medido ocupa 1585 tokens y la salida
+# real ronda los 200, así que con num_predict=1024 el techo son ~2600 tokens
+# y sobra margen. Subir a 8192 costaría VRAM x3, porque Ollama reserva KV
+# cache por cada slot y el servicio corre con OLLAMA_NUM_PARALLEL=3.
+#
+# num_predict = 1024: tope de generación. Sin él (por defecto -1) un modelo
+# que entra en bucle genera hasta agotar el timeout.
 OPCIONES_GENERACION: dict[str, Any] = {
     "temperature": 0,
     "seed": 42,
-    "num_ctx": 8192,
+    "num_ctx": 4096,
+    "num_predict": 1024,
 }
 
 # La primera petición tras arrancar puede incluir la carga del modelo en VRAM.
@@ -70,7 +76,7 @@ class LLMError(Exception):
 
 
 class ConfigError(LLMError):
-    """Faltan variables de entorno o el modo no existe."""
+    """Falta alguna variable de entorno o el prompt no tiene el formato esperado."""
 
 
 class LLMConnectionError(LLMError):
@@ -84,15 +90,17 @@ class LLMConnectionError(LLMError):
 
 @dataclass
 class ResultadoLlamada:
-    modo: str
     modelo: str
     url: str
     datos: Any  # objeto parseado, o None si no hubo JSON
     crudo: str  # lo que devolvió el modelo, sin tocar
     json_valido: bool  # parseable a la primera
     errores_esquema: list[str] = field(default_factory=list)
-    evidencia_literal: bool | None = None
+    # Indicadores de calidad (src/calidad.py). No invalidan la salida: son
+    # los que en el paso 7 decidirán si merece la pena reintentar.
+    calidad: dict[str, bool] = field(default_factory=dict)
     metricas: dict[str, Any] = field(default_factory=dict)
+    opciones: dict[str, Any] = field(default_factory=dict)
 
     @property
     def conforme(self) -> bool:
@@ -101,7 +109,6 @@ class ResultadoLlamada:
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["conforme"] = self.conforme
-        d["opciones_generacion"] = OPCIONES_GENERACION
         return d
 
 
@@ -128,44 +135,69 @@ def cargar_schema(ruta: Path = RUTA_SCHEMA) -> dict[str, Any]:
 
 
 def schema_para_ollama(schema: dict[str, Any]) -> dict[str, Any]:
-    """Copia del esquema sin la clave `$schema`.
+    """El esquema sin la clave `$schema`, que Ollama no necesita para construir
+    la gramática.
 
-    Por precaución: Ollama convierte el esquema a gramática y esa clave no
-    aporta nada a la conversión.
+    Devuelve una copia en vez de borrar la clave del original: `cargar_schema()`
+    se llama una vez y ese mismo diccionario se reutiliza en todo el lote, así
+    que modificarlo aquí se lo cambiaría a todos los que lo comparten.
+    Copia superficial, porque solo se quita una clave de primer nivel.
     """
-    s = copy.deepcopy(schema)
-    s.pop("$schema", None)
-    return s
-
-
-def _linea_campo(nombre: str, prop: dict[str, Any]) -> str:
-    desc = prop.get("description", "").strip()
-    enum = prop.get("enum") or prop.get("items", {}).get("enum")
-    if enum:
-        desc = f"{desc} Valores permitidos: {', '.join(enum)}."
-    return f"- {nombre}: {desc}"
+    return {k: v for k, v in schema.items() if k != "$schema"}
 
 
 def describir_campos(schema: dict[str, Any]) -> str:
-    """Genera la lista de campos del prompt a partir del esquema.
+    """Convierte las `description` del esquema en la lista de campos del prompt.
 
-    La gramática de `format` restringe la SINTAXIS, pero el modelo no ve las
-    `description` del esquema: hay que dárselas en el prompt. Generarlas
-    desde el fichero evita que prompt y esquema se desincronicen.
+    La gramática de `format` restringe la SINTAXIS, pero el modelo nunca llega
+    a ver las `description` del esquema: hay que dárselas en el prompt.
+    Generarlas desde el fichero evita que prompt y esquema se desincronicen
+    cuando alguien cambie uno de los dos.
     """
-    lineas = []
+    # Primero se aplana el esquema a pares (nombre, definición). El único
+    # anidamiento es "meta", que pasa a "meta.evidencia" y "meta.omitidos".
+    campos: list[tuple[str, dict[str, Any]]] = []
     for nombre, prop in schema["properties"].items():
-        if prop.get("type") == "object" and "properties" in prop:
-            for sub, subprop in prop["properties"].items():
-                lineas.append(_linea_campo(f"{nombre}.{sub}", subprop))
+        if "properties" in prop:
+            campos += [(f"{nombre}.{s}", d) for s, d in prop["properties"].items()]
         else:
-            lineas.append(_linea_campo(nombre, prop))
+            campos.append((nombre, prop))
+
+    lineas = []
+    for nombre, prop in campos:
+        descripcion = prop.get("description", "").strip()
+        # Los valores permitidos están en "enum" si el campo es un valor
+        # suelto, o en "items.enum" si es una lista (el caso de meta.omitidos).
+        valores = prop.get("enum") or prop.get("items", {}).get("enum")
+        if valores:
+            descripcion += f" Valores permitidos: {', '.join(valores)}."
+        lineas.append(f"- {nombre}: {descripcion}")
     return "\n".join(lineas)
 
 
 def construir_mensajes(
     texto: str, schema: dict[str, Any], plantilla: str
 ) -> list[dict[str, str]]:
+    """Monta los dos mensajes que se le mandan al modelo.
+
+    El recorrido completo, de fichero a petición:
+
+        documind_schema.json ─┐
+                              ├─> describir_campos() ─> "- resumen: Síntesis..."
+                              │                         "- categoria: Área..."
+                              │                                   │
+        prompts/extraccion_v0.txt ──────────────────────────┐     │
+          "...devolver un objeto JSON con los campos:"      │     │
+          "{{CAMPOS}}"   <────── se sustituye por ──────────┼─────┘
+          "Reglas: 1. Usa solo..."                          │
+                                                            v
+                                          mensaje "system": plantilla ya rellena
+                                          mensaje "user":   "Ticket:\\n\\n<texto>"
+
+    El esquema entra dos veces en la petición y por motivos distintos: aquí
+    como texto explicativo (las `description`, que el modelo sí lee), y en
+    `extraer()` como `format`, que es la gramática que restringe la sintaxis.
+    """
     if "{{CAMPOS}}" not in plantilla:
         raise ConfigError("La plantilla del prompt no contiene el marcador {{CAMPOS}}")
     system = plantilla.replace("{{CAMPOS}}", describir_campos(schema))
@@ -181,32 +213,23 @@ def construir_mensajes(
 
 
 def validar_esquema(datos: Any, schema: dict[str, Any]) -> list[str]:
-    validador = Draft202012Validator(schema)
-    errores = sorted(
-        validador.iter_errors(datos), key=lambda e: str(list(e.absolute_path))
-    )
-    return [
-        f"{'/'.join(map(str, e.absolute_path)) or '(raíz)'}: {e.message}"
-        for e in errores
-    ]
+    """Lista de incumplimientos del esquema, uno por línea: "campo: qué falla".
 
-
-def _normalizar_espacios(s: str) -> str:
-    return " ".join(s.split())
-
-
-def comprobar_evidencia(datos: Any, texto: str) -> bool | None:
-    """¿meta.evidencia aparece literalmente en el ticket?
-
-    Solo se normalizan espacios y saltos de línea. Devuelve None si no hay
-    evidencia que comprobar. No invalida la salida: es un indicador.
+    Se ordena para que dos corridas con la misma salida produzcan exactamente
+    la misma lista. Estos errores se guardan en los JSON de resultados y se
+    comparan entre corridas; un orden inestable metería diferencias que no son
+    diferencias reales.
     """
-    if not isinstance(datos, dict) or not isinstance(datos.get("meta"), dict):
-        return None
-    evidencia = datos["meta"].get("evidencia")
-    if not isinstance(evidencia, str) or not evidencia.strip():
-        return None
-    return _normalizar_espacios(evidencia) in _normalizar_espacios(texto)
+    validador = Draft202012Validator(schema)
+    return sorted(
+        f"{'/'.join(map(str, e.absolute_path)) or '(raíz)'}: {e.message}"
+        for e in validador.iter_errors(datos)
+    )
+
+
+# Los indicadores de calidad (evidencia literal, acción de relleno) viven en
+# src/calidad.py, compartidos con el benchmark: tienen que medir exactamente
+# lo mismo aquí y allí o las tablas del informe no describirían producción.
 
 
 # ---------------------------------------------------------------------------
@@ -229,53 +252,29 @@ def _post_chat(url: str, payload: dict[str, Any]) -> dict[str, Any]:
     return r.json()
 
 
+def _segundos(nanosegundos: int) -> float:
+    """Ollama informa todas sus duraciones en nanosegundos."""
+    return round(nanosegundos / 1e9, 3)
+
+
 def _metricas(resp: dict[str, Any], tiempo_pared: float) -> dict[str, Any]:
-    ns = 1e9
     tokens_salida = resp.get("eval_count", 0)
-    dur_salida = resp.get("eval_duration", 0)
+    duracion_salida = resp.get("eval_duration", 0)
     return {
         "tiempo_pared_s": round(tiempo_pared, 3),
-        "tiempo_total_s": round(resp.get("total_duration", 0) / ns, 3),
-        "carga_modelo_s": round(resp.get("load_duration", 0) / ns, 3),
+        "tiempo_total_s": _segundos(resp.get("total_duration", 0)),
+        "carga_modelo_s": _segundos(resp.get("load_duration", 0)),
         "tokens_prompt": resp.get("prompt_eval_count", 0),
         "tokens_salida": tokens_salida,
+        # Tokens por segundo de generación, sin contar la lectura del prompt.
         "tokens_por_s": (
-            round(tokens_salida / (dur_salida / ns), 2) if dur_salida else None
+            round(tokens_salida / (duracion_salida / 1e9), 2) if duracion_salida else None
         ),
     }
 
 
-def _extraer_datos(mensaje: dict[str, Any], modo: str) -> tuple[Any, str, bool]:
-    """Devuelve (datos, crudo, json_valido). Sin reparación de ningún tipo."""
-    if modo == "format":
-        crudo = mensaje.get("content", "")
-        try:
-            return json.loads(crudo), crudo, True
-        except json.JSONDecodeError:
-            return None, crudo, False
-
-    # modo == "tools"
-    llamadas = mensaje.get("tool_calls") or []
-    if not llamadas:
-        # El modelo contestó en texto en vez de llamar a la herramienta.
-        return None, mensaje.get("content", ""), False
-    funcion = llamadas[0].get("function", {})
-    if funcion.get("name") != NOMBRE_TOOL:
-        return None, json.dumps(llamadas, ensure_ascii=False), False
-    args = funcion.get("arguments")
-    if isinstance(args, dict):
-        return args, json.dumps(args, ensure_ascii=False), True
-    if isinstance(args, str):
-        try:
-            return json.loads(args), args, True
-        except json.JSONDecodeError:
-            return None, args, False
-    return None, str(args), False
-
-
 def extraer(
     texto: str,
-    modo: str = "format",
     *,
     url: str | None = None,
     modelo: str | None = None,
@@ -283,8 +282,6 @@ def extraer(
     plantilla: str | None = None,
 ) -> ResultadoLlamada:
     """Una llamada al modelo local para un ticket. Sin reintentos."""
-    if modo not in MODOS:
-        raise ConfigError(f"Modo '{modo}' no válido. Opciones: {', '.join(MODOS)}")
     if url is None or modelo is None:
         url_env, modelo_env = cargar_config()
         url, modelo = url or url_env, modelo or modelo_env
@@ -299,34 +296,28 @@ def extraer(
         "messages": construir_mensajes(texto, schema, plantilla),
         "stream": False,
         "options": OPCIONES_GENERACION,
+        "format": schema_para_ollama(schema),
     }
-    if modo == "format":
-        payload["format"] = schema_para_ollama(schema)
-    else:
-        payload["tools"] = [
-            {
-                "type": "function",
-                "function": {
-                    "name": NOMBRE_TOOL,
-                    "description": "Registra la información estructurada extraída del ticket.",
-                    "parameters": schema_para_ollama(schema),
-                },
-            }
-        ]
 
     t0 = time.perf_counter()
     resp = _post_chat(url, payload)
     tiempo = time.perf_counter() - t0
 
-    datos, crudo, json_valido = _extraer_datos(resp.get("message", {}), modo)
+    crudo = resp.get("message", {}).get("content", "")
+    try:
+        datos: Any = json.loads(crudo)
+        json_valido = True
+    except json.JSONDecodeError:
+        datos, json_valido = None, False
+
     return ResultadoLlamada(
-        modo=modo,
         modelo=modelo,
         url=url,
         datos=datos,
         crudo=crudo,
         json_valido=json_valido,
         errores_esquema=validar_esquema(datos, schema) if json_valido else [],
-        evidencia_literal=comprobar_evidencia(datos, texto),
+        calidad=evaluar_calidad(datos, texto),
         metricas=_metricas(resp, tiempo),
+        opciones=OPCIONES_GENERACION,
     )

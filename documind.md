@@ -245,7 +245,9 @@ Y un añadido propio de esta versión: **no escondáis la degradación del model
  
 **Decisiones cerradas en la Semana 1:** modelo (Qwen2.5-14B-Instruct Q4) y vía de salida estructurada (JSON Schema con `format`).
 
-**Decisiones aún abiertas:** `num_ctx` definitivo (el benchmark usó 4096 y `src/llm_client.py` usa 8192; se decide la próxima semana), campos exactos del esquema (hay una versión en `documind_schema.json`, con ground truth de 10 tickets validado contra ella) y tamaño de la muestra para la comparativa.
+**Decisiones cerradas en la Semana 2:** `num_ctx = 4096`, el mismo valor en el cliente y en el benchmark. El prompt más largo ocupa 1585 tokens y la salida ronda los 200; con `num_predict = 1024` el techo son ~2600 tokens. Subir a 8192 multiplicaría por tres el KV cache reservado, porque Ollama lo reserva por slot y el servicio corre con `OLLAMA_NUM_PARALLEL=3`. Se reabre si algún ticket del dataset ampliado se acerca a los 3000 tokens de prompt.
+
+**Decisiones aún abiertas:** campos exactos del esquema (hay una versión en `documind_schema.json`, con ground truth de 10 tickets validado contra ella) y tamaño de la muestra para la comparativa.
  
 ---
  

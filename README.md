@@ -48,7 +48,7 @@ Estado de verificación (Semana 1):
 - El servidor responde por Tailscale desde los equipos de Ángela y Antonio.
 - Ángela ha ejecutado el runbook, con lo que el procedimiento ya no depende solo de Daniel.
 
-Pendiente de decisión: `num_ctx`. El benchmark usó 4096 y el cliente (`src/llm_client.py`) usa 8192; se decide la próxima semana.
+`num_ctx` = **4096**, mismo valor en el cliente y en el benchmark (Semana 2). El prompt más largo medido ocupa 1585 tokens y la salida ronda los 200, así que con `num_predict = 1024` el techo son ~2600 y sobra margen. No se sube a 8192 porque Ollama reserva KV cache por cada slot y el servicio corre con `OLLAMA_NUM_PARALLEL=3`: el coste en VRAM se multiplicaría por tres sin necesidad demostrada.
 
 ## 8. Métricas y comparativa local vs. referencia
 
