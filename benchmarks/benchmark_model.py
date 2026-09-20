@@ -2,15 +2,16 @@
 benchmark_model.py
 -------------------
 
-Benchmark de un modelo local (14B o 32B) sobre los tickets con ground truth,
-para la decisión de modelo de la Semana 1 (documind.md).
+Benchmark de un modelo local sobre los tickets con ground truth. Sirvió para
+decidir el modelo en la Semana 1 (documind.md) y se sigue usando para medir el
+efecto de cualquier cambio en el prompt o en el esquema.
 
 Uso:
     DOCUMIND_OLLAMA_URL=http://<ip-o-nombre-tailscale>:11434 \
     python benchmarks/benchmark_model.py --model qwen2.5:14b-instruct-q4_K_M --nodo amd
 
     # Misma corrida en el Mac, comprobando que es comparable con la del AMD
-    # (mismo digest, esquema, tickets, ground truth y opciones):
+    # (mismo digest, esquema, prompt, tickets, ground truth y opciones):
     python benchmarks/benchmark_model.py --model qwen2.5:14b-instruct-q4_K_M --nodo mac \
         --referencia benchmarks/results_qwen2.5_14b-instruct-q4_K_M_amd_<marca>.json
 
@@ -18,12 +19,19 @@ Uso:
     # al modelo (útil mientras el ground truth sigue en revisión):
     python benchmarks/benchmark_model.py --rescore benchmarks/results_<...>.json
 
-Protocolo (docs/nodo-principal-ubuntu-2604.md, §7):
+Protocolo (docs/nodo_principal_ubuntu_2604.md, §7):
     - OLLAMA_NUM_PARALLEL=1 en el servicio durante el benchmark (override de
       systemd + restart; comprobar con `systemctl show ollama -p Environment`).
     - Un modelo cada vez. `ollama stop <modelo>` antes de cada corrida, para que
       el calentamiento parta de un modelo recién cargado.
     - Nadie más usando el servidor mientras corre.
+
+Mide exactamente lo que ejecuta producción:
+    El prompt, la forma de la petición (/api/chat con dos mensajes), el esquema
+    enviado como `format` y las opciones de generación salen todos de
+    src/llm_client.py. No se duplica nada aquí. Hasta la Semana 2 este fichero
+    tenía su propio prompt, que incrustaba el esquema JSON entero: medía un
+    pipeline parecido al de producción, pero no el mismo.
 
 Qué mide:
     - Tasa de JSON válido a la primera, en dos modos (ver abajo). No se repara nada.
@@ -31,9 +39,8 @@ Qué mide:
       prioridad, sentimiento). En resumen/producto/accion el exact-match contra
       un texto redactado a mano es casi siempre falso para cualquier modelo, así
       que se guarda aparte como orientativo y no entra en la precisión.
-    - Calidad no cubierta por el exact-match: evidencia literal (meta.evidencia
-      está contenida en el ticket), accion reducida a una palabra y accion de
-      relleno ("N/A", "ninguna"...).
+    - Calidad no cubierta por el exact-match (src/calidad.py): evidencia literal,
+      accion reducida a una palabra y accion de relleno ("N/A", "ninguna"...).
     - Tiempo por documento (reloj de pared) y tokens/s (según Ollama).
     - Con --referencia: concordancia campo a campo con otra corrida (p. ej.
       AMD vs Mac), para cuantificar la divergencia entre backends.
@@ -44,8 +51,8 @@ Modo "forzado" vs "libre":
     entre 14B y 32B. Por eso cada ticket se llama dos veces: una con `format`
     (modo "forzado", el que se usará en producción) y otra sin él, solo con el
     esquema descrito en el prompt (modo "libre"). El modo libre mide fiabilidad
-    real del modelo; los fallos se clasifican por tipo porque no es lo mismo un
-    JSON envuelto en ```json (trivial de reparar en Semana 2) que uno roto.
+    real del modelo; los fallos se clasifican por tipo (src/reparacion.py)
+    porque no es lo mismo un JSON envuelto en ```json que uno roto.
 """
 
 from __future__ import annotations
@@ -55,6 +62,7 @@ import hashlib
 import json
 import os
 import statistics
+import sys
 import time
 from collections import Counter
 from datetime import datetime, timezone
@@ -67,31 +75,29 @@ import requests
 REPO_ROOT = Path(__file__).resolve().parent.parent
 TICKETS_DIR = REPO_ROOT / "data" / "tickets"
 GROUND_TRUTH_DIR = REPO_ROOT / "data" / "ground_truth"
-SCHEMA_PATH = REPO_ROOT / "documind_schema.json"
 RESULTS_DIR = REPO_ROOT / "benchmarks"
+
+# El código de producción vive en src/ y este script está en benchmarks/, así
+# que hay que añadir src/ al camino de búsqueda de módulos antes de importarlo.
+# Se hace así, y no empaquetando el proyecto con un pyproject.toml, porque para
+# cuatro scripts y tres personas el empaquetado añade más de lo que resuelve.
+sys.path.insert(0, str(REPO_ROOT / "src"))
+
+from calidad import evaluar_calidad, evidencia_literal  # noqa: E402
+from llm_client import (  # noqa: E402
+    OPCIONES_GENERACION,
+    RUTA_PROMPT,
+    RUTA_SCHEMA,
+    cargar_schema,
+    construir_mensajes,
+    schema_para_ollama,
+    validar_esquema,
+)
+from reparacion import clasificar_fallo_parseo  # noqa: E402
 
 # Campos de negocio. "meta" se excluye: es depuración, no extracción a puntuar.
 ENUM_FIELDS = ["categoria", "prioridad", "sentimiento"]
 FREE_TEXT_FIELDS = ["resumen", "producto", "accion"]
-
-SYSTEM_PROMPT_TEMPLATE = (
-    "Eres un extractor de información estructurada sobre tickets de "
-    "soporte técnico. Devuelve únicamente JSON conforme a este esquema, "
-    "sin texto adicional, sin explicaciones, sin backticks de markdown:\n\n"
-    "{schema_json}"
-)
-
-# Mismas opciones en ambos nodos y ambos modelos.
-OPTIONS: dict[str, Any] = {
-    "temperature": 0,
-    "seed": 42,
-    "num_ctx": 4096,
-    # Tope de generación. Sin él (default -1), un modelo que entra en bucle en
-    # modo libre genera hasta el timeout. La salida esperada son unos pocos
-    # cientos de tokens; si una respuesta llega al tope se clasifica como
-    # "truncado_num_predict".
-    "num_predict": 1024,
-}
 
 TIMEOUT_S = 300
 
@@ -107,7 +113,7 @@ def ahora() -> str:
 
 def huella(path: Path) -> str:
     """Hash corto del fichero: deja trazado contra qué versión del ground
-    truth / esquema se puntuó cada corrida."""
+    truth / esquema / prompt se puntuó cada corrida."""
     return hashlib.sha256(path.read_bytes()).hexdigest()[:12]
 
 
@@ -115,10 +121,11 @@ def normalizar_host(valor: str) -> str:
     """Convierte el valor de DOCUMIND_OLLAMA_URL (o --host) en una URL usable
     por requests.
 
-    Tolera las formas habituales de escribir el endpoint: sin esquema
+    Tolera las dos formas habituales de escribir el endpoint: sin esquema
     ("100.x.y.z:11434", como lo acepta el CLI de Ollama) o copiando la
     dirección de escucha del servidor ("0.0.0.0:11434"). requests necesita
-    esquema y no puede conectar a 0.0.0.0.
+    esquema, y 0.0.0.0 significa "escucha en todas las interfaces": es una
+    dirección válida para escuchar pero no para conectarse a ella.
     """
     v = valor.strip().rstrip("/")
     if "://" not in v:
@@ -127,8 +134,6 @@ def normalizar_host(valor: str) -> str:
     host = u.hostname or "localhost"
     if host in ("0.0.0.0", "::"):
         host = "127.0.0.1"
-    if ":" in host:  # literal IPv6
-        host = f"[{host}]"
     return f"{u.scheme}://{host}:{u.port or 11434}"
 
 
@@ -141,148 +146,12 @@ def _ratio(aciertos: int, total: int) -> float | None:
 
 
 # ---------------------------------------------------------------------------
-# Calidad fuera del exact-match
-# ---------------------------------------------------------------------------
-
-# Todas las variantes de comilla cuentan como la misma: un modelo que cambia
-# "..." por '...' para no escaparlas en JSON no se está inventando nada.
-_COMILLAS = str.maketrans(
-    {c: '"' for c in "\u201c\u201d\u00ab\u00bb\u201e\u2018\u2019'`\u00b4"}
-)
-_RELLENO = {
-    "",
-    "n/a",
-    "na",
-    "-",
-    "ninguna",
-    "ninguno",
-    "nada",
-    "no aplica",
-    "none",
-    "null",
-}
-
-
-def _normalizar(texto: str) -> str:
-    return " ".join(texto.translate(_COMILLAS).split()).casefold()
-
-
-def evidencia_literal(evidencia: str, ticket: str) -> bool:
-    """True si la evidencia aparece tal cual en el ticket.
-
-    Tolera diferencias de comillas, espacios, mayúsculas y signos en los
-    extremos. NO tolera tildes, erratas, paráfrasis ni fragmentos unidos:
-    eso es precisamente lo que el campo existe para detectar.
-    """
-    e = _normalizar(evidencia).strip(' ".,;:')
-    return bool(e) and e in _normalizar(ticket)
-
-
-def evaluar_calidad(extraido: Any, ticket: str) -> dict[str, bool]:
-    d = extraido if isinstance(extraido, dict) else {}
-    meta = d.get("meta") if isinstance(d.get("meta"), dict) else {}
-    evidencia = meta.get("evidencia")
-    accion = d.get("accion") if isinstance(d.get("accion"), str) else ""
-    relleno = _normalizar(accion).strip(" .") in _RELLENO
-    return {
-        "evidencia_literal": isinstance(evidencia, str)
-        and evidencia_literal(evidencia, ticket),
-        "accion_relleno": bool(d) and relleno,
-        "accion_una_palabra": not relleno and len(accion.split()) == 1,
-    }
-
-
-# ---------------------------------------------------------------------------
-# Esquema y validación
-# ---------------------------------------------------------------------------
-
-_CLAVES_SOPORTADAS = {
-    "$schema",
-    "title",
-    "description",
-    "type",
-    "properties",
-    "required",
-    "additionalProperties",
-    "enum",
-    "items",
-}
-_TIPOS = {"object": dict, "array": list, "string": str}
-
-
-def _comprobar_soporte(schema: dict[str, Any], ruta: str = "<raíz>") -> None:
-    """Falla en la carga si el esquema usa algo que validar_esquema no sabe
-    comprobar (p. ej. si alguien añade minLength). Mejor romper aquí que
-    contar como válidas salidas que no lo son."""
-    no_soportadas = set(schema) - _CLAVES_SOPORTADAS
-    if no_soportadas:
-        raise SystemExit(
-            f"El esquema usa {sorted(no_soportadas)} en {ruta} y validar_esquema "
-            "no lo comprueba. Amplía el validador antes de medir."
-        )
-    if "type" in schema and schema["type"] not in _TIPOS:
-        raise SystemExit(f"Tipo '{schema['type']}' no soportado en {ruta}.")
-    for campo, sub in schema.get("properties", {}).items():
-        _comprobar_soporte(sub, f"{ruta}.{campo}")
-    if "items" in schema:
-        _comprobar_soporte(schema["items"], f"{ruta}[]")
-
-
-def cargar_schema() -> dict[str, Any]:
-    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
-    _comprobar_soporte(schema)
-    return schema
-
-
-def validar_esquema(
-    data: Any, schema: dict[str, Any], ruta: str = "<raíz>"
-) -> list[str]:
-    """Validación contra el esquema: tipos, required, enum, additionalProperties
-    e items, recursiva (incluye meta y meta.omitidos).
-
-    La versión anterior solo miraba required y enum de primer nivel: en modo
-    libre daba por válido un JSON con campos extra o con meta.omitidos mal
-    formado, inflando justo la tasa que discrimina 14B vs 32B.
-    La validación pydantic del pipeline sigue siendo tarea del rol B (Semana 3).
-    """
-    tipo = schema.get("type")
-    if tipo and not isinstance(data, _TIPOS[tipo]):
-        return [f"{ruta}: se esperaba {tipo}, llegó {type(data).__name__}"]
-
-    errores: list[str] = []
-    if "enum" in schema and data not in schema["enum"]:
-        errores.append(f"{ruta}: {data!r} no está en el enum {schema['enum']}")
-
-    if isinstance(data, dict):
-        props = schema.get("properties", {})
-        for campo in schema.get("required", []):
-            if campo not in data:
-                errores.append(f"{ruta}: falta el campo requerido '{campo}'")
-        if schema.get("additionalProperties") is False:
-            for campo in data:
-                if campo not in props:
-                    errores.append(f"{ruta}: campo no permitido '{campo}'")
-        for campo, sub in props.items():
-            if campo in data:
-                hija = campo if ruta == "<raíz>" else f"{ruta}.{campo}"
-                errores.extend(validar_esquema(data[campo], sub, hija))
-
-    if isinstance(data, list) and "items" in schema:
-        for i, elem in enumerate(data):
-            errores.extend(validar_esquema(elem, schema["items"], f"{ruta}[{i}]"))
-
-    return errores
-
-
-def system_prompt(schema: dict[str, Any]) -> str:
-    return SYSTEM_PROMPT_TEMPLATE.format(
-        schema_json=json.dumps(schema, ensure_ascii=False, indent=2)
-    )
-
-
-# ---------------------------------------------------------------------------
 # Ollama
 # ---------------------------------------------------------------------------
+# Las peticiones se construyen con las mismas piezas que usa src/llm_client.py
+# (construir_mensajes, schema_para_ollama, OPCIONES_GENERACION) y van al mismo
+# endpoint, /api/chat. Es la única forma de que lo medido aquí describa lo que
+# hace el pipeline real.
 
 
 def post_ollama(host: str, endpoint: str, payload: dict[str, Any]) -> dict[str, Any]:
@@ -309,14 +178,15 @@ def calentar_y_verificar(
     modelo: str,
     host: str,
     schema: dict[str, Any],
+    plantilla: str,
     textos: list[str],
     ignorar_spill: bool,
     nodo: str,
 ) -> dict[str, Any]:
     """Carga el modelo y comprueba que la corrida va a ser válida.
 
-    1. Calienta con el system prompt real y el ticket más largo. Así el tiempo
-       de carga de pesos no cae en el primer ticket, y el prefijo del system
+    1. Calienta con el prompt real y el ticket más largo. Así el tiempo de
+       carga de pesos no cae en el primer ticket, y el prefijo del system
        prompt queda en caché igual para todos los tickets medidos (con un
        "hola" sin system, el primer ticket pagaría más prompt eval que el resto).
     2. Con ese prompt comprueba que ticket + num_predict caben en num_ctx:
@@ -331,23 +201,26 @@ def calentar_y_verificar(
 
     body = post_ollama(
         host,
-        "/api/generate",
+        "/api/chat",
         {
             "model": modelo,
-            "system": system_prompt(schema),
-            "prompt": max(textos, key=len),
+            "messages": construir_mensajes(max(textos, key=len), schema, plantilla),
             "stream": False,
-            "options": {**OPTIONS, "num_predict": 1},
+            # num_predict=1: solo interesa el recuento de tokens del prompt y
+            # dejar el modelo cargado, no la respuesta.
+            "options": {**OPCIONES_GENERACION, "num_predict": 1},
         },
     )
 
+    num_ctx = OPCIONES_GENERACION["num_ctx"]
+    num_predict = OPCIONES_GENERACION["num_predict"]
     prompt_tokens = body.get("prompt_eval_count", 0)
-    print(f"   prompt más largo: {prompt_tokens} tokens (num_ctx={OPTIONS['num_ctx']})")
-    if prompt_tokens + OPTIONS["num_predict"] > OPTIONS["num_ctx"]:
+    print(f"   prompt más largo: {prompt_tokens} tokens (num_ctx={num_ctx})")
+    if prompt_tokens + num_predict > num_ctx:
         raise SystemExit(
             f"El prompt más largo ocupa {prompt_tokens} tokens y con "
-            f"num_predict={OPTIONS['num_predict']} no cabe en num_ctx="
-            f"{OPTIONS['num_ctx']}. Ollama truncaría sin avisar."
+            f"num_predict={num_predict} no cabe en num_ctx={num_ctx}. "
+            "Ollama truncaría sin avisar."
         )
 
     entorno: dict[str, Any] = {
@@ -403,6 +276,7 @@ def llamar_modelo(
     modelo: str,
     ticket_texto: str,
     schema: dict[str, Any],
+    plantilla: str,
     host: str,
     forzar: bool,
 ) -> dict[str, Any]:
@@ -410,16 +284,15 @@ def llamar_modelo(
     forzar=False -> sin `format`; el esquema solo va como texto en el prompt."""
     payload: dict[str, Any] = {
         "model": modelo,
-        "system": system_prompt(schema),
-        "prompt": ticket_texto,
+        "messages": construir_mensajes(ticket_texto, schema, plantilla),
         "stream": False,
-        "options": OPTIONS,
+        "options": OPCIONES_GENERACION,
     }
     if forzar:
-        payload["format"] = schema
+        payload["format"] = schema_para_ollama(schema)
 
     inicio = time.perf_counter()
-    body = post_ollama(host, "/api/generate", payload)
+    body = post_ollama(host, "/api/chat", payload)
     duracion = time.perf_counter() - inicio
 
     ns = 1e9
@@ -427,7 +300,7 @@ def llamar_modelo(
     eval_s = body.get("eval_duration", 0) / ns
 
     return {
-        "texto_crudo": body.get("response", ""),
+        "texto_crudo": body.get("message", {}).get("content", ""),
         # Reloj de pared: incluye red y cola si alguien más usa el servidor.
         "tiempo_s": round(duracion, 2),
         # Tiempos internos de Ollama: no incluyen cola. load_s > 0 en un ticket
@@ -444,23 +317,6 @@ def llamar_modelo(
 # ---------------------------------------------------------------------------
 # Análisis y puntuación
 # ---------------------------------------------------------------------------
-
-
-def clasificar_fallo_parseo(
-    texto: str, error: json.JSONDecodeError, done_reason: str | None
-) -> str:
-    t = texto.strip()
-    if done_reason == "length":
-        return "truncado_num_predict"
-    if not t:
-        return "respuesta_vacia"
-    if t.startswith("```"):
-        return "envuelto_en_markdown"
-    if not t.startswith(("{", "[")):
-        return "texto_antes_del_json"
-    if error.msg.startswith("Extra data"):
-        return "texto_despues_del_json"
-    return "json_malformado"
 
 
 def analizar_respuesta(
@@ -507,6 +363,26 @@ def puntuar(extraido: Any, esperado: dict[str, Any]) -> dict[str, dict[str, bool
     }
 
 
+def _precision_por_campo(
+    resultados: list[dict[str, Any]], bloque: str, campos: list[str]
+) -> dict[str, float | None]:
+    """Fracción de aciertos de cada campo.
+
+    Solo cuentan los tickets cuyo ground truth incluye ese campo: si un fichero
+    de referencia no trae "sentimiento", ese ticket no debe entrar ni en el
+    numerador ni en el denominador de ese campo.
+    """
+    precision = {}
+    for campo in campos:
+        aciertos = [
+            r["puntuacion"][bloque][campo]
+            for r in resultados
+            if campo in r["puntuacion"][bloque]
+        ]
+        precision[campo] = _ratio(sum(aciertos), len(aciertos))
+    return precision
+
+
 def agregar(detalle: list[dict[str, Any]]) -> dict[str, Any]:
     agregado: dict[str, Any] = {
         "llamadas_fallidas": sum(1 for d in detalle if d.get("error_llamada")),
@@ -514,22 +390,6 @@ def agregar(detalle: list[dict[str, Any]]) -> dict[str, Any]:
     for modo in ("forzado", "libre"):
         ok = [d[modo] for d in detalle if d.get(modo)]
         validos = sum(1 for r in ok if r["json_valido_a_la_primera"])
-
-        precision = {}
-        for c in ENUM_FIELDS:
-            vals = [
-                r["puntuacion"]["enum"][c] for r in ok if c in r["puntuacion"]["enum"]
-            ]
-            precision[c] = _ratio(sum(vals), len(vals))
-
-        orientativo = {}
-        for c in FREE_TEXT_FIELDS:
-            vals = [
-                r["puntuacion"]["texto_libre_orientativo"][c]
-                for r in ok
-                if c in r["puntuacion"]["texto_libre_orientativo"]
-            ]
-            orientativo[c] = _ratio(sum(vals), len(vals))
 
         agregado[modo] = {
             "n": len(ok),
@@ -552,8 +412,10 @@ def agregar(detalle: list[dict[str, Any]]) -> dict[str, Any]:
                     "accion_relleno",
                 )
             },
-            "precision_enum": precision,
-            "exact_match_texto_libre_orientativo": orientativo,
+            "precision_enum": _precision_por_campo(ok, "enum", ENUM_FIELDS),
+            "exact_match_texto_libre_orientativo": _precision_por_campo(
+                ok, "texto_libre_orientativo", FREE_TEXT_FIELDS
+            ),
         }
     return agregado
 
@@ -610,10 +472,17 @@ def verificar_ground_truth(
 def verificar_referencia(
     ref: dict[str, Any], cabecera: dict[str, Any], gt_hashes: dict[str, str]
 ) -> None:
-    """Aborta si la corrida de referencia no es comparable con la actual."""
+    """Aborta si la corrida de referencia no es comparable con la actual.
+
+    Se comparan todas las entradas que pueden mover los resultados: el modelo
+    (y su digest exacto), el esquema, el prompt, los tickets, el ground truth y
+    las opciones de generación. Si alguna difiere, la tabla compararía cosas
+    distintas y parecería que el backend diverge cuando lo que ha cambiado es
+    otra cosa.
+    """
     r = ref["resumen"]
     problemas = []
-    for clave in ("modelo", "schema_sha", "tickets", "opciones"):
+    for clave in ("modelo", "schema_sha", "prompt_sha", "tickets", "opciones"):
         if r.get(clave) != cabecera[clave]:
             problemas.append(
                 f"{clave}: referencia={r.get(clave)!r} actual={cabecera[clave]!r}"
@@ -684,6 +553,7 @@ def ejecutar_benchmark(
     modelo: str, host: str, nodo: str, ignorar_spill: bool, referencia: Path | None
 ) -> None:
     schema = cargar_schema()
+    plantilla = RUTA_PROMPT.read_text(encoding="utf-8")
     tickets = listar_tickets()
     if not tickets:
         raise SystemExit(f"No hay tickets con ground truth en {TICKETS_DIR}.")
@@ -695,9 +565,10 @@ def ejecutar_benchmark(
     ref = json.loads(referencia.read_text(encoding="utf-8")) if referencia else None
 
     print(f"Servidor: {host} · nodo: {nodo} · {len(tickets)} tickets")
+    print(f"Prompt:   {RUTA_PROMPT.name}")
     print(f"Calentando {modelo}...")
     entorno = calentar_y_verificar(
-        modelo, host, schema, list(textos.values()), ignorar_spill, nodo
+        modelo, host, schema, plantilla, list(textos.values()), ignorar_spill, nodo
     )
 
     RESULTS_DIR.mkdir(exist_ok=True)
@@ -710,9 +581,11 @@ def ejecutar_benchmark(
         "nodo": nodo,
         "host": host,
         "inicio": ahora(),
-        "opciones": OPTIONS,
+        "opciones": OPCIONES_GENERACION,
         "timeout_s": TIMEOUT_S,
-        "schema_sha": huella(SCHEMA_PATH),
+        "schema_sha": huella(RUTA_SCHEMA),
+        "prompt": RUTA_PROMPT.name,
+        "prompt_sha": huella(RUTA_PROMPT),
         "tickets": tickets,
         "spill_ignorado": ignorar_spill,
         "entorno": entorno,
@@ -736,7 +609,8 @@ def ejecutar_benchmark(
             for modo, forzar in (("forzado", True), ("libre", False)):
                 print(f"-> {t} ({modo})...")
                 r = analizar_respuesta(
-                    llamar_modelo(modelo, textos[t], schema, host, forzar), schema
+                    llamar_modelo(modelo, textos[t], schema, plantilla, host, forzar),
+                    schema,
                 )
                 r["puntuacion"] = puntuar(r["extraido"], esperado)
                 r["calidad"] = evaluar_calidad(r["extraido"], textos[t])
