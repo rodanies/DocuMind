@@ -50,6 +50,29 @@ Estado de verificación (Semana 1):
 
 `num_ctx` = **4096**, mismo valor en el cliente y en el benchmark (Semana 2). El prompt más largo medido ocupa 1585 tokens y la salida ronda los 200, así que con `num_predict = 1024` el techo son ~2600 y sobra margen. No se sube a 8192 porque Ollama reserva KV cache por cada slot y el servicio corre con `OLLAMA_NUM_PARALLEL=3`: el coste en VRAM se multiplicaría por tres sin necesidad demostrada.
 
+### Concordancia entre nodos (Semana 2)
+
+El enunciado advierte que los dos nodos usan backends distintos (ROCm/HIP en el AMD, Metal/llama.cpp en el Mac) y que "la misma cuantización puede dar salidas ligeramente diferentes por precisión numérica". Medido: el mismo modelo (digest `7cdf5a0187d5`), el mismo prompt, los mismos 10 tickets, `temperature = 0` y `seed = 42` en ambos.
+
+| Concordancia Mac vs AMD, modo forzado | Valor |
+| --- | --- |
+| `categoria` / `prioridad` / `sentimiento` | 1,00 / 1,00 / 1,00 |
+| `producto` / `accion` / `resumen` | 0,90 / 0,60 / 0,30 |
+| Salida idéntica carácter a carácter | 0,30 |
+| Tiempo medio por ticket | 10,24 s en el Mac frente a 2,55 s en el AMD |
+
+**Los campos que se puntúan coinciden al 100 %; el texto libre diverge en 7 de cada 10 tickets.** La precisión medida es idéntica en los dos nodos (`categoria` 0,90 · `prioridad` 0,80 · `sentimiento` 0,90) y también lo son la tasa de JSON válido (10/10) y la evidencia literal (9/10).
+
+La asimetría es estructural: un enum es una elección entre pocas opciones discretas y una diferencia de precisión numérica rara vez cambia la ganadora, mientras que el texto libre encadena cientos de decisiones y basta con que una se resuelva distinto para que la frase entera cambie. `temperature = 0` y `seed = 42` garantizan determinismo **dentro de un nodo**, no entre nodos: fijan el muestreo, no la aritmética del backend.
+
+Consecuencias prácticas:
+
+- Las métricas oficiales se generan en el AMD, como ya fijaba el enunciado, pero **las de los campos enum son reproducibles en cualquiera de los dos nodos**.
+- Cualquier cifra sobre `resumen`, `producto` o `accion` debe indicar en qué nodo se generó.
+- El Mac sirve de respaldo funcional —mismas decisiones, misma calidad— a cambio de multiplicar por cuatro el tiempo por documento.
+
+*Limitación de esta medición:* el Mac corría Ollama 0.34.0 y el AMD 0.34.1. Ollama empaqueta su propio llama.cpp, así que la divergencia observada no se puede atribuir en exclusiva al backend sin igualar antes las versiones. Corridas: `benchmarks/results_qwen2.5_14b-instruct-q4_K_M_mac_20260920-2329.json` y su referencia `..._amd_20260920-2257.json`.
+
 ## 8. Métricas y comparativa local vs. referencia
 
 `<TBD — Semana 3>`
@@ -75,4 +98,4 @@ documind/
 
 ---
 
-*Documento vivo — última revisión: Semana 1.*
+*Documento vivo — última revisión: Semana 2.*
