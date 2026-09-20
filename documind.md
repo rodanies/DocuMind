@@ -114,7 +114,7 @@ Benchmark en el servidor AMD (`benchmarks/benchmark_model.py`), sobre los **10 t
 
 **Razonamiento.** El criterio dominante (JSON válido a la primera) empata al 100 % en ambos, así que no discrimina. En precisión, el 32B no mejora al 14B (con `n = 10`, una diferencia de un ticket son 10 puntos: no es una señal significativa, pero desde luego no favorece al 32B). En velocidad, el 14B es 1,8 veces más rápido. Aplicando la regla del propio criterio —*si el 14B alcanza fiabilidad suficiente, se elige el 14B*— se elige el **14B**.
 
-**Limitaciones que conviene recordar.** El modo forzado deja de discriminar entre modelos porque la gramática restringe la sintaxis; por eso el benchmark mide también el modo libre (también 10/10 en ambos). `sentimiento` (70 %) es el campo más débil en los dos modelos: es el primero a vigilar en la Semana 3. Todas las cifras son del nodo AMD y con `num_ctx = 4096` (ver decisiones abiertas).
+**Limitaciones que conviene recordar.** El modo forzado deja de discriminar entre modelos porque la gramática restringe la sintaxis; por eso el benchmark mide también el modo libre (también 10/10 en ambos). `sentimiento` (70 %) es el campo más débil en los dos modelos: es el primero a vigilar en la Semana 3. Todas las cifras son del nodo AMD y con `num_ctx = 4096`, que es el valor fijado en la Semana 2.
 
 ### ✅ Decisión de la vía de salida estructurada: JSON Schema (`format`)
 
