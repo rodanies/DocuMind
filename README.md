@@ -16,7 +16,7 @@ Recibe tickets de soporte técnico sin estructurar (`.txt`, `.pdf`) desde una ca
 
 | Componente | Elección |
 | --- | --- |
-| Modelo de producción | Qwen2.5-14B-Instruct Q4 (`qwen2.5:14b-instruct-q4_K_M`) — elegido en la Semana 1: mismo 100 % de JSON válido que el 32B, precisión no inferior y 1,8× más rápido (2,6 s vs 4,7 s por ticket). Detalle en `documind.md` |
+| Modelo de producción | Qwen2.5-14B-Instruct Q4 (`qwen2.5:14b-instruct-q4_K_M`) — elegido en la Semana 1 y confirmado en la Semana 2 al re-medir con el prompt real de producción: mismo 100 % de JSON válido que el 32B, precisión equivalente (el 32B solo gana un ticket en `categoria`) y 2,0× más rápido (2,6 s vs 5,0 s). Sin gramática es además **más** fiable que el 32B: 10/10 frente a 9/10. Detalle en `documind.md` |
 | Vía de salida estructurada | JSON Schema (`format` de Ollama) — elegida en la Semana 1 por su menor coste en tokens (≈ −46 % de entrada frente a tool calling en la primera llamada) |
 | Servidor de inferencia | Ollama, servidor principal (Ryzen 7 5800X3D · RX 7900XTX 24GB · Linux/ROCm) |
 | Nodo secundario | MacBook M2 Max (macOS · MLX/llama.cpp) — iteración y respaldo |

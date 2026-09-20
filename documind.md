@@ -116,6 +116,31 @@ Benchmark en el servidor AMD (`benchmarks/benchmark_model.py`), sobre los **10 t
 
 **Limitaciones que conviene recordar.** El modo forzado deja de discriminar entre modelos porque la gramática restringe la sintaxis; por eso el benchmark mide también el modo libre (también 10/10 en ambos). `sentimiento` (70 %) es el campo más débil en los dos modelos: es el primero a vigilar en la Semana 3. Todas las cifras son del nodo AMD y con `num_ctx = 4096`, que es el valor fijado en la Semana 2.
 
+> ⚠️ **Estas cifras quedaron invalidadas en la Semana 2.** El benchmark no medía el pipeline real: usaba su propio prompt (con el esquema JSON incrustado), otro endpoint y enviaba el esquema sin limpiar. La tabla de arriba se conserva porque es el dato con el que se tomó la decisión, no porque siga siendo válida. Las cifras vigentes están en "Re-medición de la Semana 2", más abajo.
+
+### 🔁 Re-medición de la Semana 2 (prompt de producción)
+
+Una vez el benchmark pasó a construir sus peticiones con las mismas piezas que `src/llm_client.py` (mismo prompt, mismo endpoint `/api/chat`, mismo esquema enviado como `format`, mismas opciones), se repitió la medición sobre los mismos 10 tickets y el mismo ground truth.
+
+| Modo forzado (el de producción) | 14B | 32B |
+|---|---|---|
+| JSON válido a la primera | 10/10 | 10/10 |
+| Precisión `categoria` / `prioridad` / `sentimiento` | 90 % / 80 % / 90 % | 100 % / 80 % / 90 % |
+| Evidencia literal | 9/10 | 9/10 |
+| Tiempo medio por documento | 2,55 s | 5,01 s |
+| Velocidad | 69,1 tok/s | 34,6 tok/s |
+
+| Modo libre (sin gramática) | 14B | 32B |
+|---|---|---|
+| JSON válido a la primera | 10/10 | 9/10 (1 `json_malformado`) |
+| Evidencia literal | 9/10 | 8/10 |
+
+**La decisión no cambia, y el argumento mejora.** En la Semana 1 el 14B ganaba por velocidad con la precisión empatada. Ahora se añade que, al quitarle la gramática, el 14B es **más** fiable que el 32B (10/10 frente a 9/10): el único fallo de parseo de todo el proyecto lo produjo el modelo grande, que se dejó la comilla de apertura de un valor. El 32B solo aventaja al 14B en un ticket de `categoria`, que con `n = 10` no es señal, y cuesta el doble de tiempo.
+
+**Lo que sí se movió: `sentimiento` sube del 70 % al 90 %** en ambos modelos. El campo señalado como el más débil del proyecto lo era, en parte, por el prompt con el que se medía.
+
+**Un fallo que la gramática tapaba.** Al re-medir salió que `describir_campos()` aplanaba los campos anidados a `meta.evidencia` y `meta.omitidos`, sin decir en ningún sitio que fueran un objeto. En modo libre el modelo obedecía al pie de la letra y devolvía claves de primer nivel llamadas literalmente `"meta.evidencia"`: 0/10 conformes al esquema. En producción no se notaba nunca porque `format` impone la estructura correcta. Corregido para que el prompt describa el anidamiento. La corrida que lo destapó es `benchmarks/results_qwen2.5_14b-instruct-q4_K_M_amd_20260920-2254.json`, que se conserva como evidencia y **no debe usarse como métrica**.
+
 ### ✅ Decisión de la vía de salida estructurada: JSON Schema (`format`)
 
 Se usa el parámetro `format` de Ollama con el esquema del proyecto, no tool calling.
