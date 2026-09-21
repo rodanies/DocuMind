@@ -172,10 +172,20 @@ def justifican_reintento(avisos: list[str]) -> list[str]:
     anotados). El feedback del reintento se construye a partir de los avisos
     devueltos, en el orden en que se devuelvan.
 
-    Datos para decidir, medidos sobre los 10 tickets del benchmark (14B,
-    modo forzado, nodo AMD):
-      - evidencia_literal falla en 1 de cada 10.
-      - accion_relleno y accion_una_palabra: 0 de 10.
-      - cada llamada cuesta ~2,6 s de GPU.
+    Decisión (Semana 2): se reintenta por los tres avisos.
+      - evidencia_literal falla en 1 de cada 10 tickets (14B, modo forzado,
+        nodo AMD). En un lote de 30 son ~3 reintentos, unos 8 s de GPU, y
+        compensa: meta.evidencia es lo que hace verificable la extracción.
+        Un resumen correcto con la evidencia parafraseada funciona, pero no
+        se puede auditar.
+      - accion_relleno y accion_una_palabra no se han disparado nunca (0 de
+        10), pero son violaciones explícitas del esquema ("nunca valores de
+        relleno", "un verbo suelto no es válido"). Reintentar por ellas es
+        barato precisamente porque casi no ocurren.
+
+    El filtro por FEEDBACK_POR_AVISO hace que solo se reintente por lo que se
+    le sabe explicar al modelo. Si se añade un indicador nuevo en avisos_de()
+    sin su texto de feedback, la salida queda como "degradado" con el aviso
+    anotado, en vez de reintentar a ciegas o de fallar con KeyError.
     """
-    # TODO
+    return [aviso for aviso in avisos if aviso in FEEDBACK_POR_AVISO]
