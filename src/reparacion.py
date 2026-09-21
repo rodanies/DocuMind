@@ -19,6 +19,7 @@ decir con números cuántas veces se ha activado.
 from __future__ import annotations
 
 import json
+from typing import Any
 
 # Los tipos de fallo, de más concreto a más genérico. El orden en el que se
 # comprueban importa: una respuesta truncada también empieza por "{", así
@@ -62,3 +63,104 @@ def clasificar_fallo_parseo(
     if error.msg.startswith("Extra data"):
         return "texto_despues_del_json"
     return "json_malformado"
+
+
+# ---------------------------------------------------------------------------
+# Reparación
+# ---------------------------------------------------------------------------
+# Regla que ordena todo lo de abajo: se puede QUITAR lo que el modelo añadió
+# de más, nunca AÑADIR lo que le faltó. Rellenar un JSON truncado sería
+# inventarse contenido y presentarlo como extraído del ticket.
+
+
+def _desenvolver_markdown(texto: str) -> str | None:
+    """Quita la valla de markdown que envuelve al objeto: ```json ... ```
+
+    Devuelve None si el texto no empieza por una valla, para que quien llama
+    sepa que esta técnica no aplica y pruebe la siguiente.
+    """
+    t = texto.strip()
+    if not t.startswith("```"):
+        return None
+    # La primera línea es la valla de apertura (```json, ```JSON o ```) y se
+    # descarta entera. Del resto se corta por la última valla de cierre.
+    if "\n" not in t:
+        return None
+    cuerpo = t.split("\n", 1)[1]
+    return cuerpo.rsplit("```", 1)[0].strip() or None
+
+
+def _recortar_alrededor_del_objeto(texto: str) -> str | None:
+    """Se queda con el primer objeto JSON completo que aparezca en el texto.
+
+    Cubre los dos casos de texto sobrante: "Aquí tienes el resultado: {...}"
+    y "{...} Espero que te sirva".
+
+    Cuenta llaves para encontrar dónde cierra el objeto, pero ignorando las
+    que estén dentro de una cadena: la evidencia copia texto del ticket, y un
+    ticket puede contener perfectamente una llave. Sin esa precaución el
+    recorte cortaría por el sitio equivocado.
+    """
+    inicio = texto.find("{")
+    if inicio == -1:
+        return None
+
+    profundidad = 0
+    en_cadena = False
+    escapado = False
+    for i, c in enumerate(texto[inicio:], start=inicio):
+        if escapado:            # este carácter va escapado: no se interpreta
+            escapado = False
+        elif c == "\\":
+            escapado = True
+        elif c == '"':
+            en_cadena = not en_cadena
+        elif not en_cadena:
+            if c == "{":
+                profundidad += 1
+            elif c == "}":
+                profundidad -= 1
+                if profundidad == 0:
+                    return texto[inicio : i + 1]
+    return None  # nunca cerró: el objeto está incompleto, no recortable
+
+
+# En orden de aplicación. Se aplican en cascada sobre el texto ya retocado,
+# porque un caso real puede acumular dos problemas (una valla de markdown y
+# además una frase detrás del objeto).
+TECNICAS = (
+    ("desenvolver_markdown", _desenvolver_markdown),
+    ("recortar_alrededor_del_objeto", _recortar_alrededor_del_objeto),
+)
+
+
+def reparar(texto: str, done_reason: str | None = None) -> tuple[Any, str | None]:
+    """Intenta sacar un objeto JSON de una respuesta que no parseó.
+
+    Devuelve (datos, tecnicas_aplicadas) o (None, None) si no hay arreglo
+    honesto. Las técnicas se devuelven unidas por "+" para poder contar
+    después cuál hizo falta y cuántas veces.
+
+    Dos casos se declaran irreparables de entrada, y es una decisión, no una
+    limitación:
+      - respuesta vacía: no hay nada que reparar.
+      - truncada por num_predict: falta contenido. Cerrar las llaves a mano
+        produciría un JSON válido con campos inventados o ausentes, que es
+        peor que un fallo declarado.
+    """
+    if done_reason == "length" or not texto.strip():
+        return None, None
+
+    aplicadas: list[str] = []
+    actual = texto
+    for nombre, tecnica in TECNICAS:
+        resultado = tecnica(actual)
+        if resultado is None:
+            continue
+        actual = resultado
+        aplicadas.append(nombre)
+        try:
+            return json.loads(actual), "+".join(aplicadas)
+        except json.JSONDecodeError:
+            continue  # sigue rota; prueba la siguiente técnica encima
+    return None, None

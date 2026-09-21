@@ -116,3 +116,66 @@ def evaluar_calidad(extraido: Any, ticket: str) -> dict[str, bool]:
         # problema que tiene es ser relleno, no ser corta.
         "accion_una_palabra": not es_relleno and len(accion.split()) == 1,
     }
+
+
+# ---------------------------------------------------------------------------
+# Puerta de calidad: de indicadores a decisión
+# ---------------------------------------------------------------------------
+
+# Lo que se le dice al modelo en el reintento cuando un indicador falla. Es
+# texto que va dentro de la conversación, así que habla en segunda persona y
+# describe el arreglo, no el diagnóstico.
+FEEDBACK_POR_AVISO = {
+    "evidencia_literal": (
+        "El fragmento que has puesto en meta.evidencia no aparece literalmente "
+        "en el ticket. Cópialo tal cual del texto original, carácter a carácter, "
+        "sin reescribirlo, resumirlo ni corregir su ortografía."
+    ),
+    "accion_relleno": (
+        "El campo accion no puede ser un valor vacío ni de relleno como 'N/A' o "
+        "'ninguna'. Indica la gestión concreta que corresponde, aunque el ticket "
+        "no requiera intervención técnica."
+    ),
+    "accion_una_palabra": (
+        "El campo accion debe ser un verbo en infinitivo seguido de su objeto "
+        "(por ejemplo, 'revisar los permisos del usuario'). Un verbo suelto no "
+        "describe qué hay que hacer."
+    ),
+}
+
+
+def avisos_de(calidad: dict[str, bool]) -> list[str]:
+    """Nombres de los indicadores que han salido mal.
+
+    Cuidado con el sentido de cada uno, porque no es el mismo: en
+    `evidencia_literal` lo bueno es True (la evidencia está copiada), mientras
+    que en `accion_relleno` y `accion_una_palabra` lo bueno es False (no hay
+    relleno, no es una sola palabra). Escribir esto con un bucle sobre el
+    diccionario obligaría a recordar la polaridad de cada clave; explícito es
+    más largo y no se equivoca.
+    """
+    avisos = []
+    if not calidad.get("evidencia_literal"):
+        avisos.append("evidencia_literal")
+    if calidad.get("accion_relleno"):
+        avisos.append("accion_relleno")
+    if calidad.get("accion_una_palabra"):
+        avisos.append("accion_una_palabra")
+    return avisos
+
+
+def justifican_reintento(avisos: list[str]) -> list[str]:
+    """De los avisos detectados, cuáles merecen gastar otra llamada al modelo.
+
+    Devuelve el subconjunto de `avisos` por el que sí se reintenta. Si
+    devuelve una lista vacía, la salida se entrega como está (con los avisos
+    anotados). El feedback del reintento se construye a partir de los avisos
+    devueltos, en el orden en que se devuelvan.
+
+    Datos para decidir, medidos sobre los 10 tickets del benchmark (14B,
+    modo forzado, nodo AMD):
+      - evidencia_literal falla en 1 de cada 10.
+      - accion_relleno y accion_una_palabra: 0 de 10.
+      - cada llamada cuesta ~2,6 s de GPU.
+    """
+    # TODO
