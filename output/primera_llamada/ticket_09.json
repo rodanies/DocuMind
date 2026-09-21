@@ -1,0 +1,104 @@
+{
+  "ticket": "data/tickets/ticket_09.txt",
+  "estado": "conforme",
+  "datos": {
+    "resumen": "La aplicación se cierra constantemente, especialmente al subir archivos, afectando el trabajo diario del usuario. El impacto es significativo por su uso frecuente.",
+    "categoria": "software",
+    "prioridad": "alta",
+    "producto": "aplicación móvil",
+    "accion": "investigar los errores de cierre inesperado en la aplicación móvil",
+    "sentimiento": "frustrado",
+    "meta": {
+      "evidencia": "Llevo dos días con la aplicación cerrándose sola cada pocos minutos, sobre todo cuando intento subir una foto o un documento.",
+      "omitidos": []
+    }
+  },
+  "avisos": [],
+  "errores_esquema": [],
+  "intentos": [
+    {
+      "modelo": "qwen2.5:14b-instruct-q4_K_M",
+      "url": "http://100.83.230.55:11434",
+      "datos": {
+        "resumen": "La aplicación se cierra constantemente, especialmente al subir archivos, afectando el trabajo diario del usuario. El impacto es significativo por su uso frecuente.",
+        "categoria": "software",
+        "prioridad": "alta",
+        "producto": "aplicación móvil",
+        "accion": "investigar los errores de cierre inesperado en la aplicación móvil",
+        "sentimiento": "frustrado",
+        "meta": {
+          "evidencia": "La aplicación se cierra constantemente, especialmente al subir archivos, afectando el trabajo diario del usuario.",
+          "omitidos": []
+        }
+      },
+      "crudo": "{\n  \"resumen\": \"La aplicación se cierra constantemente, especialmente al subir archivos, afectando el trabajo diario del usuario. El impacto es significativo por su uso frecuente.\",\n  \"categoria\": \"software\",\n  \"prioridad\": \"alta\",\n  \"producto\": \"aplicación móvil\",\n  \"accion\": \"investigar los errores de cierre inesperado en la aplicación móvil\",\n  \"sentimiento\": \"frustrado\",\n  \"meta\": {\n    \"evidencia\": \"La aplicación se cierra constantemente, especialmente al subir archivos, afectando el trabajo diario del usuario.\",\n    \"omitidos\": []\n  }\n}",
+      "json_valido": true,
+      "errores_esquema": [],
+      "calidad": {
+        "evidencia_literal": false,
+        "accion_relleno": false,
+        "accion_una_palabra": false
+      },
+      "metricas": {
+        "tiempo_pared_s": 4.857,
+        "tiempo_total_s": 4.736,
+        "carga_modelo_s": 1.706,
+        "tokens_prompt": 1619,
+        "tokens_salida": 143,
+        "tokens_por_s": 69.47
+      },
+      "opciones": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 1024
+      },
+      "done_reason": "stop",
+      "truncado_sospechoso": false
+    },
+    {
+      "modelo": "qwen2.5:14b-instruct-q4_K_M",
+      "url": "http://100.83.230.55:11434",
+      "datos": {
+        "resumen": "La aplicación se cierra constantemente, especialmente al subir archivos, afectando el trabajo diario del usuario. El impacto es significativo por su uso frecuente.",
+        "categoria": "software",
+        "prioridad": "alta",
+        "producto": "aplicación móvil",
+        "accion": "investigar los errores de cierre inesperado en la aplicación móvil",
+        "sentimiento": "frustrado",
+        "meta": {
+          "evidencia": "Llevo dos días con la aplicación cerrándose sola cada pocos minutos, sobre todo cuando intento subir una foto o un documento.",
+          "omitidos": []
+        }
+      },
+      "crudo": "{\n  \"resumen\": \"La aplicación se cierra constantemente, especialmente al subir archivos, afectando el trabajo diario del usuario. El impacto es significativo por su uso frecuente.\",\n  \"categoria\": \"software\",\n  \"prioridad\": \"alta\",\n  \"producto\": \"aplicación móvil\",\n  \"accion\": \"investigar los errores de cierre inesperado en la aplicación móvil\",\n  \"sentimiento\": \"frustrado\",\n  \"meta\": {\n    \"evidencia\": \"Llevo dos días con la aplicación cerrándose sola cada pocos minutos, sobre todo cuando intento subir una foto o un documento.\",\n    \"omitidos\": []\n  }\n}",
+      "json_valido": true,
+      "errores_esquema": [],
+      "calidad": {
+        "evidencia_literal": true,
+        "accion_relleno": false,
+        "accion_una_palabra": false
+      },
+      "metricas": {
+        "tiempo_pared_s": 2.308,
+        "tiempo_total_s": 2.274,
+        "carga_modelo_s": 0.003,
+        "tokens_prompt": 1845,
+        "tokens_salida": 149,
+        "tokens_por_s": 68.87
+      },
+      "opciones": {
+        "temperature": 0,
+        "seed": 42,
+        "num_ctx": 4096,
+        "num_predict": 1024
+      },
+      "done_reason": "stop",
+      "truncado_sospechoso": false
+    }
+  ],
+  "reparacion": null,
+  "prompt": "extraccion_v0.txt",
+  "utilizable": true,
+  "n_intentos": 2
+}

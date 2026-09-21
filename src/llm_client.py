@@ -15,10 +15,16 @@ descartó: mismo resultado con un 46% más de tokens de entrada. El razonamiento
 está en documind.md, la medición en output/primera_llamada/ticket_05.tools.json
 y el código en el historial de git.
 
+Dos niveles de uso:
+
+    extraer()         Una llamada, sin reintentos ni reparación. Es la pieza
+                      con la que se miden las métricas "a la primera".
+    extraer_ticket()  La interfaz del pipeline: reintenta, repara y clasifica
+                      el resultado en un estado. Es la que usa el lote.
+
 Lo que este módulo NO hace (a propósito):
-  - Reintentos y reparación de JSON  -> Semana 2 (en curso).
-  - Validación con pydantic          -> Semana 3 (rol B).
-    Aquí se valida con jsonschema contra documind_schema.json.
+  - Validación con pydantic -> Semana 3 (rol B). Aquí se valida con
+    jsonschema contra documind_schema.json.
 
 Configuración (variables de entorno, nunca hardcodeadas):
   DOCUMIND_OLLAMA_URL   p. ej. http://<host-tailscale>:11434
@@ -37,7 +43,8 @@ from typing import Any
 import requests
 from jsonschema import Draft202012Validator
 
-from calidad import evaluar_calidad
+from calidad import FEEDBACK_POR_AVISO, avisos_de, evaluar_calidad, justifican_reintento
+from reparacion import reparar
 
 RAIZ = Path(__file__).resolve().parent.parent
 RUTA_SCHEMA = RAIZ / "documind_schema.json"
@@ -46,8 +53,8 @@ RUTA_PROMPT = RAIZ / "prompts" / "extraccion_v0.txt"
 # Generación determinista: sin esto, dos ejecuciones del mismo ticket no son
 # comparables y las métricas miden ruido de muestreo, no el pipeline.
 #
-# num_ctx = 4096: el prompt más largo medido ocupa 1585 tokens y la salida
-# real ronda los 200, así que con num_predict=1024 el techo son ~2600 tokens
+# num_ctx = 4096: el prompt más largo medido ocupa 1630 tokens y la salida
+# real ronda los 200, así que con num_predict=1024 el techo son ~2650 tokens
 # y sobra margen. Subir a 8192 costaría VRAM x3, porque Ollama reserva KV
 # cache por cada slot y el servicio corre con OLLAMA_NUM_PARALLEL=3.
 #
@@ -62,6 +69,13 @@ OPCIONES_GENERACION: dict[str, Any] = {
 
 # La primera petición tras arrancar puede incluir la carga del modelo en VRAM.
 TIMEOUT_S = 300
+
+# Reintentos de TRANSPORTE (red, servidor), distintos de los reintentos por
+# calidad de la respuesta. Espera exponencial: 1 s, 2 s. Con tres personas
+# compartiendo el nodo, el caso típico es que el servidor esté ocupado
+# cargando un modelo y responda un momento después.
+REINTENTOS_TRANSPORTE = 2
+ESPERA_INICIAL_S = 1.0
 
 
 # ---------------------------------------------------------------------------
@@ -84,23 +98,30 @@ class LLMConnectionError(LLMError):
 
 
 # ---------------------------------------------------------------------------
-# Resultado
+# Resultados
 # ---------------------------------------------------------------------------
 
 
 @dataclass
 class ResultadoLlamada:
+    """Una llamada suelta al modelo, tal cual respondió."""
+
     modelo: str
     url: str
     datos: Any  # objeto parseado, o None si no hubo JSON
     crudo: str  # lo que devolvió el modelo, sin tocar
-    json_valido: bool  # parseable a la primera
+    json_valido: bool  # parseable a la primera, sin reparar nada
     errores_esquema: list[str] = field(default_factory=list)
-    # Indicadores de calidad (src/calidad.py). No invalidan la salida: son
-    # los que en el paso 7 decidirán si merece la pena reintentar.
+    # Indicadores de calidad (src/calidad.py). No invalidan la salida.
     calidad: dict[str, bool] = field(default_factory=dict)
     metricas: dict[str, Any] = field(default_factory=dict)
     opciones: dict[str, Any] = field(default_factory=dict)
+    # Lo dice Ollama: "length" significa que la generación se cortó al llegar
+    # a num_predict, es decir, que la respuesta está incompleta.
+    done_reason: str | None = None
+    # El prompt no cabía holgadamente en num_ctx. Ollama trunca el prompt en
+    # silencio, así que esta es la única señal de que pudo pasar.
+    truncado_sospechoso: bool = False
 
     @property
     def conforme(self) -> bool:
@@ -109,6 +130,48 @@ class ResultadoLlamada:
     def to_dict(self) -> dict[str, Any]:
         d = asdict(self)
         d["conforme"] = self.conforme
+        return d
+
+
+@dataclass
+class ResultadoExtraccion:
+    """Lo que devuelve extraer_ticket(): el resultado del ticket completo.
+
+    estado
+        "conforme"   JSON válido, conforme al esquema y sin avisos de calidad.
+                     `datos` se puede usar sin más.
+        "degradado"  Válido y conforme, pero con algún aviso de calidad que no
+                     se pudo arreglar. `datos` se entrega igual; `avisos` dice
+                     qué cojea. Hay que contarlos, no descartarlos.
+        "invalido"   No se logró un JSON conforme ni reintentando ni reparando.
+                     `datos` es None y hay que mirar `intentos[-1].crudo`.
+
+    Un fallo de INFRAESTRUCTURA no sale por aquí: se lanza LLMConnectionError,
+    igual que document_reader lanza DocumentReadError. Quien procesa el lote
+    decide si salta ese ticket o aborta la corrida.
+    """
+
+    estado: str
+    datos: Any
+    avisos: list[str] = field(default_factory=list)
+    errores_esquema: list[str] = field(default_factory=list)
+    # Una entrada por llamada al modelo. len(intentos) > 1 significa que la
+    # capa de reintentos se activó; es el dato con el que se podrá decir
+    # cuántas veces hizo falta sobre el lote entero.
+    intentos: list[ResultadoLlamada] = field(default_factory=list)
+    # Técnicas de reparación aplicadas, si hizo falta reparar.
+    reparacion: str | None = None
+    prompt: str = ""
+
+    @property
+    def utilizable(self) -> bool:
+        """¿Se puede escribir esta extracción en el informe final?"""
+        return self.estado in ("conforme", "degradado")
+
+    def to_dict(self) -> dict[str, Any]:
+        d = asdict(self)
+        d["utilizable"] = self.utilizable
+        d["n_intentos"] = len(self.intentos)
         return d
 
 
@@ -184,9 +247,12 @@ def describir_campos(schema: dict[str, Any]) -> str:
 
 
 def construir_mensajes(
-    texto: str, schema: dict[str, Any], plantilla: str
+    texto: str,
+    schema: dict[str, Any],
+    plantilla: str,
+    extra: list[dict[str, str]] | None = None,
 ) -> list[dict[str, str]]:
-    """Monta los dos mensajes que se le mandan al modelo.
+    """Monta los mensajes que se le mandan al modelo.
 
     El recorrido completo, de fichero a petición:
 
@@ -205,6 +271,9 @@ def construir_mensajes(
     El esquema entra dos veces en la petición y por motivos distintos: aquí
     como texto explicativo (las `description`, que el modelo sí lee), y en
     `extraer()` como `format`, que es la gramática que restringe la sintaxis.
+
+    `extra` son los mensajes de un reintento: la respuesta anterior del modelo
+    y lo que hay que corregir. Van detrás, como continuación de la charla.
     """
     if "{{CAMPOS}}" not in plantilla:
         raise ConfigError("La plantilla del prompt no contiene el marcador {{CAMPOS}}")
@@ -212,6 +281,7 @@ def construir_mensajes(
     return [
         {"role": "system", "content": system},
         {"role": "user", "content": f"Ticket:\n\n{texto}"},
+        *(extra or []),
     ]
 
 
@@ -245,19 +315,46 @@ def validar_esquema(datos: Any, schema: dict[str, Any]) -> list[str]:
 # ---------------------------------------------------------------------------
 
 
-def _post_chat(url: str, payload: dict[str, Any]) -> dict[str, Any]:
-    try:
-        r = requests.post(f"{url}/api/chat", json=payload, timeout=TIMEOUT_S)
-    except requests.Timeout as e:
-        raise LLMConnectionError(f"Timeout ({TIMEOUT_S}s) esperando a {url}") from e
-    except requests.ConnectionError as e:
-        raise LLMConnectionError(
-            f"No se pudo conectar con {url}. ¿Tailscale activo? "
-            "¿Ollama arrancado con OLLAMA_HOST=0.0.0.0?"
-        ) from e
-    if r.status_code != 200:
-        raise LLMConnectionError(f"HTTP {r.status_code} desde Ollama: {r.text[:500]}")
-    return r.json()
+def _post_chat(
+    url: str, payload: dict[str, Any], reintentos: int = REINTENTOS_TRANSPORTE
+) -> dict[str, Any]:
+    """POST a /api/chat, reintentando solo lo que puede ser pasajero.
+
+    Qué se reintenta y qué no:
+      - timeout, error de conexión, HTTP 5xx -> SÍ. El servidor puede estar
+        cargando un modelo, o Tailscale haber tenido un corte breve.
+      - HTTP 4xx -> NO. Significa que la petición está mal construida (un
+        modelo que no existe, un esquema que Ollama no sabe convertir a
+        gramática). Reintentarla devuelve el mismo error tres veces y retrasa
+        el fallo real en vez de enseñarlo.
+    """
+    espera = ESPERA_INICIAL_S
+    for intento in range(reintentos + 1):
+        try:
+            respuesta = requests.post(
+                f"{url}/api/chat", json=payload, timeout=TIMEOUT_S
+            )
+        except requests.Timeout:
+            fallo = LLMConnectionError(f"Timeout ({TIMEOUT_S} s) esperando a {url}")
+        except requests.ConnectionError:
+            fallo = LLMConnectionError(
+                f"No se pudo conectar con {url}. ¿Tailscale activo? "
+                "¿Ollama arrancado con OLLAMA_HOST=0.0.0.0?"
+            )
+        else:
+            if respuesta.status_code == 200:
+                return respuesta.json()
+            fallo = LLMConnectionError(
+                f"HTTP {respuesta.status_code} desde Ollama: {respuesta.text[:300]}"
+            )
+            if respuesta.status_code < 500:
+                raise fallo
+
+        if intento < reintentos:
+            time.sleep(espera)
+            espera *= 2
+
+    raise fallo
 
 
 def _segundos(nanosegundos: int) -> float:
@@ -276,7 +373,9 @@ def _metricas(resp: dict[str, Any], tiempo_pared: float) -> dict[str, Any]:
         "tokens_salida": tokens_salida,
         # Tokens por segundo de generación, sin contar la lectura del prompt.
         "tokens_por_s": (
-            round(tokens_salida / (duracion_salida / 1e9), 2) if duracion_salida else None
+            round(tokens_salida / (duracion_salida / 1e9), 2)
+            if duracion_salida
+            else None
         ),
     }
 
@@ -288,8 +387,13 @@ def extraer(
     modelo: str | None = None,
     schema: dict[str, Any] | None = None,
     plantilla: str | None = None,
+    extra: list[dict[str, str]] | None = None,
 ) -> ResultadoLlamada:
-    """Una llamada al modelo local para un ticket. Sin reintentos."""
+    """Una llamada al modelo local. Sin reintentos de calidad ni reparación.
+
+    Es la pieza de medir: lo que devuelve es lo que el modelo dio "a la
+    primera". Para procesar un ticket de verdad, usa extraer_ticket().
+    """
     if url is None or modelo is None:
         url_env, modelo_env = cargar_config()
         url, modelo = url or url_env, modelo or modelo_env
@@ -301,7 +405,7 @@ def extraer(
 
     payload: dict[str, Any] = {
         "model": modelo,
-        "messages": construir_mensajes(texto, schema, plantilla),
+        "messages": construir_mensajes(texto, schema, plantilla, extra),
         "stream": False,
         "options": OPCIONES_GENERACION,
         "format": schema_para_ollama(schema),
@@ -318,6 +422,7 @@ def extraer(
     except json.JSONDecodeError:
         datos, json_valido = None, False
 
+    metricas = _metricas(resp, tiempo)
     return ResultadoLlamada(
         modelo=modelo,
         url=url,
@@ -326,6 +431,145 @@ def extraer(
         json_valido=json_valido,
         errores_esquema=validar_esquema(datos, schema) if json_valido else [],
         calidad=evaluar_calidad(datos, texto),
-        metricas=_metricas(resp, tiempo),
+        metricas=metricas,
         opciones=OPCIONES_GENERACION,
+        done_reason=resp.get("done_reason"),
+        # Ollama trunca el prompt en silencio si no cabe. El benchmark lo
+        # comprueba antes de medir, pero los tickets que llegan al pipeline no
+        # pasan por ese calentamiento: aquí se detecta a posteriori.
+        truncado_sospechoso=(
+            metricas["tokens_prompt"] + OPCIONES_GENERACION["num_predict"]
+            > OPCIONES_GENERACION["num_ctx"]
+        ),
+    )
+
+
+# ---------------------------------------------------------------------------
+# Interfaz del pipeline
+# ---------------------------------------------------------------------------
+
+
+def _mensajes_de_reintento(respuesta_anterior: str, problemas: list[str]) -> list[dict[str, str]]:
+    """Continúa la conversación enseñándole al modelo qué salió mal.
+
+    Se le devuelve su propia respuesta y luego la corrección, porque así el
+    reintento es una petición distinta y no la misma de antes. Con
+    temperature=0 y seed=42 una llamada idéntica devolvería el MISMO texto
+    carácter a carácter: reintentar sin cambiar la entrada sería gastar GPU
+    para recibir el mismo fallo.
+
+    Se cambia la entrada y no la semilla a propósito. Todo el proyecto se
+    apoya en que la misma entrada da la misma salida, que es lo que hace
+    comparables las tablas; mover la semilla para "desatascar" al modelo
+    rompería esa propiedad justo en el camino más ejecutado.
+    """
+    return [
+        {"role": "assistant", "content": respuesta_anterior},
+        {
+            "role": "user",
+            "content": "La respuesta anterior tiene estos problemas:\n\n"
+            + "\n".join(f"- {p}" for p in problemas)
+            + "\n\nCorrígelos y devuelve de nuevo el objeto JSON completo.",
+        },
+    ]
+
+
+def extraer_ticket(
+    texto: str,
+    *,
+    prompt: Path | str | None = None,
+    max_reintentos: int = 1,
+    url: str | None = None,
+    modelo: str | None = None,
+    schema: dict[str, Any] | None = None,
+) -> ResultadoExtraccion:
+    """Procesa un ticket de principio a fin. **Esta es la interfaz del pipeline.**
+
+    Args:
+        texto: el ticket ya leído (document_reader.read_document lo da así).
+        prompt: plantilla a usar. Por defecto prompts/extraccion_v0.txt.
+        max_reintentos: llamadas ADICIONALES como mucho. 0 = una sola llamada.
+            Por defecto 1: a ~2,6 s por llamada, un lote de 30 tickets con
+            reintentos sin techo se va de las manos.
+
+    Devuelve un ResultadoExtraccion, cuyo `estado` dice si la salida es
+    utilizable. Mira su docstring para los tres estados.
+
+    Lanza:
+        LLMConnectionError: no se pudo hablar con Ollama tras los reintentos
+            de transporte. Es el equivalente a DocumentReadError de la lectura:
+            captúralo por ticket si no quieres que un fallo tire el lote entero.
+        ConfigError: faltan DOCUMIND_OLLAMA_URL o DOCUMIND_MODEL.
+
+    Ejemplo de uso en un lote:
+
+        for fichero in carpeta.glob("*.txt"):
+            try:
+                res = extraer_ticket(read_document(fichero))
+            except LLMError as e:
+                registrar_fallo(fichero, e)
+                continue
+            if res.utilizable:
+                guardar(fichero, res.datos, avisos=res.avisos)
+            else:
+                registrar_invalido(fichero, res.intentos[-1].crudo)
+    """
+    schema = schema if schema is not None else cargar_schema()
+    ruta_prompt = Path(prompt) if prompt is not None else RUTA_PROMPT
+    plantilla = ruta_prompt.read_text(encoding="utf-8")
+
+    intentos: list[ResultadoLlamada] = []
+    extra: list[dict[str, str]] = []
+    datos: Any = None
+    reparacion: str | None = None
+    errores: list[str] = []
+    avisos: list[str] = []
+
+    for numero in range(max_reintentos + 1):
+        llamada = extraer(
+            texto,
+            url=url,
+            modelo=modelo,
+            schema=schema,
+            plantilla=plantilla,
+            extra=extra,
+        )
+        intentos.append(llamada)
+
+        # 1. ¿Hay JSON? Si no parseó, se intenta reparar antes de rendirse.
+        datos, reparacion = llamada.datos, None
+        if not llamada.json_valido:
+            datos, reparacion = reparar(llamada.crudo, llamada.done_reason)
+
+        # 2. ¿Cumple el esquema?
+        errores = (
+            validar_esquema(datos, schema)
+            if datos is not None
+            else ["(raíz): la respuesta no contenía JSON reparable"]
+        )
+
+        # 3. ¿Pasa la puerta de calidad? (solo tiene sentido si hay objeto)
+        avisos = avisos_de(evaluar_calidad(datos, texto)) if not errores else []
+
+        # 4. ¿Merece la pena volver a preguntar?
+        problemas = errores or [FEEDBACK_POR_AVISO[a] for a in justifican_reintento(avisos)]
+        if not problemas or numero == max_reintentos:
+            break
+        extra = _mensajes_de_reintento(llamada.crudo, problemas)
+
+    if errores:
+        estado = "invalido"
+    elif avisos:
+        estado = "degradado"
+    else:
+        estado = "conforme"
+
+    return ResultadoExtraccion(
+        estado=estado,
+        datos=None if errores else datos,
+        avisos=avisos,
+        errores_esquema=errores,
+        intentos=intentos,
+        reparacion=reparacion,
+        prompt=ruta_prompt.name,
     )
