@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_06.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El usuario agradece la ayuda recibida por un técnico en la resolución de un problema de sincronización de archivos.",
+    "categoria": "consulta",
+    "prioridad": "baja",
+    "producto": "sincronización de archivos",
+    "accion": "registrar el agradecimiento del usuario",
+    "sentimiento": "positivo",
+    "meta": {
+      "evidencia": "Solo quería escribir para agradecer a la persona que me atendió ayer por chat, creo que se llamaba Ana.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.31
+}

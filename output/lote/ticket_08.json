@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_08.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El equipo de Nébula Studios consulta sobre la integración con Slack en el plan Business, preguntando si permite notificaciones en canales específicos y si hay límite de usuarios para la integración. Esto es un factor importante para su decisión de contratar el plan.",
+    "categoria": "consulta",
+    "prioridad": "baja",
+    "producto": "integración con Slack",
+    "accion": "informar sobre las características de la integración con Slack en el plan Business",
+    "sentimiento": "neutro",
+    "meta": {
+      "evidencia": "Estamos valorando contratar el plan Business y queríamos saber si la integración con Slack permite recibir notificaciones en canales específicos, o solo en mensajes directos. También nos gustaría saber si hay límite de usuarios para esa integración.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 3.06
+}

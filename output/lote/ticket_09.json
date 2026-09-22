@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_09.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "La aplicación se cierra constantemente, especialmente al subir archivos, afectando el trabajo diario del usuario. El impacto es significativo por su uso frecuente.",
+    "categoria": "software",
+    "prioridad": "alta",
+    "producto": "aplicación móvil",
+    "accion": "investigar los errores de cierre repentino en la aplicación móvil",
+    "sentimiento": "frustrado",
+    "meta": {
+      "evidencia": "Llevo dos días con la aplicación cerrándose sola cada pocos minutos, sobre todo cuando intento subir una foto o un documento.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 2,
+  "reparacion": null,
+  "tiempo_s": 4.71
+}

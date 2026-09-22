@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_05.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El usuario reporta que los informes exportados a PDF desde el panel de analíticas aparecen en blanco, afectando su trabajo semanal. El problema comenzó después de una actualización reciente.",
+    "categoria": "software",
+    "prioridad": "alta",
+    "producto": "exportación PDF",
+    "accion": "investigar el problema de exportación a PDF en el panel de analíticas",
+    "sentimiento": "neutro",
+    "meta": {
+      "evidencia": "Cuando intento exportar cualquier informe a PDF desde el panel de analíticas, el archivo se descarga pero aparece en blanco, sin contenido.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.55
+}
