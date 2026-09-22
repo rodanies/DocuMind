@@ -48,7 +48,7 @@ Estado de verificación (Semana 1):
 - El servidor responde por Tailscale desde los equipos de Ángela y Antonio.
 - Ángela ha ejecutado el runbook, con lo que el procedimiento ya no depende solo de Daniel.
 
-`num_ctx` = **4096**, mismo valor en el cliente y en el benchmark (Semana 2). El prompt más largo medido ocupa 1585 tokens y la salida ronda los 200, así que con `num_predict = 1024` el techo son ~2600 y sobra margen. No se sube a 8192 porque Ollama reserva KV cache por cada slot y el servicio corre con `OLLAMA_NUM_PARALLEL=3`: el coste en VRAM se multiplicaría por tres sin necesidad demostrada.
+`num_ctx` = **4096**, mismo valor en el cliente y en el benchmark (Semana 2). El prompt más largo medido ocupa 1630 tokens y la salida ronda los 200, así que con `num_predict = 1024` el techo son ~2650 y sobra margen; la guarda `truncado_sospechoso` avisa si un ticket nuevo se acerca al límite. No se sube a 8192 porque no hace falta, no por VRAM: el KV cache pasaría de 2,25 a 4,50 GiB (el coste por token se paga tres veces, una por slot de `OLLAMA_NUM_PARALLEL=3`) y aun así cabría en los 24 GB. Medición en el runbook, §7.1.
 
 ### Concordancia entre nodos (Semana 2)
 

@@ -55,8 +55,9 @@ RUTA_PROMPT = RAIZ / "prompts" / "extraccion_v0.txt"
 #
 # num_ctx = 4096: el prompt más largo medido ocupa 1630 tokens y la salida
 # real ronda los 200, así que con num_predict=1024 el techo son ~2650 tokens
-# y sobra margen. Subir a 8192 costaría VRAM x3, porque Ollama reserva KV
-# cache por cada slot y el servicio corre con OLLAMA_NUM_PARALLEL=3.
+# y sobra margen. No se sube porque no hace falta, no por VRAM: con los tres
+# slots de OLLAMA_NUM_PARALLEL=3, 8192 llevaría el KV cache de 2,25 a 4,50
+# GiB, y cabe. Medido en docs/nodo_principal_ubuntu_2604.md, §7.1.
 #
 # num_predict = 1024: tope de generación. Sin él (por defecto -1) un modelo
 # que entra en bucle genera hasta agotar el timeout.
