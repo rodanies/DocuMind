@@ -247,7 +247,7 @@ export DOCUMIND_OLLAMA_URL="http://<IP-tailscale>:11434"
 ```
 
 `src/llm_client.py` y `src/primera_llamada.py` necesitan además `DOCUMIND_MODEL`.
-`src/benchmark_model.py` recibe el modelo con `--model` y acepta `--host` para
+`benchmarks/benchmark_model.py` recibe el modelo con `--model` y acepta `--host` para
 sobrescribir la URL puntualmente.
 
 No confundir con `OLLAMA_HOST`: esa es la variable **del servidor** (§4), que indica
@@ -356,11 +356,16 @@ ollama stop qwen2.5:14b-instruct-q4_K_M           # partir de modelo recién car
 
 Y nadie más usando el servidor mientras corre.
 
+Estas condiciones no son solo por los tiempos: **la propia salida del modelo
+depende del estado del servidor**. En la Semana 2, el mismo ticket con la misma
+semilla dio un `sentimiento` distinto según `NUM_PARALLEL` y la carga del
+momento (§7.1). Una corrida sin este protocolo no es una métrica.
+
 **Medir** (desde la raíz del repositorio, en cualquier equipo del tailnet):
 
 ```bash
 export DOCUMIND_OLLAMA_URL="http://<IP-tailscale>:11434"
-python src/benchmark_model.py --model qwen2.5:14b-instruct-q4_K_M --nodo amd
+python benchmarks/benchmark_model.py --model qwen2.5:14b-instruct-q4_K_M --nodo amd
 ```
 
 El script ya hace lo que antes había que hacer a mano:
@@ -376,18 +381,67 @@ El script ya hace lo que antes había que hacer a mano:
 **Después de medir:** devolver `OLLAMA_NUM_PARALLEL=3` en el override, reiniciar el
 servicio y confirmar con `systemctl show`.
 
-**Comparación AMD vs Mac** (advertencia 2 de `documind.md`, aún sin medir):
+**Comparación AMD vs Mac** (advertencia 2 de `documind.md`, medida en la Semana 2;
+resultados en el README, "Concordancia entre nodos"):
 
 ```bash
-python src/benchmark_model.py --model qwen2.5:14b-instruct-q4_K_M --nodo mac \
-  --referencia benchmarks/results_qwen2.5_14b-instruct-q4_K_M_amd_20260916-0839.json
+python benchmarks/benchmark_model.py --model qwen2.5:14b-instruct-q4_K_M --nodo mac \
+  --host http://127.0.0.1:11434 \
+  --referencia benchmarks/results_qwen2.5_14b-instruct-q4_K_M_amd_20260920-2257.json
 ```
+
+En el Mac, Ollama tiene que arrancarse también con `OLLAMA_NUM_PARALLEL=1`. Si se
+instaló con Homebrew y corre como servicio (`brew services`), se para con
+`brew services stop ollama` y se lanza a mano con las variables delante.
 
 **Recalcular precisión** tras corregir el ground truth, sin volver a llamar al modelo:
 
 ```bash
-python src/benchmark_model.py --rescore benchmarks/results_<...>.json
+python benchmarks/benchmark_model.py --rescore benchmarks/results_<...>.json
 ```
+
+### 7.1 Uso compartido con `NUM_PARALLEL=3` (medido en la Semana 2)
+
+Con el servicio en su configuración normal y el 14B, desde el tailnet:
+
+**VRAM.** 8,82 GiB con `NUM_PARALLEL=1` y 10,43 GiB con `NUM_PARALLEL=3`. La
+diferencia (1,61 GiB) es casi exactamente el KV cache de los dos slots de más:
+48 capas × 8 cabezas KV × 128 dimensiones × 2 (K y V) × 2 bytes = 192 KiB por
+token, 768 MiB por slot de 4096 tokens, 1,50 GiB para dos slots. El resto son
+búferes de cálculo. Subir `num_ctx` a 8192 llevaría el KV cache de 2,25 a
+4,50 GiB: el doble, no el triple, y cabría en la tarjeta.
+
+**Latencia y rendimiento.** Tres tickets seguidos: 8,55 s en total, ~2,6 s cada
+uno. Los mismos tres a la vez: 6,09 s en total, pero ~5,7 s cada uno. Con tres
+personas a la vez, cada una espera algo más del doble que si estuviera sola,
+pero ninguna espera en cola a que acaben las demás, y el servidor procesa 1,4
+veces más tickets por segundo. El modelo siguió al 100 % en VRAM.
+
+**Reproducibilidad.** El mismo `ticket_01`, con `seed=42` y `temperature=0` y
+una sola llamada cada vez:
+
+| Condiciones | Salida | `sentimiento` |
+|---|---|---|
+| Benchmark (`NUM_PARALLEL=1`, servidor en exclusiva) | A | neutro |
+| `NUM_PARALLEL=3`, petición sola | B | frustrado |
+| `NUM_PARALLEL=3`, tres peticiones a la vez | C | neutro |
+| `NUM_PARALLEL=3`, cuatro peticiones solas seguidas | D, D, D, D | frustrado |
+
+En las mismas condiciones la salida se repite exacta (D, cuatro veces). Al
+cambiar las condiciones cambia, y no solo en el texto libre: el ground truth de
+`ticket_01` dice `neutro`, así que según cómo estuviera el servidor el mismo
+ticket cuenta como acierto o como fallo. `seed` y `temperature` fijan el
+muestreo, no la aritmética; el número de slots, las peticiones que se procesan
+juntas y la caché de prefijos de Ollama sí la cambian.
+
+Consecuencia práctica: **las métricas oficiales se miden solo con el protocolo
+de §7.** Un lote normal, con el equipo usando el servidor, sirve para procesar
+tickets, no para medir precisión.
+
+*Limitación:* es un solo ticket y no separa los tres mecanismos. La salida B y
+la D se obtuvieron ambas "solas" con `NUM_PARALLEL=3`, en momentos distintos, y
+difieren; la explicación más probable es el estado de la caché de prefijos o
+la carga de otro usuario en ese instante, pero no está medido.
 
 ---
 

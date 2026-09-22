@@ -63,11 +63,13 @@ El enunciado advierte que los dos nodos usan backends distintos (ROCm/HIP en el 
 
 **Los campos que se puntúan coinciden al 100 %; el texto libre diverge en 7 de cada 10 tickets.** La precisión medida es idéntica en los dos nodos (`categoria` 0,90 · `prioridad` 0,80 · `sentimiento` 0,90) y también lo son la tasa de JSON válido (10/10) y la evidencia literal (9/10).
 
-La asimetría es estructural: un enum es una elección entre pocas opciones discretas y una diferencia de precisión numérica rara vez cambia la ganadora, mientras que el texto libre encadena cientos de decisiones y basta con que una se resuelva distinto para que la frase entera cambie. `temperature = 0` y `seed = 42` garantizan determinismo **dentro de un nodo**, no entre nodos: fijan el muestreo, no la aritmética del backend.
+La asimetría es estructural: un enum es una elección entre pocas opciones discretas y una diferencia de precisión numérica rara vez cambia la ganadora, mientras que el texto libre encadena cientos de decisiones y basta con que una se resuelva distinto para que la frase entera cambie. "Rara vez" no es "nunca": en un ticket límite, un enum también puede cambiar.
+
+`temperature = 0` y `seed = 42` garantizan la misma salida **con el servidor en las mismas condiciones**, no entre nodos y ni siquiera dentro de un nodo si cambia su estado: fijan el muestreo, no la aritmética del backend. En el propio AMD, cambiar `OLLAMA_NUM_PARALLEL` o recibir peticiones simultáneas cambió el `sentimiento` de un ticket (runbook, §7.1).
 
 Consecuencias prácticas:
 
-- Las métricas oficiales se generan en el AMD, como ya fijaba el enunciado, pero **las de los campos enum son reproducibles en cualquiera de los dos nodos**.
+- Las métricas oficiales se generan en el AMD y **con el protocolo del runbook** (§7): `NUM_PARALLEL=1` y nadie más usando el servidor. Entre nodos, los enums coincidieron al 100 % en esta medición, pero no es una garantía (ver el párrafo anterior).
 - Cualquier cifra sobre `resumen`, `producto` o `accion` debe indicar en qué nodo se generó.
 - El Mac sirve de respaldo funcional —mismas decisiones, misma calidad— a cambio de multiplicar por cuatro el tiempo por documento.
 
@@ -85,8 +87,10 @@ documind/
 ├── data/           # Tickets de ejemplo + ground truth revisado a mano
 ├── benchmarks/     # Benchmark 14B vs 32B y decisión de modelo
 ├── docs/           # Guía de infraestructura
-└── tests/          # Batería de casos de prueba (Semana 3)
+└── tests/          # Tests de reparación y reintentos, sin GPU ni red
 ```
+
+Los tests se lanzan desde la raíz con `python -m pytest` (41 tests, menos de un segundo). No necesitan el servidor: sustituyen Ollama por un servidor falso (`tests/servidor_falso.py`).
 
 ## 10. Equipo
 
