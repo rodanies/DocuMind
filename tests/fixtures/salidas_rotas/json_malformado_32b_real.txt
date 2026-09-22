@@ -1,0 +1,12 @@
+{
+  "resumen": Laura M. tiene una duda sobre un cargo adicional de 15€ en su última factura y solicita una explicación antes de que se realice el cobro a final de mes.",
+  "categoria": "facturacion",
+  "prioridad": "baja",
+  "producto": "cargo adicional",
+  "accion": "explicar el cargo extra en la factura",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "Tengo una duda sobre mi última factura. Veo un cargo de 15€ adicionales que no reconozco, aparte de la cuota mensual habitual de 29€.",
+    "omitidos": []
+  }
+}

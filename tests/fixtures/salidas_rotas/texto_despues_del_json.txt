@@ -1,0 +1,14 @@
+{
+  "resumen": "El servicio en producción lleva más de 40 minutos caído y los clientes ven un error 500, por lo que no se pueden procesar pedidos. Es la tercera caída del mes y se plantea cambiar de proveedor",
+  "categoria": "software",
+  "prioridad": "critica",
+  "producto": "servicio de producción",
+  "accion": "investigar y restablecer el servicio y contactar con el cliente",
+  "sentimiento": "hostil",
+  "meta": {
+    "evidencia": "llevamos más de 40 minutos con el servicio completamente caído en producción",
+    "omitidos": []
+  }
+}
+
+Espero que te sea útil.
