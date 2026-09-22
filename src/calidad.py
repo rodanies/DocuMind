@@ -126,10 +126,19 @@ def evaluar_calidad(extraido: Any, ticket: str) -> dict[str, bool]:
 # texto que va dentro de la conversación, así que habla en segunda persona y
 # describe el arreglo, no el diagnóstico.
 FEEDBACK_POR_AVISO = {
+    # La última frase se añadió tras el primer "degradado" real (ticket_01,
+    # lote de la Semana 2), en el que el modelo pegaba dos frases que en el
+    # ticket no van seguidas. Recoge la regla del esquema, pero NO arregla
+    # ese caso: allí lo que justifica la categoría y lo que justifica la
+    # prioridad están en frases separadas, y el esquema pide a la vez que la
+    # evidencia justifique las dos y que sean frases seguidas. Es un conflicto
+    # del esquema, no del feedback (pendiente para la Semana 3).
     "evidencia_literal": (
         "El fragmento que has puesto en meta.evidencia no aparece literalmente "
         "en el ticket. Cópialo tal cual del texto original, carácter a carácter, "
-        "sin reescribirlo, resumirlo ni corregir su ortografía."
+        "sin reescribirlo, resumirlo ni corregir su ortografía. Tienen que ser "
+        "una o dos frases seguidas del ticket: no juntes frases que en el "
+        "original están separadas."
     ),
     "accion_relleno": (
         "El campo accion no puede ser un valor vacío ni de relleno como 'N/A' o "
