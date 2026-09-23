@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_29.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El usuario solicita confirmación sobre el estado de una solicitud de cambio de facturación de mensual a anual pendiente desde hace dos semanas.",
+    "categoria": "facturacion",
+    "prioridad": "baja",
+    "producto": "facturación",
+    "accion": "revisar el estado de la solicitud de cambio de facturación",
+    "sentimiento": "neutro",
+    "meta": {
+      "evidencia": "Hace dos semanas solicitamos por correo el cambio de nuestra facturación de mensual a anual para aprovechar el descuento, y seguimos recibiendo el cargo mensual de siempre.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.39
+}

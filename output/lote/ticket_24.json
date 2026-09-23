@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_24.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El usuario expresa satisfacción por el funcionamiento continuo de la plataforma durante dos años sin problemas significativos.",
+    "categoria": "otros",
+    "prioridad": "baja",
+    "producto": "plataforma",
+    "accion": "agradecer la retroalimentación positiva",
+    "sentimiento": "positivo",
+    "meta": {
+      "evidencia": "Llevamos ya dos años usando la plataforma a diario y en todo este tiempo no hemos tenido ningún problema serio.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.0
+}

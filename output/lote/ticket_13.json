@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_13.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "La aplicación de escritorio TaskFlow se congela al abrir proyectos con más de 200 tareas desde la actualización de la semana pasada.",
+    "categoria": "software",
+    "prioridad": "alta",
+    "producto": "TaskFlow",
+    "accion": "investigar el comportamiento de TaskFlow con proyectos grandes",
+    "sentimiento": "neutro",
+    "meta": {
+      "evidencia": "La aplicación de escritorio TaskFlow se queda completamente congelada cada vez que intento abrir uno de nuestros proyectos con más de 200 tareas.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.24
+}

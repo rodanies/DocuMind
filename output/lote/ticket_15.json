@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_15.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El usuario reporta un cobro duplicado en su factura y solicita su devolución inmediata. El plazo es lo que condiciona la gestión.",
+    "categoria": "facturacion",
+    "prioridad": "alta",
+    "producto": "facturas",
+    "accion": "revisar las facturas duplicadas y proceder a la devolución del cargo",
+    "sentimiento": "frustrado",
+    "meta": {
+      "evidencia": "Al revisar el extracto de la tarjeta he visto que nos habéis cobrado dos veces la cuota mensual: una vez con la factura #4521 y otra con la #4522, ambas por el mismo importe y en la misma fecha.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.85
+}

@@ -3,7 +3,7 @@
   "resultado": "ok",
   "avisos": [],
   "datos": {
-    "resumen": "El usuario sugiere añadir un modo oscuro a la aplicación móvil para reducir el cansancio visual por la noche. No hay impacto ni urgencia.",
+    "resumen": "El usuario sugiere añadir un modo oscuro a la aplicación móvil por razones de comodidad visual nocturna. No hay impacto ni urgencia.",
     "categoria": "otros",
     "prioridad": "baja",
     "producto": "aplicación móvil",
@@ -19,5 +19,5 @@
   "prompt": "extraccion_v0.txt",
   "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 2.69
+  "tiempo_s": 2.5
 }

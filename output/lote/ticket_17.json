@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_17.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El usuario felicita al equipo por el rediseño del dashboard reciente, destacando su mayor facilidad de uso y eficiencia.",
+    "categoria": "consulta",
+    "prioridad": "baja",
+    "producto": "dashboard",
+    "accion": "agradecer la retroalimentación a Patricia Núñez",
+    "sentimiento": "positivo",
+    "meta": {
+      "evidencia": "Solo quería escribiros para felicitaros por el rediseño del dashboard que lanzasteis la semana pasada.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.14
+}

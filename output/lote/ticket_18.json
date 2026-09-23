@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_18.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El enlace de desbloqueo de la cuenta no funciona, lleva a una página de error 404. El usuario necesita acceso urgente para una entrega hoy.",
+    "categoria": "acceso",
+    "prioridad": "alta",
+    "producto": "inicio de sesión",
+    "accion": "revisar el enlace de desbloqueo de la cuenta del usuario",
+    "sentimiento": "neutro",
+    "meta": {
+      "evidencia": "Me llegó un correo con un enlace para desbloquearla, pero al hacer clic me lleva a una página de error 404.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.4
+}

@@ -1,0 +1,25 @@
+{
+  "ticket": "ticket_19.txt",
+  "resultado": "degradado",
+  "avisos": [
+    "evidencia_literal"
+  ],
+  "datos": {
+    "resumen": "La tablet Samsung Galaxy Tab se apaga sola durante el uso, afectando las rutas de reparto. El problema persiste tras reiniciar y actualizar el sistema.",
+    "categoria": "hardware",
+    "prioridad": "alta",
+    "producto": "tablet",
+    "accion": "analizar el estado de la batería y el sistema de la tablet",
+    "sentimiento": "neutro",
+    "meta": {
+      "evidencia": "La tablet Samsung Galaxy Tab se apaga sola varias veces al día, incluso con la batería por encima del 80%. Ya la hemos reiniciado y actualizado el sistema y sigue igual.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 2,
+  "reparacion": null,
+  "tiempo_s": 4.97
+}

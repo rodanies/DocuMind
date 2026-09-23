@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_14.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El equipo de contabilidad sufre cortes constantes en la conexión con la nueva VPN corporativa, impidiendo el trabajo con ficheros compartidos. El problema afecta a todos los miembros del equipo desde la migración del lunes.",
+    "categoria": "conexion",
+    "prioridad": "alta",
+    "producto": "VPN corporativa",
+    "accion": "investigar los problemas de conexión con la nueva VPN",
+    "sentimiento": "frustrado",
+    "meta": {
+      "evidencia": "Desde que migrasteis a la nueva VPN corporativa el lunes, perdemos la conexión con el servidor cada 10 o 15 minutos. Se reconecta sola al cabo de un rato, pero mientras tanto no podemos trabajar con los ficheros compartidos.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.88
+}

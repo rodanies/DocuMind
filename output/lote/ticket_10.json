@@ -3,11 +3,11 @@
   "resultado": "ok",
   "avisos": [],
   "datos": {
-    "resumen": "El usuario pregunta cómo cambiar el idioma de la interfaz a español, ya que actualmente está en inglés.",
+    "resumen": "El usuario pregunta cómo cambiar el idioma de la interfaz a español desde ajustes generales.",
     "categoria": "consulta",
     "prioridad": "baja",
     "producto": "configuración de idioma",
-    "accion": "indicar al usuario dónde encontrar la opción para cambiar el idioma",
+    "accion": "explicar al usuario cómo cambiar el idioma en la configuración de la cuenta",
     "sentimiento": "neutro",
     "meta": {
       "evidencia": "Es una pregunta rápida: ¿dónde puedo cambiar el idioma de la interfaz? Actualmente está en inglés y me gustaría cambiarlo a español.",
@@ -19,5 +19,5 @@
   "prompt": "extraccion_v0.txt",
   "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 2.25
+  "tiempo_s": 2.2
 }

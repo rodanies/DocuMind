@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_11.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El usuario no puede iniciar sesión como administrador debido a un error 403 'Acceso denegado', a pesar de haber reseteado la contraseña. El acceso es necesario hoy para aprobar permisos pendientes.",
+    "categoria": "acceso",
+    "prioridad": "alta",
+    "producto": "iniciar sesión",
+    "accion": "revisar los permisos del usuario en el sistema",
+    "sentimiento": "frustrado",
+    "meta": {
+      "evidencia": "Desde que cambié mi contraseña ayer no consigo acceder al portal web con mi cuenta de administrador. Me sale un error 403 'Acceso denegado' nada más introducir las credenciales, aunque estoy seguro de que son correctas porque las acabo de resetear.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 3.19
+}

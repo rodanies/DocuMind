@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_21.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El widget de chat en directo de la web no se carga en Safari en Mac, permaneciendo en bucle. Funciona correctamente en Chrome en el mismo equipo. El impacto es que los usuarios no pueden contactar con el soporte en Safari.",
+    "categoria": "software",
+    "prioridad": "alta",
+    "producto": "chat en directo",
+    "accion": "investigar el comportamiento del widget de chat en directo en Safari",
+    "sentimiento": "neutro",
+    "meta": {
+      "evidencia": "El widget de chat en directo de vuestra web no llega a cargar cuando lo abrimos desde Safari en Mac, se queda con el círculo girando indefinidamente.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.71
+}

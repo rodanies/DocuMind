@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_27.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El buscador interno de documentos no devuelve resultados aunque los términos buscados aparecen en documentos existentes. Antes de la última actualización funcionaba correctamente.",
+    "categoria": "software",
+    "prioridad": "alta",
+    "producto": "buscador interno",
+    "accion": "investigar el comportamiento del buscador interno tras la última actualización",
+    "sentimiento": "neutro",
+    "meta": {
+      "evidencia": "El buscador interno de documentos no devuelve resultados aunque el término que busco aparece claramente en varios documentos que sé que existen.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.32
+}

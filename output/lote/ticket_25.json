@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_25.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "Desde ayer por la tarde, el inicio de sesión con SSO de Google no funciona y redirige a una pantalla en blanco, afectando al departamento comercial completo.",
+    "categoria": "acceso",
+    "prioridad": "alta",
+    "producto": "SSO de Google",
+    "accion": "investigar el problema de autenticación con SSO de Google",
+    "sentimiento": "neutro",
+    "meta": {
+      "evidencia": "Desde ayer por la tarde el inicio de sesión con SSO de Google deja de funcionar: tras introducir las credenciales de Google, la página redirige a una pantalla completamente en blanco y se queda así.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.53
+}

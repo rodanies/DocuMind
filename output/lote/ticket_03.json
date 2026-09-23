@@ -3,7 +3,7 @@
   "resultado": "ok",
   "avisos": [],
   "datos": {
-    "resumen": "El servicio en producción está caído desde hace más de 40 minutos, mostrando un error 500 y afectando la capacidad de procesar pedidos. Es la tercera ocurrencia este mes, con un impacto crítico en la facturación.",
+    "resumen": "El servicio en producción está caído desde hace más de 40 minutos, generando un error 500 y afectando a la capacidad de procesar pedidos. Esto es la tercera ocurrencia este mes, lo que plantea la posibilidad de cambiar de proveedor si no se soluciona de inmediato.",
     "categoria": "software",
     "prioridad": "critica",
     "producto": "servicio web",
@@ -19,5 +19,5 @@
   "prompt": "extraccion_v0.txt",
   "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 3.27
+  "tiempo_s": 3.32
 }
