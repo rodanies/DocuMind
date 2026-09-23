@@ -1,0 +1,10 @@
+Asunto: El buscador interno no encuentra resultados
+
+Hola,
+
+El buscador interno de documentos no devuelve resultados aunque el término que busco aparece claramente en varios documentos que sé que existen. Lo he probado con distintas palabras clave y pasa siempre lo mismo.
+
+Antes de la última actualización funcionaba con normalidad.
+
+Un saludo,
+Beatriz Solano

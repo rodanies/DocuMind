@@ -1,0 +1,10 @@
+Asunto: El chat en directo no carga en Safari
+
+Hola,
+
+El widget de chat en directo de vuestra web no llega a cargar cuando lo abrimos desde Safari en Mac, se queda con el círculo girando indefinidamente. En Chrome, en el mismo ordenador, funciona sin ningún problema.
+
+Lo hemos probado en dos Mac distintos con el mismo resultado.
+
+Un saludo,
+Diego Prados

@@ -1,0 +1,12 @@
+{
+  "resumen": "El buscador interno de documentos no devuelve resultados, aunque los términos buscados aparecen en documentos existentes. El problema comenzó tras la última actualización.",
+  "categoria": "software",
+  "prioridad": "media",
+  "producto": "buscador interno de documentos",
+  "accion": "revisar la última actualización y comprobar el servicio de indexación/búsqueda",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "El buscador interno de documentos no devuelve resultados aunque el término que busco aparece claramente en varios documentos que sé que existen",
+    "omitidos": []
+  }
+}

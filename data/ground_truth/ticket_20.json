@@ -1,0 +1,12 @@
+{
+   "resumen": "Al exportar el informe mensual a PDF, varias tablas salen cortadas por el margen derecho y algunos datos numéricos quedan incompletos, mientras que en pantalla se ven bien. La clienta necesita resolverlo antes de fin de mes porque el informe se envía a dirección",
+   "categoria": "software",
+   "prioridad": "media",
+   "producto": "exportación del informe a PDF",
+   "accion": "corregir el formato de las tablas al exportar el informe a PDF",
+   "sentimiento": "neutro",
+   "meta": {
+      "evidencia": "varias de las tablas aparecen cortadas por el margen derecho y algunos datos numéricos no se muestran completos",
+      "omitidos": []
+   }
+}

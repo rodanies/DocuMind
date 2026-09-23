@@ -1,0 +1,12 @@
+{
+  "resumen": "El cliente ha observado que el IVA de la última factura es distinto al de meses anteriores sin que el servicio contratado haya cambiado y pide una explicación. No es urgente",
+  "categoria": "facturacion",
+  "prioridad": "baja",
+  "producto": "IVA de la factura",
+  "accion": "explicar el motivo del cambio de IVA en la última factura",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "el IVA aplicado es distinto al de las facturas de meses anteriores, aunque el servicio contratado no ha cambiado",
+    "omitidos": []
+  }
+}

@@ -1,0 +1,10 @@
+Asunto: Tablas cortadas en el informe PDF
+
+Hola,
+
+Cuando genero el informe mensual en PDF desde la plataforma, varias de las tablas aparecen cortadas por el margen derecho y algunos datos numéricos no se muestran completos. En pantalla se ven bien, el problema es solo al exportar.
+
+Necesitaría que se solucionara antes de fin de mes porque este informe se lo enviamos a dirección.
+
+Gracias,
+Laura Gimeno

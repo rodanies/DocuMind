@@ -1,0 +1,12 @@
+{
+  "resumen": "El chat en directo de la web se queda cargando indefinidamente en Safari sobre Mac, en dos equipos distintos, mientras que en Chrome funciona sin problema",
+  "categoria": "software",
+  "prioridad": "media",
+  "producto": "chat en directo",
+  "accion": "provocar el fallo de carga del chat en directo en Safari para Mac",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "El widget de chat en directo de vuestra web no llega a cargar cuando lo abrimos desde Safari en Mac",
+    "omitidos": []
+  }
+}

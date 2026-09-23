@@ -1,0 +1,10 @@
+Asunto: TaskFlow se congela con proyectos grandes
+
+Hola equipo,
+
+La aplicación de escritorio TaskFlow se queda completamente congelada cada vez que intento abrir uno de nuestros proyectos con más de 200 tareas. Tengo que forzar el cierre desde el administrador de tareas.
+
+Con proyectos pequeños funciona perfectamente, el problema aparece solo a partir de cierto volumen. Llevo así desde la actualización de la semana pasada.
+
+Saludos,
+Elena Ruiz

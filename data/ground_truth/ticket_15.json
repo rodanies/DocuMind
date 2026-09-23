@@ -1,0 +1,12 @@
+{
+   "resumen": "La clienta detecta en el extracto de la tarjeta dos cobros de la cuota mensual, en las facturas #4521 y #4522, por el mismo importe y fecha. Pide confirmar si es un error del sistema y que se devuelva el cargo duplicado lo antes posible",
+   "categoria": "facturacion",
+   "prioridad": "media",
+   "producto": "cobro de la cuota mensual",
+   "accion": "verificar el cobro duplicado de las facturas #4521 y #4522 y reembolsarlo",
+   "sentimiento": "neutro",
+   "meta": {
+      "evidencia": "Al revisar el extracto de la tarjeta he visto que nos habéis cobrado dos veces la cuota mensual",
+      "omitidos": []
+   }
+}

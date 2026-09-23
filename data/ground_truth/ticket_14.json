@@ -1,0 +1,12 @@
+{
+   "resumen": "Tras la migración a la nueva VPN corporativa, la conexión con el servidor se corta cada 10 o 15 minutos y se restablece sola, impidiendo trabajar con los ficheros compartidos. Afecta a todo el equipo de contabilidad y no ocurría antes de la migración",
+   "categoria": "conexion",
+   "prioridad": "alta",
+   "producto": "VPN corporativa",
+   "accion": "estabilizar la conexión de la nueva VPN corporativa con el servidor",
+   "sentimiento": "neutro",
+   "meta": {
+      "evidencia": "Desde que migrasteis a la nueva VPN corporativa el lunes, perdemos la conexión con el servidor cada 10 o 15 minutos",
+      "omitidos": []
+   }
+}

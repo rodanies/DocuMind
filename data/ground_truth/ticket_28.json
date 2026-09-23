@@ -1,0 +1,12 @@
+{
+  "resumen": "La subida de archivos de más de 500 MB falla siempre alrededor del 60%, obligando a reiniciar. Los archivos pequeños funcionan correctamente y el problema afecta especialmente a los vídeos de formación.",
+  "categoria": "software",
+  "prioridad": "media",
+  "producto": "subida de archivos grandes",
+  "accion": "Revisar el límite de tamaño y el tiempo de espera de las subidas, además de los logs del servidor para localizar el fallo alrededor del 60%",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "la subida falla siempre en el mismo punto, alrededor del 60% del progreso",
+    "omitidos": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+   "resumen": "El cliente pregunta si es posible exportar el historial completo de tickets de soporte a un fichero CSV para analizar por su cuenta los tiempos de respuesta. Indica que no es urgente",
+   "categoria": "consulta",
+   "prioridad": "baja",
+   "producto": "exportación del historial de tickets",
+   "accion": "informar sobre la exportación del historial de tickets a CSV",
+   "sentimiento": "neutro",
+   "meta": {
+      "evidencia": "Nos gustaría saber si existe alguna forma de exportar el historial completo de tickets de soporte a un fichero CSV",
+      "omitidos": []
+   }
+}

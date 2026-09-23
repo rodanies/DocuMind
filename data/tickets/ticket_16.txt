@@ -1,0 +1,10 @@
+Asunto: Exportar historial de tickets a CSV
+
+Hola,
+
+Nos gustaría saber si existe alguna forma de exportar el historial completo de tickets de soporte a un fichero CSV. Queremos hacer nuestro propio análisis interno de tiempos de respuesta.
+
+No es urgente, es más una duda de cara a un informe trimestral que estamos preparando.
+
+Un saludo,
+Fernando Lara

@@ -1,0 +1,10 @@
+Asunto: El inicio de sesión con Google no funciona
+
+Buenas,
+
+Desde ayer por la tarde el inicio de sesión con SSO de Google deja de funcionar: tras introducir las credenciales de Google, la página redirige a una pantalla completamente en blanco y se queda así.
+
+Todo el departamento comercial usa este acceso, así que ahora mismo nadie del equipo puede entrar a la plataforma.
+
+Saludos,
+Álvaro Nieto
