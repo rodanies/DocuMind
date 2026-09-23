@@ -31,13 +31,11 @@ benchmark de la Semana 1 el servidor corría **Ollama 0.34.1**.
 |---|---|---|
 | Modelo | `qwen2.5:14b-instruct-q4_K_M` (digest `7cdf5a0187d5…`) | `documind.md`, "Decisión de modelo" |
 | Exposición del servicio | `OLLAMA_HOST=0.0.0.0:11434` + firewall obligatorio (§5.3) | §4.1 |
+| Vía de salida estructurada | JSON Schema en `format` (no tool calling) | `documind.md`, "Decisión de la vía de salida estructurada" |
+| `num_ctx` | 4096, igual en el cliente y en el benchmark | `documind.md`, "Decisiones cerradas en la Semana 2"; VRAM en §7.1 |
 
 **Abierto — corresponde al equipo:**
 
-- Vía de salida estructurada (JSON Schema vs tool calling). §6.3 incluye un smoke
-  test con `format` solo para verificar que el servidor responde, no como elección.
-- `num_ctx` de producción. Los valores que hay hoy en `src/` son provisionales y no
-  se usarán en las métricas finales.
 - Tamaño de la muestra de la comparativa local vs. referencia.
 
 ---
