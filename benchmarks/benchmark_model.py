@@ -90,6 +90,7 @@ from llm_client import (  # noqa: E402
     RUTA_SCHEMA,
     cargar_schema,
     construir_mensajes,
+    huella_prompt,
     schema_para_ollama,
     validar_esquema,
 )
@@ -585,7 +586,10 @@ def ejecutar_benchmark(
         "timeout_s": TIMEOUT_S,
         "schema_sha": huella(RUTA_SCHEMA),
         "prompt": RUTA_PROMPT.name,
-        "prompt_sha": huella(RUTA_PROMPT),
+        # El prompt montado, no el fichero: ver huella_prompt(). Las corridas
+        # anteriores a este cambio guardaban huella(RUTA_PROMPT) y no son
+        # comparables con --referencia aunque el prompt coincida.
+        "prompt_sha": huella_prompt(schema, plantilla),
         "tickets": tickets,
         "spill_ignorado": ignorar_spill,
         "entorno": entorno,

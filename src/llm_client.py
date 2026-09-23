@@ -33,6 +33,7 @@ Configuración (variables de entorno, nunca hardcodeadas):
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import time
@@ -163,6 +164,9 @@ class ResultadoExtraccion:
     # Técnicas de reparación aplicadas, si hizo falta reparar.
     reparacion: str | None = None
     prompt: str = ""
+    # huella_prompt(): distingue dos versiones del prompt aunque el fichero
+    # de la plantilla se llame igual.
+    prompt_sha: str = ""
 
     @property
     def utilizable(self) -> bool:
@@ -284,6 +288,25 @@ def construir_mensajes(
         {"role": "user", "content": f"Ticket:\n\n{texto}"},
         *(extra or []),
     ]
+
+
+def huella_prompt(schema: dict[str, Any], plantilla: str) -> str:
+    """Hash corto (12 caracteres hex) de lo que se le manda al modelo como prompt.
+
+    Por qué no basta con hashear el fichero de la plantilla: el prompt real
+    es plantilla + describir_campos(schema). Las corridas del benchmark
+    20260920-2254 y -2257 tienen la misma huella de plantilla y prompts
+    distintos (1598 y 1630 tokens), porque entre una y otra solo cambió
+    describir_campos(). Con la huella del fichero, verificar_referencia()
+    las habría dado por comparables.
+
+    Se hashea solo el mensaje "system" montado, que es exactamente lo que el
+    modelo lee. El resto del esquema (tipos, required...) viaja como `format`
+    y ya lo cubre schema_sha: mezclarlos impediría saber cuál de los dos cambió.
+    El ticket no entra (se pasa vacío y solo se toma el mensaje "system").
+    """
+    system = construir_mensajes("", schema, plantilla)[0]["content"]
+    return hashlib.sha256(system.encode("utf-8")).hexdigest()[:12]
 
 
 # ---------------------------------------------------------------------------
@@ -580,4 +603,5 @@ def extraer_ticket(
         intentos=intentos,
         reparacion=reparacion,
         prompt=ruta_prompt.name,
+        prompt_sha=huella_prompt(schema, plantilla),
     )
