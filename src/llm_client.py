@@ -551,6 +551,13 @@ def extraer_ticket(
 
         # 3. ¿Pasa la puerta de calidad? (solo tiene sentido si hay objeto)
         avisos = avisos_de(evaluar_calidad(datos, texto)) if not errores else []
+        # Medido con num_ctx=512: el modelo vio 258 tokens del prompt y aun así
+        # devolvió un JSON conforme y plausible. Por eso el truncado no puede
+        # quedarse solo en la llamada: tiene que llegar al estado. No tiene
+        # texto en FEEDBACK_POR_AVISO, así que no se reintenta (una
+        # conversación más larga cabría aún peor) y queda como "degradado".
+        if llamada.truncado_sospechoso and not errores:
+            avisos.append("truncado_sospechoso")
 
         # 4. ¿Merece la pena volver a preguntar?
         problemas = errores or [FEEDBACK_POR_AVISO[a] for a in justifican_reintento(avisos)]

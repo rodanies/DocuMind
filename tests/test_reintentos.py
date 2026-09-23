@@ -123,6 +123,18 @@ def test_guarda_de_truncado_del_prompt(servidor):
     assert llamada.truncado_sospechoso
 
 
+def test_el_truncado_llega_al_estado_sin_reintentar(servidor):
+    # Una salida perfecta con el prompt truncado no es "conforme": el modelo
+    # no vio el ticket entero. Y reintentar no sirve, porque el reintento
+    # añade mensajes y el prompt sería aún más largo.
+    demasiado = OPCIONES_GENERACION["num_ctx"] - OPCIONES_GENERACION["num_predict"] + 1
+    servidor.responde(ok(BUENA, tokens_prompt=demasiado))
+    res = procesar()
+    assert res.estado == "degradado"
+    assert res.avisos == ["truncado_sospechoso"]
+    assert len(res.intentos) == 1
+
+
 def test_el_reintento_cambia_la_entrada_y_no_la_semilla(servidor):
     """La decisión 1 del plan de la Semana 2, convertida en test.
 
