@@ -1,0 +1,11 @@
+{
+  "total": 10,
+  "procesados": 10,
+  "por_resultado": {
+    "degradado": 1,
+    "ok": 9
+  },
+  "descartados_por_etapa": {},
+  "reintentados": 2,
+  "abortado": null
+}

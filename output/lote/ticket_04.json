@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_04.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El usuario solicita aclaración sobre un cargo adicional de 15€ en su factura mensual. No hay plazo urgente.",
+    "categoria": "facturacion",
+    "prioridad": "baja",
+    "producto": "factura",
+    "accion": "explicar el cargo adicional en la factura al usuario",
+    "sentimiento": "neutro",
+    "meta": {
+      "evidencia": "Tengo una duda sobre mi última factura. Veo un cargo de 15€ adicionales que no reconozco, aparte de la cuota mensual habitual de 29€.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.45
+}

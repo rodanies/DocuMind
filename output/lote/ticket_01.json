@@ -1,0 +1,25 @@
+{
+  "ticket": "ticket_01.txt",
+  "resultado": "degradado",
+  "avisos": [
+    "evidencia_literal"
+  ],
+  "datos": {
+    "resumen": "Marta G. no puede iniciar sesión en la plataforma desde ayer por la tarde y necesita acceso hoy mismo para enviar un informe a un cliente.",
+    "categoria": "acceso",
+    "prioridad": "alta",
+    "producto": "iniciar sesión",
+    "accion": "revisar los permisos de acceso de Marta G.",
+    "sentimiento": "frustrado",
+    "meta": {
+      "evidencia": "Desde ayer por la tarde no consigo iniciar sesión en la plataforma. Necesito entrar hoy mismo porque tengo que enviar un informe a un cliente y todo está en la plataforma.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 2,
+  "reparacion": null,
+  "tiempo_s": 7.52
+}

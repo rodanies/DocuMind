@@ -1,0 +1,23 @@
+{
+  "ticket": "ticket_02.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El usuario sugiere añadir un modo oscuro a la aplicación móvil para reducir el cansancio visual por la noche. No hay impacto ni urgencia.",
+    "categoria": "otros",
+    "prioridad": "baja",
+    "producto": "aplicación móvil",
+    "accion": "considerar la implementación de un modo oscuro en la aplicación móvil",
+    "sentimiento": "positivo",
+    "meta": {
+      "evidencia": "Solo quería comentar que sería genial si añadierais un modo oscuro a la aplicación móvil. Uso la app por la noche bastante a menudo y la pantalla en blanco cansa mucho la vista.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v0.txt",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.69
+}
