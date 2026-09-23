@@ -1,0 +1,10 @@
+Asunto: La impresora de etiquetas imprime con rayas
+
+Hola,
+
+La impresora de etiquetas Zebra ZD420 ha empezado a imprimir con rayas horizontales en todas las etiquetas desde que actualizamos el driver la semana pasada. Hemos probado con etiquetas nuevas y limpiando el cabezal, y el problema sigue igual.
+
+Necesitamos que quede resuelto pronto porque afecta a todo el etiquetado de salida de almacén.
+
+Gracias,
+Rubén Antón

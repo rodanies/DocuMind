@@ -1,0 +1,12 @@
+{
+   "resumen": "La clienta felicita al equipo por el rediseño del dashboard lanzado la semana pasada: lo considera más intuitivo que el anterior y ha notado que su equipo tarda menos en encontrar lo que necesita",
+   "categoria": "otros",
+   "prioridad": "baja",
+   "producto": "rediseño del dashboard",
+   "accion": "trasladar la felicitación al equipo responsable del rediseño",
+   "sentimiento": "positivo",
+   "meta": {
+      "evidencia": "Solo quería escribiros para felicitaros por el rediseño del dashboard que lanzasteis la semana pasada",
+      "omitidos": []
+   }
+}

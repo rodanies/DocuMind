@@ -1,0 +1,8 @@
+Asunto: Límite de peticiones de la API
+
+Hola,
+
+Estamos integrando vuestra API en nuestro sistema interno y no encontramos en la documentación si existe un límite de peticiones por minuto o por día. ¿Podríais indicarnos cuál es el límite del plan que tenemos contratado?
+
+Gracias de antemano,
+Sergio Beltrán

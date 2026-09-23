@@ -1,0 +1,12 @@
+{
+   "resumen": "La tablet Samsung Galaxy Tab usada para la firma de entregas se apaga sola varias veces al día incluso con más del 80 % de batería, y el fallo persiste tras reiniciarla y actualizar el sistema. Está retrasando las rutas de reparto",
+   "categoria": "hardware",
+   "prioridad": "alta",
+   "producto": "tablet Samsung Galaxy Tab",
+   "accion": "diagnosticar los apagados espontáneos de la tablet de firmas",
+   "sentimiento": "neutro",
+   "meta": {
+      "evidencia": "se apaga sola varias veces al día, incluso con la batería por encima del 80%",
+      "omitidos": []
+   }
+}

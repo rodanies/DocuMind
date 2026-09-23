@@ -1,0 +1,12 @@
+{
+  "resumen": "El cliente integra la API y necesita saber cuál es el límite de peticiones por minuto o por día.",
+  "categoria": "consulta",
+  "prioridad": "baja",
+  "producto": "límites de la API",
+  "accion": "informar del límite de peticiones del plan contratado",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "¿Podríais indicarnos cuál es el límite del plan que tenemos contratado?",
+    "omitidos": []
+  }
+}

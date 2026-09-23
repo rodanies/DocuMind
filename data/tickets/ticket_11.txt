@@ -1,0 +1,10 @@
+Asunto: No puedo entrar como administrador
+
+Hola,
+
+Desde que cambié mi contraseña ayer no consigo acceder al portal web con mi cuenta de administrador. Me sale un error 403 "Acceso denegado" nada más introducir las credenciales, aunque estoy seguro de que son correctas porque las acabo de resetear.
+
+Necesito entrar hoy para aprobar unos permisos pendientes del equipo.
+
+Gracias,
+Marta Iglesias

@@ -1,0 +1,12 @@
+{
+   "resumen": "La cuenta de la usuaria se bloqueó tras tres intentos fallidos de inicio de sesión y el enlace de desbloqueo recibido por correo lleva a una página de error 404, también desde el móvil y otro navegador. Necesita acceso hoy por una entrega",
+   "categoria": "acceso",
+   "prioridad": "alta",
+   "producto": "enlace de desbloqueo de cuenta",
+   "accion": "corregir el enlace de desbloqueo que devuelve un error 404 y restablecer el acceso",
+   "sentimiento": "neutro",
+   "meta": {
+      "evidencia": "Me llegó un correo con un enlace para desbloquearla, pero al hacer clic me lleva a una página de error 404",
+      "omitidos": []
+   }
+}

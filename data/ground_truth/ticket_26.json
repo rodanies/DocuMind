@@ -1,0 +1,12 @@
+{
+  "resumen": "Impresora Zebra ZD420 imprime con rayas horizontales desde la actualización del driver. Se han probado etiquetas nuevas y limpieza del cabezal sin solución. El problema afecta al etiquetado de salida de almacén y requiere una solución urgente.",
+  "categoria": "hardware",
+  "prioridad": "alta",
+  "producto": "impresora de etiquetas Zebra",
+  "accion": "reinstalar o volver temporalmente al driver anterior para confirmar si la actualización es la causa",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "ha empezado a imprimir con rayas horizontales en todas las etiquetas desde que actualizamos el driver la semana pasada",
+    "omitidos": []
+  }
+}

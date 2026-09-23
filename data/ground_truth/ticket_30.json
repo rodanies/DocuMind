@@ -1,0 +1,12 @@
+{
+  "resumen": "Quieren confirmar si el plan Enterprise incluye soporte telefónico 24/7 o si fuera del horario laboral el soporte es únicamente por email.",
+  "categoria": "consulta",
+  "prioridad": "baja",
+  "producto": "soporte telefónico Enterprise",
+  "accion": "confirmar si el plan Enterprise incluye soporte telefónico 24/7",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "nos gustaría confirmar si incluye soporte telefónico disponible 24 horas los 7 días de la semana",
+    "omitidos": []
+  }
+}

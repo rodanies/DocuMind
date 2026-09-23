@@ -1,0 +1,10 @@
+Asunto: Cortes de conexión constantes con la VPN nueva
+
+Buenas tardes,
+
+Desde que migrasteis a la nueva VPN corporativa el lunes, perdemos la conexión con el servidor cada 10 o 15 minutos. Se reconecta sola al cabo de un rato, pero mientras tanto no podemos trabajar con los ficheros compartidos.
+
+Le pasa a todo el equipo de contabilidad, no es solo mi ordenador. Antes de la migración no teníamos este problema.
+
+Gracias,
+Roberto Sáez

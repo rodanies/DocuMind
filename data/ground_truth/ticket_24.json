@@ -1,0 +1,12 @@
+{
+  "resumen": "El cliente valora que lleva dos años usando la plataforma a diario sin problemas importantes. Y quiere dejar constancia de ello; también es justo reconocer lo que funciona bien, no solo señalar las quejas.",
+  "categoria": "otros",
+  "prioridad": "baja",
+  "producto": "uso de la plataforma",
+  "accion": "agradecer el comentario y trasladarlo al equipo",
+  "sentimiento": "positivo",
+  "meta": {
+    "evidencia": "en todo este tiempo no hemos tenido ningún problema serio",
+    "omitidos": ["producto"]
+  }
+}

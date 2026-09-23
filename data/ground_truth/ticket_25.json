@@ -1,0 +1,12 @@
+{
+  "resumen": "El acceso mediante SSO de Google dejó de funcionar ayer por la tarde: tras introducir las credenciales, la página queda en blanco. Todo el departamento comercial está afectado y actualmente nadie puede acceder a la plataforma.",
+  "categoria": "acceso",
+  "prioridad": "alta",
+  "producto": "inicio de sesión SSO Google",
+  "accion": "revisar la redirección del SSO de Google que muestra una pantalla en blanco",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "tras introducir las credenciales de Google, la página redirige a una pantalla completamente en blanco y se queda así",
+    "omitidos": []
+  }
+}
