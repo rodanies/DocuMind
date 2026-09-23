@@ -1,19 +1,25 @@
 """
-Tests de src/validacion.py. Sin dependencias extra:
+Tests de src/validacion.py.
 
-    python -m unittest discover -s tests -v
+Se lanzan desde la raíz con `python -m pytest` (junto con el resto de la
+suite: reparación, reintentos, transporte...). pytest.ini ya pone `src` y
+`tests` en pythonpath, así que el import de `validacion` de abajo funciona
+sin tocar sys.path a mano.
+
+Si se lanzan con `python -m unittest` en vez de `python -m pytest`, solo se
+descubren los tests de ESTE fichero: los demás (test_reparacion.py,
+test_reintentos.py, test_transporte.py) usan fixtures y utilidades de pytest
+que unittest no entiende, y unittest no avisa de que se los está saltando.
 """
 
 import copy
 import json
-import sys
 import unittest
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RAIZ / "src"))
+from validacion import TicketExtraido, validar
 
-from validacion import TicketExtraido, validar  # noqa: E402
+RAIZ = Path(__file__).resolve().parent.parent
 
 VALIDO = {
     "resumen": "El usuario no puede exportar informes a PDF.",
