@@ -2,7 +2,7 @@
 batch_runner.py
 ---------------
 
-Procesa una carpeta de tickets de principio a fin (rol B, Semana 3):
+Procesa una carpeta de tickets de principio a fin (rol B):
 
     read_document -> extraer_ticket -> validar (pydantic) -> guardar / descartar
 
@@ -17,18 +17,28 @@ Cada ticket termina en uno de tres sitios, y nunca se pierde en silencio:
 
 Uso:
     export DOCUMIND_OLLAMA_URL=http://<host-tailscale>:11434
-    export DOCUMIND_MODEL=qwen2.5:14b-instruct-q4_K_M
+    export DOCUMIND_MODEL=<tag exacto del benchmark>
     python src/batch_runner.py data/tickets
     python src/batch_runner.py data/tickets --salida output/lote_prueba --max-reintentos 0
+    python src/batch_runner.py data/tickets --prompt prompts/extraccion_v1.txt
 
 Código de salida: 0 si todo el lote se procesó (aunque haya descartes),
 1 si hubo que abortar (configuración o servidor caído).
+
+--- Semana 3 (rol B) ---
+Cambios sobre la versión de la Semana 2:
+  - resumen_lote.json se amplía con tiempos medios (con y sin reintento),
+    avisos por tipo, reparaciones por técnica y tickets recuperados por
+    reintento (ver `resumir()`).
+  - El cálculo del resumen se separa en una función pura (`resumir()`) para
+    poder probarlo con registros construidos a mano, sin servidor ni disco.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import statistics
 import sys
 import time
 from collections import Counter
@@ -67,6 +77,10 @@ def procesar_ticket(fichero: Path, prompt: Path | None, max_reintentos: int) -> 
         raise
     except LLMError as e:
         return _descarte(fichero, "modelo", f"{type(e).__name__}: {e}")
+    # tiempo_s incluye TODOS los intentos de este ticket (reintentos y
+    # reparación), porque t0 se toma antes de la primera llamada. Es la cifra
+    # "tal como la ve un usuario", distinta de los ~2,6 s del benchmark, que
+    # mide una única llamada. resumir() calcula ambas medias por separado.
     tiempo = round(time.perf_counter() - t0, 2)
 
     ultima = res.intentos[-1]
@@ -103,6 +117,74 @@ def procesar_ticket(fichero: Path, prompt: Path | None, max_reintentos: int) -> 
     }
 
 
+def resumir(
+    registros: list[dict[str, Any]],
+    total: int,
+    abortado: str | None,
+    tiempo_lote_s: float,
+) -> dict[str, Any]:
+    """Contadores del lote a partir de los registros ya procesados.
+
+    Función pura (sin disco ni red) para poder testearla con registros
+    escritos a mano. `batch_runner.main()` es la única que la llama con
+    datos reales.
+
+    Campos nuevos respecto a la Semana 2:
+      - recuperados_por_reintento: tickets que acabaron "ok" tras más de
+        una llamada. Distinto de "reintentados" (que cuenta también los que
+        siguieron degradados pese al reintento): dice cuántas veces el
+        reintento sirvió de algo, no solo cuántas veces se disparó.
+      - avisos_por_tipo: avisos que sobrevivieron al reintento (los que ya
+        vienen en el "avisos" de cada registro "ok"/"degradado"). Un ticket
+        que se corrigió al reintentar no aparece aquí, porque su "avisos"
+        final está vacío; para saber si se corrigió, mira
+        recuperados_por_reintento.
+      - reparaciones_por_tecnica: de reparacion.py (desenvolver_markdown...).
+      - tiempo_medio_s / tiempo_medio_sin_reintento_s: la primera incluye
+        reintentos (lo que tarda el pipeline completo por ticket); la
+        segunda es la comparable con el benchmark de una sola llamada.
+      - tiempo_lote_s: reloj de pared del lote entero, con lectura y E/S
+        incluidas, no solo la suma de tiempo_s de cada ticket.
+      - modelo / prompt / url: qué se usó en la corrida, para no tener que
+        abrir un JSON de ticket suelto para saberlo. Es una lista porque, si
+        alguien mezcla resultados de corridas distintas a mano, se nota.
+
+    Los descartes de "lectura" y "modelo" no tienen tiempo_s (fallan antes
+    de o durante la única medición de tiempo) y quedan fuera de las medias:
+    hay que decirlo en el README, no solo aquí.
+    """
+    descartados = [r for r in registros if r["resultado"] == "descartado"]
+    tiempos = [r["tiempo_s"] for r in registros if "tiempo_s" in r]
+    tiempos_1_intento = [r["tiempo_s"] for r in registros if r.get("n_intentos") == 1]
+
+    return {
+        "total": total,
+        "procesados": len(registros),
+        "por_resultado": dict(Counter(r["resultado"] for r in registros)),
+        "descartados_por_etapa": dict(Counter(r["etapa"] for r in descartados)),
+        "reintentados": sum(1 for r in registros if r.get("n_intentos", 1) > 1),
+        "recuperados_por_reintento": sum(
+            1
+            for r in registros
+            if r["resultado"] == "ok" and r.get("n_intentos", 1) > 1
+        ),
+        "avisos_por_tipo": dict(Counter(a for r in registros for a in r.get("avisos", []))),
+        "reparaciones_por_tecnica": dict(
+            Counter(r["reparacion"] for r in registros if r.get("reparacion"))
+        ),
+        "tiempo_medio_s": round(statistics.fmean(tiempos), 2) if tiempos else None,
+        "tiempo_medio_sin_reintento_s": (
+            round(statistics.fmean(tiempos_1_intento), 2) if tiempos_1_intento else None
+        ),
+        "tiempo_max_s": max(tiempos, default=None),
+        "tiempo_lote_s": round(tiempo_lote_s, 1),
+        "modelo": sorted({r["modelo"] for r in registros if "modelo" in r}),
+        "prompt": sorted({r["prompt"] for r in registros if "prompt" in r}),
+        "url": sorted({r["url"] for r in registros if "url" in r}),
+        "abortado": abortado,
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Procesa un lote de tickets (DocuMind)")
     parser.add_argument("carpeta", type=Path, help="Carpeta con tickets .txt / .pdf")
@@ -123,6 +205,7 @@ def main() -> int:
     registros: list[dict[str, Any]] = []
     fallos_seguidos = 0
     abortado = None
+    t_lote = time.perf_counter()
 
     for i, fichero in enumerate(ficheros, start=1):
         try:
@@ -146,18 +229,13 @@ def main() -> int:
             abortado = f"{MAX_FALLOS_SEGUIDOS} fallos seguidos hablando con el modelo"
             break
 
+    tiempo_lote_s = time.perf_counter() - t_lote
+
     descartados = [r for r in registros if r["resultado"] == "descartado"]
     (args.salida / "descartados.json").write_text(
         json.dumps(descartados, ensure_ascii=False, indent=2), encoding="utf-8"
     )
-    resumen = {
-        "total": len(ficheros),
-        "procesados": len(registros),
-        "por_resultado": dict(Counter(r["resultado"] for r in registros)),
-        "descartados_por_etapa": dict(Counter(r["etapa"] for r in descartados)),
-        "reintentados": sum(1 for r in registros if r.get("n_intentos", 1) > 1),
-        "abortado": abortado,
-    }
+    resumen = resumir(registros, len(ficheros), abortado, tiempo_lote_s)
     (args.salida / "resumen_lote.json").write_text(
         json.dumps(resumen, ensure_ascii=False, indent=2), encoding="utf-8"
     )
