@@ -3,7 +3,7 @@
  "categoria": "software",
  "prioridad": "media",
  "producto": "exportación PDF",
- "accion": "Investigar por qué los documentos de PDF salen vacíos y solucionar el problema",
+ "accion": "revisar la generación de PDF en el panel de analíticas",
  "sentimiento": "neutro",
  "meta":{
     "evidencia":"el archivo se descarga pero aparece en blanco, sin contenido",

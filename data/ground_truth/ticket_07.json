@@ -3,7 +3,7 @@
   "categoria": "software",
   "prioridad": "media",
   "producto": "notificaciones correo electrónico",
-  "accion": "revisar problemas en nuestro sistema de correo electrónico y cuenta del cliente",
+  "accion": "revisar el sistema de envío de correos y la cuenta del usuario",
   "sentimiento": "neutro",
   "meta": {
     "evidencia": "he dejado de recibir las notificaciones por correo electrónico cuando alguien comenta en mis proyectos",
