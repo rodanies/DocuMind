@@ -13,12 +13,12 @@ Uso:
     # Misma corrida en el Mac, comprobando que es comparable con la del AMD
     # (mismo digest, esquema, prompt, tickets, ground truth y opciones):
     python benchmarks/benchmark_model.py --model qwen2.5:14b-instruct-q4_K_M --nodo mac \
-        --referencia benchmarks/results_qwen2.5_14b-instruct-q4_K_M_amd_extraccion_v0_<marca>.json
+        --referencia benchmarks/results_qwen2.5_14b-instruct-q4_K_M_amd_extraccion_v1_<marca>.json
 
     # Otra versión del prompt (por defecto, la de producción). Con el mismo
     # esquema y los mismos tickets, lo único que cambia es la plantilla:
     python benchmarks/benchmark_model.py --model qwen2.5:14b-instruct-q4_K_M --nodo amd \
-        --prompt prompts/extraccion_v1.txt
+        --prompt prompts/extraccion_v0.txt
 
     # Recalcular la precisión contra el ground truth actual, sin volver a llamar
     # al modelo (útil mientras el ground truth sigue en revisión):
