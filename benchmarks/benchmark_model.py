@@ -1,4 +1,4 @@
-"""
+r"""
 benchmark_model.py
 -------------------
 
@@ -13,7 +13,12 @@ Uso:
     # Misma corrida en el Mac, comprobando que es comparable con la del AMD
     # (mismo digest, esquema, prompt, tickets, ground truth y opciones):
     python benchmarks/benchmark_model.py --model qwen2.5:14b-instruct-q4_K_M --nodo mac \
-        --referencia benchmarks/results_qwen2.5_14b-instruct-q4_K_M_amd_<marca>.json
+        --referencia benchmarks/results_qwen2.5_14b-instruct-q4_K_M_amd_extraccion_v1_<marca>.json
+
+    # Otra versión del prompt (por defecto, la de producción). Con el mismo
+    # esquema y los mismos tickets, lo único que cambia es la plantilla:
+    python benchmarks/benchmark_model.py --model qwen2.5:14b-instruct-q4_K_M --nodo amd \
+        --prompt prompts/extraccion_v0.txt
 
     # Recalcular la precisión contra el ground truth actual, sin volver a llamar
     # al modelo (útil mientras el ground truth sigue en revisión):
@@ -551,10 +556,15 @@ def guardar(
 
 
 def ejecutar_benchmark(
-    modelo: str, host: str, nodo: str, ignorar_spill: bool, referencia: Path | None
+    modelo: str,
+    host: str,
+    nodo: str,
+    ignorar_spill: bool,
+    referencia: Path | None,
+    ruta_prompt: Path = RUTA_PROMPT,
 ) -> None:
     schema = cargar_schema()
-    plantilla = RUTA_PROMPT.read_text(encoding="utf-8")
+    plantilla = ruta_prompt.read_text(encoding="utf-8")
     tickets = listar_tickets()
     if not tickets:
         raise SystemExit(f"No hay tickets con ground truth en {TICKETS_DIR}.")
@@ -566,7 +576,7 @@ def ejecutar_benchmark(
     ref = json.loads(referencia.read_text(encoding="utf-8")) if referencia else None
 
     print(f"Servidor: {host} · nodo: {nodo} · {len(tickets)} tickets")
-    print(f"Prompt:   {RUTA_PROMPT.name}")
+    print(f"Prompt:   {ruta_prompt.name}")
     print(f"Calentando {modelo}...")
     entorno = calentar_y_verificar(
         modelo, host, schema, plantilla, list(textos.values()), ignorar_spill, nodo
@@ -575,7 +585,8 @@ def ejecutar_benchmark(
     RESULTS_DIR.mkdir(exist_ok=True)
     slug = modelo.replace(":", "_").replace("/", "_")
     marca = datetime.now().strftime("%Y%m%d-%H%M")
-    salida_path = RESULTS_DIR / f"results_{slug}_{nodo}_{marca}.json"
+    # El prompt va en el nombre para distinguir v0 y v1 sin abrir el fichero.
+    salida_path = RESULTS_DIR / f"results_{slug}_{nodo}_{ruta_prompt.stem}_{marca}.json"
 
     cabecera = {
         "modelo": modelo,
@@ -585,7 +596,7 @@ def ejecutar_benchmark(
         "opciones": OPCIONES_GENERACION,
         "timeout_s": TIMEOUT_S,
         "schema_sha": huella(RUTA_SCHEMA),
-        "prompt": RUTA_PROMPT.name,
+        "prompt": ruta_prompt.name,
         # El prompt montado, no el fichero: ver huella_prompt(). Las corridas
         # anteriores a este cambio guardaban huella(RUTA_PROMPT) y no son
         # comparables con --referencia aunque el prompt coincida.
@@ -703,6 +714,12 @@ if __name__ == "__main__":
         help="results_*.json de otra corrida con la que verificar comparabilidad y medir concordancia",
     )
     parser.add_argument(
+        "--prompt",
+        type=Path,
+        default=RUTA_PROMPT,
+        help=f"Plantilla de prompt (por defecto prompts/{RUTA_PROMPT.name}, la de producción)",
+    )
+    parser.add_argument(
         "--timeout",
         type=int,
         default=TIMEOUT_S,
@@ -719,13 +736,22 @@ if __name__ == "__main__":
     if args.model and not args.nodo:
         parser.error("--nodo es obligatorio al lanzar un benchmark (amd o mac)")
 
+    # Antes de calentar el modelo: una ruta mal tecleada no debe costar GPU.
+    if args.model and not args.prompt.is_file():
+        parser.error(f"No existe el prompt: {args.prompt}")
+
     if args.rescore:
         rescore(args.rescore)
     else:
         host = normalizar_host(args.host)
         try:
             ejecutar_benchmark(
-                args.model, host, args.nodo, args.ignorar_spill, args.referencia
+                args.model,
+                host,
+                args.nodo,
+                args.ignorar_spill,
+                args.referencia,
+                args.prompt,
             )
         except requests.ConnectionError as e:
             raise SystemExit(

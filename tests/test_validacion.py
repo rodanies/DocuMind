@@ -1,17 +1,3 @@
-"""
-Tests de src/validacion.py.
-
-Se lanzan desde la raíz con `python -m pytest` (junto con el resto de la
-suite: reparación, reintentos, transporte...). pytest.ini ya pone `src` y
-`tests` en pythonpath, así que el import de `validacion` de abajo funciona
-sin tocar sys.path a mano.
-
-Si se lanzan con `python -m unittest` en vez de `python -m pytest`, solo se
-descubren los tests de ESTE fichero: los demás (test_reparacion.py,
-test_reintentos.py, test_transporte.py) usan fixtures y utilidades de pytest
-que unittest no entiende, y unittest no avisa de que se los está saltando.
-"""
-
 import copy
 import json
 import unittest
@@ -106,6 +92,27 @@ class TestSincroniaConEsquema(unittest.TestCase):
         esquema = self.schema["properties"]["meta"]["properties"]["omitidos"]["items"]["enum"]
         pyd = self.modelo["$defs"]["Meta"]["properties"]["omitidos"]["items"]["enum"]
         self.assertEqual(pyd, esquema)
+
+    # --- Añadido en la Semana 3 ---
+    # Los tests de arriba comparan los campos de PRIMER NIVEL de
+    # TicketExtraido contra el esquema, pero nunca los subcampos de "meta".
+    # Como _Base usa extra="forbid", si Daniel añade o quita un campo dentro
+    # de meta en la v1 del esquema (p. ej. al resolver el conflicto de
+    # meta.evidencia), pydantic seguiría validando solo evidencia/omitidos:
+    # el test de sincronía pasaría igual y el lote empezaría a descartar los
+    # 30 tickets en la etapa "pydantic" el lunes, sin que ningún test lo
+    # avisara antes.
+    def test_campos_de_meta(self):
+        esquema_meta = self.schema["properties"]["meta"]
+        pyd_meta = self.modelo["$defs"]["Meta"]
+        self.assertEqual(
+            set(pyd_meta["properties"]), set(esquema_meta["properties"]),
+            "Los subcampos de meta en validacion.py y en el esquema han divergido",
+        )
+        self.assertEqual(
+            set(pyd_meta.get("required", [])), set(esquema_meta.get("required", [])),
+            "Los subcampos obligatorios de meta han divergido",
+        )
 
 
 if __name__ == "__main__":

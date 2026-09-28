@@ -70,7 +70,7 @@
       "properties": {
         "evidencia": {
           "type": "string",
-          "description": "Fragmento copiado literalmente del ticket, carácter a carácter (misma ortografía, tildes y signos), que justifica la categoria, la prioridad y la accion. Una o dos frases consecutivas del texto original: no parafrasear, no resumir, no unir fragmentos separados y no copiar el ticket entero. Si el fragmento contiene comillas dobles se conservan, escapadas según JSON, sin cambiarlas por comillas simples."
+          "description": "Fragmento copiado literalmente del ticket, carácter a carácter (misma ortografía, tildes y signos), que justifica el problema o la petición del ticket. Un fragmento continuo, que puede ser parte de una frase: no parafrasear, no resumir, no omitir palabras intermedias, no unir fragmentos separados y no copiar el ticket entero. Si el fragmento contiene comillas dobles se conservan, escapadas según JSON, sin cambiarlas por comillas simples."
         },
         "omitidos": {
           "type": "array",

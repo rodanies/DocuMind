@@ -49,7 +49,10 @@ from reparacion import reparar
 
 RAIZ = Path(__file__).resolve().parent.parent
 RUTA_SCHEMA = RAIZ / "documind_schema.json"
-RUTA_PROMPT = RAIZ / "prompts" / "extraccion_v0.txt"
+# v1 desde el 28/9. En la medición oficial rinde igual que la v0 (lo que
+# arregla la evidencia es el esquema, no la regla 6), pero es la que usan el
+# lote y la referencia de Claude: producción ejecuta lo que se mide.
+RUTA_PROMPT = RAIZ / "prompts" / "extraccion_v1.txt"
 
 # Generación determinista: sin esto, dos ejecuciones del mismo ticket no son
 # comparables y las métricas miden ruido de muestreo, no el pipeline.
@@ -265,7 +268,7 @@ def construir_mensajes(
                               ├─> describir_campos() ─> "- resumen: Síntesis..."
                               │                         "- categoria: Área..."
                               │                                   │
-        prompts/extraccion_v0.txt ──────────────────────────┐     │
+        prompts/extraccion_v1.txt ──────────────────────────┐     │
           "...devolver un objeto JSON con los campos:"      │     │
           "{{CAMPOS}}"   <────── se sustituye por ──────────┼─────┘
           "Reglas: 1. Usa solo..."                          │
@@ -511,7 +514,7 @@ def extraer_ticket(
 
     Args:
         texto: el ticket ya leído (document_reader.read_document lo da así).
-        prompt: plantilla a usar. Por defecto prompts/extraccion_v0.txt.
+        prompt: plantilla a usar. Por defecto prompts/extraccion_v1.txt.
         max_reintentos: llamadas ADICIONALES como mucho. 0 = una sola llamada.
             Por defecto 1: a ~2,6 s por llamada, un lote de 30 tickets con
             reintentos sin techo se va de las manos.

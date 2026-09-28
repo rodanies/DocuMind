@@ -1,0 +1,163 @@
+"""
+Tests de batch_runner.resumir(): los contadores del lote, a partir de
+registros escritos a mano. No usan servidor ni carpeta de tickets: eso ya lo
+cubren test_reintentos.py (el pipeline por ticket) y la corrida real del
+lunes (los 30 tickets de verdad).
+"""
+
+from batch_runner import resumir
+
+OK_SIN_REINTENTO = {
+    "ticket": "ticket_02.txt",
+    "resultado": "ok",
+    "avisos": [],
+    "datos": {},
+    "modelo": "qwen2.5:14b-instruct-q4_K_M",
+    "url": "http://ollama-amd:11434",
+    "prompt": "extraccion_v0.txt",
+    "n_intentos": 1,
+    "reparacion": None,
+    "tiempo_s": 2.5,
+}
+
+# Un ticket que necesitó reintento y ACABÓ bien: cuenta como "reintentado" Y
+# como "recuperado_por_reintento", y su lista de avisos final está vacía
+# (avisos_por_tipo no debe contar nada de él).
+OK_CON_REINTENTO = {
+    "ticket": "ticket_09.txt",
+    "resultado": "ok",
+    "avisos": [],
+    "datos": {},
+    "modelo": "qwen2.5:14b-instruct-q4_K_M",
+    "url": "http://ollama-amd:11434",
+    "prompt": "extraccion_v0.txt",
+    "n_intentos": 2,
+    "reparacion": None,
+    "tiempo_s": 4.89,
+}
+
+# Reintentó pero SIGUIÓ con el aviso: "reintentado" sí, "recuperado" no, y su
+# aviso final SÍ cuenta en avisos_por_tipo.
+DEGRADADO_CON_REINTENTO = {
+    "ticket": "ticket_19.txt",
+    "resultado": "degradado",
+    "avisos": ["evidencia_literal"],
+    "datos": {},
+    "modelo": "qwen2.5:14b-instruct-q4_K_M",
+    "url": "http://ollama-amd:11434",
+    "prompt": "extraccion_v0.txt",
+    "n_intentos": 2,
+    "reparacion": None,
+    "tiempo_s": 4.97,
+}
+
+CON_REPARACION = {
+    "ticket": "ticket_20.txt",
+    "resultado": "ok",
+    "avisos": [],
+    "datos": {},
+    "modelo": "qwen2.5:14b-instruct-q4_K_M",
+    "url": "http://ollama-amd:11434",
+    "prompt": "extraccion_v0.txt",
+    "n_intentos": 1,
+    "reparacion": "desenvolver_markdown",
+    "tiempo_s": 3.1,
+}
+
+DESCARTE_LECTURA = {
+    "ticket": "roto.pdf",
+    "resultado": "descartado",
+    "etapa": "lectura",
+    "motivo": "EmptyDocumentError: ...",
+}
+
+DESCARTE_MODELO = {
+    "ticket": "ticket_x.txt",
+    "resultado": "descartado",
+    "etapa": "modelo",
+    "motivo": "LLMConnectionError: ...",
+}
+
+LOTE_COMPLETO = [
+    OK_SIN_REINTENTO,
+    OK_CON_REINTENTO,
+    DEGRADADO_CON_REINTENTO,
+    CON_REPARACION,
+    DESCARTE_LECTURA,
+    DESCARTE_MODELO,
+]
+
+
+def test_contadores_basicos():
+    r = resumir(LOTE_COMPLETO, total=6, abortado=None, tiempo_lote_s=30.0)
+    assert r["total"] == 6
+    assert r["procesados"] == 6
+    assert r["por_resultado"] == {"ok": 3, "degradado": 1, "descartado": 2}
+    assert r["descartados_por_etapa"] == {"lectura": 1, "modelo": 1}
+
+
+def test_reintentados_cuenta_tanto_los_recuperados_como_los_que_siguen_mal():
+    r = resumir(LOTE_COMPLETO, total=6, abortado=None, tiempo_lote_s=30.0)
+    # OK_CON_REINTENTO y DEGRADADO_CON_REINTENTO: n_intentos > 1 en ambos.
+    assert r["reintentados"] == 2
+
+
+def test_recuperados_por_reintento_solo_cuenta_los_que_acabaron_ok():
+    r = resumir(LOTE_COMPLETO, total=6, abortado=None, tiempo_lote_s=30.0)
+    # Solo OK_CON_REINTENTO: reintentó Y acabó "ok".
+    # DEGRADADO_CON_REINTENTO reintentó pero no se recuperó, no cuenta aquí.
+    assert r["recuperados_por_reintento"] == 1
+
+
+def test_avisos_por_tipo_solo_cuenta_avisos_que_sobrevivieron():
+    r = resumir(LOTE_COMPLETO, total=6, abortado=None, tiempo_lote_s=30.0)
+    # OK_CON_REINTENTO tiene avisos=[] (se corrigió): no debe aparecer aquí.
+    assert r["avisos_por_tipo"] == {"evidencia_literal": 1}
+
+
+def test_reparaciones_por_tecnica():
+    r = resumir(LOTE_COMPLETO, total=6, abortado=None, tiempo_lote_s=30.0)
+    assert r["reparaciones_por_tecnica"] == {"desenvolver_markdown": 1}
+
+
+def test_tiempo_medio_incluye_reintentos_pero_no_descartes_sin_tiempo():
+    r = resumir(LOTE_COMPLETO, total=6, abortado=None, tiempo_lote_s=30.0)
+    tiempos = [2.5, 4.89, 4.97, 3.1]  # los 4 registros con tiempo_s
+    assert r["tiempo_medio_s"] == round(sum(tiempos) / len(tiempos), 2)
+    assert r["tiempo_max_s"] == 4.97
+
+
+def test_tiempo_medio_sin_reintento_excluye_los_reintentados():
+    r = resumir(LOTE_COMPLETO, total=6, abortado=None, tiempo_lote_s=30.0)
+    # Solo OK_SIN_REINTENTO (2.5) y CON_REPARACION (3.1) tienen n_intentos == 1.
+    assert r["tiempo_medio_sin_reintento_s"] == round((2.5 + 3.1) / 2, 2)
+
+
+def test_modelo_prompt_url_son_los_del_lote():
+    r = resumir(LOTE_COMPLETO, total=6, abortado=None, tiempo_lote_s=30.0)
+    assert r["modelo"] == ["qwen2.5:14b-instruct-q4_K_M"]
+    assert r["prompt"] == ["extraccion_v0.txt"]
+    assert r["url"] == ["http://ollama-amd:11434"]
+
+
+def test_lote_vacio_no_revienta():
+    r = resumir([], total=0, abortado=None, tiempo_lote_s=0.0)
+    assert r["procesados"] == 0
+    assert r["tiempo_medio_s"] is None
+    assert r["tiempo_medio_sin_reintento_s"] is None
+    assert r["tiempo_max_s"] is None
+    assert r["por_resultado"] == {}
+    assert r["modelo"] == []
+
+
+def test_abortado_se_propaga_tal_cual():
+    r = resumir([OK_SIN_REINTENTO], total=10, abortado="3 fallos seguidos", tiempo_lote_s=5.0)
+    assert r["abortado"] == "3 fallos seguidos"
+
+
+def test_tiempo_lote_s_es_independiente_de_los_tiempos_por_ticket():
+    # tiempo_lote_s es el reloj de pared del lote entero (incluye E/S,
+    # lectura, escritura de ficheros); no tiene por qué coincidir con la
+    # suma de tiempo_s de cada ticket.
+    r = resumir(LOTE_COMPLETO, total=6, abortado=None, tiempo_lote_s=123.4)
+    assert r["tiempo_lote_s"] == 123.4
