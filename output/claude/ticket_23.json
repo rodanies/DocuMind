@@ -1,9 +1,9 @@
 {
-  "resumen": "El usuario, que está integrando la API en su sistema interno, solicita conocer el límite de peticiones por minuto o por día correspondiente al plan que tiene contratado, ya que no lo encuentra en la documentación.",
+  "resumen": "El cliente está integrando la API en su sistema interno y no ha encontrado en la documentación si existe un límite de peticiones por minuto o por día, por lo que solicita que se le indique el límite correspondiente a su plan contratado.",
   "categoria": "consulta",
   "prioridad": "baja",
-  "producto": "límite de peticiones API",
-  "accion": "informar sobre el límite de peticiones de la API correspondiente al plan contratado",
+  "producto": "límites de la API",
+  "accion": "informar al cliente sobre el límite de peticiones de su plan contratado",
   "sentimiento": "neutro",
   "meta": {
     "evidencia": "no encontramos en la documentación si existe un límite de peticiones por minuto o por día",

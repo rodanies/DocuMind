@@ -1,9 +1,9 @@
 {
-  "resumen": "El usuario informa de que la exportación de informes a PDF desde el panel de analíticas genera archivos en blanco desde hace unos días, posiblemente tras una actualización reciente, y necesita una solución pronta porque envía estos informes semanalmente a su equipo.",
+  "resumen": "El usuario informa de que la exportación de informes a PDF desde el panel de analíticas genera archivos vacíos desde hace unos días, posiblemente tras la última actualización, y solicita una solución rápida porque debe enviar estos informes semanalmente a su equipo.",
   "categoria": "software",
   "prioridad": "media",
   "producto": "exportación de informes a PDF",
-  "accion": "investigar el fallo en la generación de PDF introducido por la última actualización",
+  "accion": "investigar el fallo en la generación de PDF introducido tras la última actualización",
   "sentimiento": "neutro",
   "meta": {
     "evidencia": "el archivo se descarga pero aparece en blanco, sin contenido",

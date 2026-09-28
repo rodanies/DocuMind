@@ -1,9 +1,9 @@
 {
-  "resumen": "La clienta informa de un cobro duplicado correspondiente a la cuota mensual, reflejado en dos facturas (#4521 y #4522) por el mismo importe y la misma fecha, y solicita confirmación del error junto con la devolución del cargo duplicado a la mayor brevedad.",
+  "resumen": "La clienta informa de un cobro duplicado de la cuota mensual, reflejado en dos facturas distintas por el mismo importe y fecha, y solicita confirmación del error y la devolución del cargo repetido con la mayor brevedad posible.",
   "categoria": "facturacion",
   "prioridad": "media",
   "producto": "cobro de cuota mensual",
-  "accion": "verificar el doble cargo en las facturas #4521 y #4522 y gestionar la devolución del importe duplicado",
+  "accion": "verificar el cobro duplicado entre las facturas #4521 y #4522 y tramitar la devolución del importe repetido",
   "sentimiento": "neutro",
   "meta": {
     "evidencia": "nos habéis cobrado dos veces la cuota mensual: una vez con la factura #4521 y otra con la #4522, ambas por el mismo importe y en la misma fecha",

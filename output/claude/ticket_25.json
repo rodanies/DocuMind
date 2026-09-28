@@ -1,12 +1,12 @@
 {
-  "resumen": "El departamento comercial de la empresa reporta que, desde la tarde anterior, el inicio de sesión mediante SSO de Google deja de funcionar, mostrando una pantalla en blanco tras introducir las credenciales, lo que impide a todo el equipo comercial acceder a la plataforma.",
+  "resumen": "El inicio de sesión mediante SSO de Google ha dejado de funcionar desde la tarde anterior, mostrando una pantalla en blanco tras introducir las credenciales, lo que impide el acceso a la plataforma a todo el departamento comercial.",
   "categoria": "acceso",
   "prioridad": "critica",
-  "producto": "inicio de sesión SSO de Google",
-  "accion": "investigar el fallo de la integración SSO de Google con el proveedor de identidad y restablecer el acceso al departamento comercial",
+  "producto": "inicio de sesión SSO Google",
+  "accion": "investigar el fallo de redirección en el inicio de sesión SSO de Google",
   "sentimiento": "neutro",
   "meta": {
-    "evidencia": "el inicio de sesión con SSO de Google deja de funcionar: tras introducir las credenciales de Google, la página redirige a una pantalla completamente en blanco y se queda así. Todo el departamento comercial usa este acceso, así que ahora mismo nadie del equipo puede entrar a la plataforma.",
+    "evidencia": "tras introducir las credenciales de Google, la página redirige a una pantalla completamente en blanco y se queda así",
     "omitidos": []
   }
 }

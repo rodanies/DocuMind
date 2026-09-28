@@ -6,30 +6,28 @@ Salidas de Claude para los 30 tickets de `data/tickets/`, usadas como referencia
 
 | Elemento | Valor |
 |---|---|
-| Modelo | Claude Sonnet 5 (selector de la app). **Pendiente de confirmar para el ticket 02** |
+| Modelo | Claude Sonnet 5 (selector de la app) |
 | Esfuerzo | Medio (igual en los 30) |
 | Fecha | 2026-09-28 |
-| Prompt | `prompts/extraccion_v1.txt` (congelado), hash `4410d40b6511` |
-| Schema | `documind_schema.json` (versión detallada), campos insertados con `describir_campos` |
+| Prompt | `prompts/extraccion_v1.txt` (congelado, el de main), campos insertados con `describir_campos` |
+| Schema | `documind_schema.json` de main (incluye la descripción actual de `evidencia`, commit 632fbe8) |
+| Hash del prompt | `aa21a8c0ad16` (`huella_prompt`), el mismo que la medición oficial del modelo local |
 | Procedimiento | Un chat nuevo por ticket, fuera del proyecto "proyecto de fin de curso 4i" (sin documentos adjuntos) |
 | Entrada | Prompt montado + ticket, pegado como adjunto "Texto pegado.txt" (igual en los 30) |
-| Reintentos | Ninguno, salvo el ticket 01 (primer intento con otro modelo, descartado) y el ticket 02 (repetido tras usar por error otro modelo) |
+| Reintentos | Ninguno en esta tanda. Una primera tanda con el schema anterior a 632fbe8 se descartó y se repitió completa; sigue en el historial (commit b369ae5) |
 
 ## Limitaciones a tener en cuenta
 
-- **Sin salida estructurada forzada.** El modelo local usa un schema como gramática vía Ollama; Claude en el chat no. Por eso la tasa de JSON válido **no es comparable** entre ambos.
+- **Sin salida estructurada forzada.** El modelo local usa un schema como gramática vía Ollama (modo `forzado`); Claude en el chat no. La comparación de validez y calidad es justa frente al modo `libre` del benchmark, no frente al `forzado`.
 - **Sesgo declarado.** El borrador del GT se generó con ayuda de Claude y se revisó a mano, así que la ventaja de Claude en la comparación es una cota superior.
 - **Desbalance de `sentimiento`.** 24 de 30 tickets son `neutro`; la exactitud de ese campo apenas discrimina.
 - **Puntuación a ciegas** de los campos de texto libre (resumen, producto, acción), según `docs/criterio_texto_libre.md`.
 
 ## Validación de formato (sin juzgar contenido)
 
-Comprobado en los 30 ficheros: JSON válido, siete campos, enums válidos, claves de `meta` correctas y `evidencia` literal en el texto del ticket.
+Comprobado en los 30 ficheros: JSON válido, siete campos, enums válidos, claves de `meta` correctas y `evidencia` literal en el texto del ticket. Sin incidencias.
 
-Incidencia registrada, sin corregir:
-- `ticket_25.json`: `evidencia` no literal. Claude unió dos párrafos separados por una línea en blanco en el ticket original.
-
-Observación: en `ticket_27.json`, `omitidos` contiene `"prioridad"` aunque el campo tiene valor. Válido según el schema.
+Observación: en `ticket_24.json`, `omitidos` contiene `"producto"` aunque el campo tiene valor. Válido según el schema.
 
 ## Contenido
 

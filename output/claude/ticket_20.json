@@ -1,9 +1,9 @@
 {
-  "resumen": "El usuario reporta que, al exportar el informe mensual a PDF desde la plataforma, varias tablas quedan cortadas por el margen derecho y algunos datos numéricos no se muestran completos, aunque en pantalla se visualizan bien. Solicita que se solucione antes de fin de mes porque el informe se envía a dirección.",
+  "resumen": "La usuaria reporta que las tablas del informe mensual en PDF se cortan por el margen derecho y algunos datos numéricos no aparecen completos al exportar, aunque en pantalla se visualizan bien. Solicita que se resuelva antes de fin de mes porque el informe se envía a dirección.",
   "categoria": "software",
   "prioridad": "alta",
   "producto": "exportación de informes a PDF",
-  "accion": "revisar el proceso de generación de PDF para corregir el corte de tablas en el margen derecho",
+  "accion": "corregir el formato de las tablas en la exportación a PDF",
   "sentimiento": "neutro",
   "meta": {
     "evidencia": "varias de las tablas aparecen cortadas por el margen derecho y algunos datos numéricos no se muestran completos",

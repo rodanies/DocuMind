@@ -1,12 +1,12 @@
 {
-  "resumen": "La usuaria no puede acceder al portal web con su cuenta de administrador tras cambiar la contraseña, recibiendo un error 403 de acceso denegado, y necesita recuperar el acceso hoy mismo para aprobar permisos pendientes del equipo.",
+  "resumen": "La usuaria no puede acceder al portal web con su cuenta de administrador tras cambiar la contraseña, recibiendo un error de acceso denegado, y necesita resolverlo hoy para aprobar permisos pendientes de su equipo.",
   "categoria": "acceso",
   "prioridad": "alta",
-  "producto": "acceso de administrador al portal",
+  "producto": "acceso de cuenta administrador",
   "accion": "restablecer el acceso de la cuenta de administrador",
   "sentimiento": "neutro",
   "meta": {
-    "evidencia": "Desde que cambié mi contraseña ayer no consigo acceder al portal web con mi cuenta de administrador. Me sale un error 403 \"Acceso denegado\" nada más introducir las credenciales, aunque estoy seguro de que son correctas porque las acabo de resetear.",
+    "evidencia": "Me sale un error 403 \"Acceso denegado\" nada más introducir las credenciales",
     "omitidos": []
   }
 }

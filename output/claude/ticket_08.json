@@ -1,12 +1,12 @@
 {
-  "resumen": "El equipo de producto de Nébula Studios, que evalúa contratar el plan Business, pregunta si la integración con Slack admite notificaciones en canales específicos o solo en mensajes directos, y si existe un límite de usuarios para dicha integración, dato relevante para su equipo de 25 personas.",
+  "resumen": "Un equipo que evalúa contratar el plan Business pregunta si la integración con Slack permite notificaciones en canales específicos o solo en mensajes directos, y si existe un límite de usuarios para dicha integración, dato que consideran relevante por ser un equipo de unas 25 personas.",
   "categoria": "consulta",
   "prioridad": "baja",
   "producto": "integración con Slack",
-  "accion": "informar sobre las opciones de notificación por canal y el límite de usuarios de la integración con Slack en el plan Business",
+  "accion": "responder sobre el alcance de las notificaciones y el límite de usuarios de la integración con Slack",
   "sentimiento": "neutro",
   "meta": {
-    "evidencia": "queríamos saber si la integración con Slack permite recibir notificaciones en canales específicos, o solo en mensajes directos",
+    "evidencia": "si la integración con Slack permite recibir notificaciones en canales específicos, o solo en mensajes directos",
     "omitidos": []
   }
 }

@@ -1,12 +1,12 @@
 {
-  "resumen": "La clienta indica que solicitó hace dos semanas por correo el cambio de su facturación de mensual a anual para aprovechar un descuento, y continúa recibiendo el cargo mensual habitual, por lo que pide confirmación del estado de esa solicitud.",
+  "resumen": "La clienta solicitó hace dos semanas el cambio de su facturación de mensual a anual para beneficiarse del descuento, pero sigue recibiendo el cargo mensual habitual y pide confirmación del estado de dicha solicitud.",
   "categoria": "facturacion",
   "prioridad": "media",
-  "producto": "facturación anual",
-  "accion": "verificar el estado de la solicitud de cambio a facturación anual y aplicar el ajuste correspondiente",
+  "producto": "cambio de plan de facturación",
+  "accion": "verificar el estado de la solicitud de cambio a facturación anual y aplicarla",
   "sentimiento": "neutro",
   "meta": {
-    "evidencia": "Hace dos semanas solicitamos por correo el cambio de nuestra facturación de mensual a anual para aprovechar el descuento, y seguimos recibiendo el cargo mensual de siempre.",
+    "evidencia": "seguimos recibiendo el cargo mensual de siempre",
     "omitidos": []
   }
 }

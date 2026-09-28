@@ -1,12 +1,12 @@
 {
-  "resumen": "Un cliente que evalúa contratar el plan Enterprise pregunta si este incluye soporte telefónico disponible las 24 horas los 7 días de la semana, o si fuera del horario laboral el soporte se limita a email.",
+  "resumen": "Un cliente que evalúa contratar el plan Enterprise pregunta si este incluye soporte telefónico disponible las 24 horas del día, los 7 días de la semana, o si fuera del horario laboral la atención se limita a email.",
   "categoria": "consulta",
   "prioridad": "baja",
   "producto": "soporte telefónico plan Enterprise",
-  "accion": "informar sobre la disponibilidad de soporte telefónico 24/7 en el plan Enterprise",
+  "accion": "confirmar la disponibilidad de soporte telefónico 24/7 en el plan Enterprise",
   "sentimiento": "neutro",
   "meta": {
-    "evidencia": "nos gustaría confirmar si incluye soporte telefónico disponible 24 horas los 7 días de la semana, o si el soporte fuera de horario laboral es solo por email.",
+    "evidencia": "confirmar si incluye soporte telefónico disponible 24 horas los 7 días de la semana, o si el soporte fuera de horario laboral es solo por email",
     "omitidos": []
   }
 }

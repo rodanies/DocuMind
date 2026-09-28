@@ -1,9 +1,9 @@
 {
-  "resumen": "La usuaria felicita al equipo por el rediseño del dashboard lanzado la semana anterior, indicando que resulta más intuitivo que el anterior y que ha reducido el tiempo que el equipo tarda en encontrar lo que necesita.",
+  "resumen": "La usuaria felicita al equipo por el rediseño del dashboard lanzado la semana anterior, señalando que resulta más intuitivo y que el equipo reduce el tiempo para encontrar la información que necesita.",
   "categoria": "otros",
   "prioridad": "baja",
   "producto": "nuevo dashboard",
-  "accion": "trasladar el agradecimiento al equipo de producto del dashboard",
+  "accion": "trasladar el reconocimiento al equipo de diseño y producto",
   "sentimiento": "positivo",
   "meta": {
     "evidencia": "Es mucho más intuitivo que el anterior y hemos notado que el equipo tarda menos en encontrar lo que necesita.",

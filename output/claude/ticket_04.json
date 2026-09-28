@@ -1,12 +1,12 @@
 {
-  "resumen": "La clienta detecta un cargo adicional de 15€ en su última factura, aparte de la cuota mensual habitual de 29€, y solicita que se le explique a qué corresponde antes de que se le cobre a fin de mes.",
+  "resumen": "La usuaria consulta por un cargo adicional de 15€ en su última factura, no reconocido y distinto de la cuota mensual habitual de 29€, y pide que se le explique su origen antes de que se le cobre a fin de mes.",
   "categoria": "facturacion",
   "prioridad": "baja",
   "producto": "cargo adicional en factura",
-  "accion": "explicar el origen del cargo adicional de 15€ en la factura",
+  "accion": "revisar el desglose de la factura y explicar a la usuaria el origen del cargo adicional de 15€",
   "sentimiento": "neutro",
   "meta": {
-    "evidencia": "Veo un cargo de 15€ adicionales que no reconozco, aparte de la cuota mensual habitual de 29€. ¿Podríais explicarme a qué corresponde ese cargo extra?",
+    "evidencia": "un cargo de 15€ adicionales que no reconozco",
     "omitidos": []
   }
 }
