@@ -1,0 +1,12 @@
+{
+  "resumen": "La usuaria consulta por un cargo adicional de 15€ en su última factura, no reconocido y distinto de la cuota mensual habitual de 29€, y pide que se le explique su origen antes de que se le cobre a fin de mes.",
+  "categoria": "facturacion",
+  "prioridad": "baja",
+  "producto": "cargo adicional en factura",
+  "accion": "revisar el desglose de la factura y explicar a la usuaria el origen del cargo adicional de 15€",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "un cargo de 15€ adicionales que no reconozco",
+    "omitidos": []
+  }
+}

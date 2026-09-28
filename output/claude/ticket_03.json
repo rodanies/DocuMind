@@ -1,0 +1,12 @@
+{
+  "resumen": "El cliente reporta una caída total del servicio en producción desde hace más de 40 minutos, con error 500 visible para todos sus clientes e imposibilidad de procesar pedidos; indica que es la tercera vez que ocurre este mes y advierte que perderá dinero mientras persista la incidencia.",
+  "categoria": "software",
+  "prioridad": "critica",
+  "producto": "servicio web de producción",
+  "accion": "escalar la incidencia como caída crítica al equipo de infraestructura y contactar telefónicamente al cliente de inmediato",
+  "sentimiento": "hostil",
+  "meta": {
+    "evidencia": "más de 40 minutos con el servicio completamente caído en producción",
+    "omitidos": []
+  }
+}

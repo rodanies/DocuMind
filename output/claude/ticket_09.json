@@ -1,0 +1,12 @@
+{
+  "resumen": "La usuaria reporta que la aplicación lleva dos días cerrándose sola de forma repetida, especialmente al subir fotos o documentos, y que el problema persiste tras reinstalarla y pese a tener el dispositivo y la app actualizados; esto afecta a su uso diario de la app para el trabajo.",
+  "categoria": "software",
+  "prioridad": "alta",
+  "producto": "subida de fotos y documentos",
+  "accion": "investigar los cierres inesperados de la app al subir archivos en iOS",
+  "sentimiento": "frustrado",
+  "meta": {
+    "evidencia": "cerrándose sola cada pocos minutos, sobre todo cuando intento subir una foto o un documento",
+    "omitidos": []
+  }
+}

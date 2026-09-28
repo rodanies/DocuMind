@@ -1,0 +1,12 @@
+{
+  "resumen": "La usuaria no puede acceder al portal web con su cuenta de administrador tras cambiar la contraseña, recibiendo un error de acceso denegado, y necesita resolverlo hoy para aprobar permisos pendientes de su equipo.",
+  "categoria": "acceso",
+  "prioridad": "alta",
+  "producto": "acceso de cuenta administrador",
+  "accion": "restablecer el acceso de la cuenta de administrador",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "Me sale un error 403 \"Acceso denegado\" nada más introducir las credenciales",
+    "omitidos": []
+  }
+}

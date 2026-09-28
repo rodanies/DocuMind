@@ -1,0 +1,12 @@
+{
+  "resumen": "La usuaria informa de que el buscador interno de documentos deja de devolver resultados con cualquier término de búsqueda, pese a que los documentos existen, y señala que el fallo comenzó tras la última actualización.",
+  "categoria": "software",
+  "prioridad": "alta",
+  "producto": "buscador interno de documentos",
+  "accion": "investigar el fallo del buscador introducido tras la última actualización",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "no devuelve resultados aunque el término que busco aparece claramente en varios documentos que sé que existen",
+    "omitidos": []
+  }
+}

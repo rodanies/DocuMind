@@ -1,0 +1,12 @@
+{
+  "resumen": "La clienta informa de que lleva dos años utilizando la plataforma a diario sin haber sufrido incidencias graves y quiere dejar constancia de una experiencia positiva.",
+  "categoria": "otros",
+  "prioridad": "baja",
+  "producto": "plataforma en general",
+  "accion": "registrar el comentario positivo y trasladarlo al equipo correspondiente",
+  "sentimiento": "positivo",
+  "meta": {
+    "evidencia": "quería dejarlo constancia porque creo que estas cosas también hay que decirlas, no solo las quejas",
+    "omitidos": ["producto"]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "resumen": "La clienta señala que el IVA de su última factura difiere del aplicado en meses anteriores pese a no haber cambiado el servicio contratado, y solicita una explicación antes de trasladarlo a contabilidad.",
+  "categoria": "facturacion",
+  "prioridad": "baja",
+  "producto": "IVA de la factura",
+  "accion": "explicar el motivo del cambio en el porcentaje de IVA aplicado",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "el IVA aplicado es distinto al de las facturas de meses anteriores, aunque el servicio contratado no ha cambiado",
+    "omitidos": []
+  }
+}

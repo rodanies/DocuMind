@@ -1,0 +1,12 @@
+{
+  "resumen": "La usuaria no puede iniciar sesión en la plataforma desde la tarde anterior, recibiendo un error de autenticación pese a usar credenciales correctas, y necesita acceder ese mismo día para enviar un informe a un cliente.",
+  "categoria": "acceso",
+  "prioridad": "alta",
+  "producto": "inicio de sesión",
+  "accion": "revisar el fallo de autenticación en la cuenta de la usuaria",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "no consigo iniciar sesión en la plataforma",
+    "omitidos": []
+  }
+}

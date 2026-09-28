@@ -1,0 +1,12 @@
+{
+  "resumen": "Los archivos de más de 500MB fallan siempre al subirse, deteniéndose en torno al 60% del progreso y obligando a reiniciar el proceso, lo que afecta especialmente a la subida de los vídeos de formación del equipo.",
+  "categoria": "software",
+  "prioridad": "media",
+  "producto": "subida de archivos grandes",
+  "accion": "investigar el fallo en la subida de archivos superiores a 500MB",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "la subida falla siempre en el mismo punto, alrededor del 60% del progreso, y hay que empezar de nuevo",
+    "omitidos": []
+  }
+}

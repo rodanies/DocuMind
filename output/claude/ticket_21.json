@@ -1,0 +1,12 @@
+{
+  "resumen": "El usuario informa de que el widget de chat en directo no carga en Safari en Mac, quedándose con el indicador de carga girando indefinidamente, mientras que en Chrome funciona correctamente en el mismo equipo; el problema se ha confirmado en dos Mac distintos.",
+  "categoria": "software",
+  "prioridad": "media",
+  "producto": "widget de chat en directo",
+  "accion": "reproducir el fallo del widget de chat en directo en Safari para Mac",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "se queda con el círculo girando indefinidamente",
+    "omitidos": []
+  }
+}

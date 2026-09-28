@@ -1,0 +1,12 @@
+{
+  "resumen": "El usuario informa de que el lector de código de barras Zebra DS2208 no es reconocido por Windows en tres equipos del almacén, apareciendo como dispositivo desconocido incluso tras probar con otro cable USB. La avería detiene el proceso de recepción de mercancía, por lo que solicita una solución urgente.",
+  "categoria": "hardware",
+  "prioridad": "alta",
+  "producto": "lector de código de barras",
+  "accion": "diagnosticar el fallo de detección USB del lector Zebra DS2208",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "aparece como \"dispositivo desconocido\" en el administrador de dispositivos",
+    "omitidos": []
+  }
+}
