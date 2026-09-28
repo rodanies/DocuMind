@@ -1,0 +1,12 @@
+{
+  "resumen": "El usuario informa que desde hace una semana no recibe las notificaciones por correo electrónico cuando alguien comenta en sus proyectos, pese a tener la configuración de notificaciones correctamente activada, lo que le hace perder actualizaciones importantes del equipo.",
+  "categoria": "software",
+  "prioridad": "media",
+  "producto": "notificaciones por correo",
+  "accion": "revisar el sistema de envío de notificaciones por correo y la configuración de la cuenta del usuario",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "Desde hace aproximadamente una semana he dejado de recibir las notificaciones por correo electrónico cuando alguien comenta en mis proyectos.",
+    "omitidos": []
+  }
+}

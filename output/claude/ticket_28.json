@@ -1,0 +1,12 @@
+{
+  "resumen": "El usuario informa de que la subida de archivos superiores a 500MB falla de manera reiterada en torno al 60% del progreso, obligando a reiniciar el proceso, mientras que los archivos más pequeños se suben sin incidencias; el problema afecta en particular a los vídeos de formación del equipo.",
+  "categoria": "software",
+  "prioridad": "media",
+  "producto": "subida de archivos grandes",
+  "accion": "investigar la causa del fallo en la subida de archivos superiores a 500MB en torno al 60% del progreso",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "la subida falla siempre en el mismo punto, alrededor del 60% del progreso, y hay que empezar de nuevo",
+    "omitidos": []
+  }
+}

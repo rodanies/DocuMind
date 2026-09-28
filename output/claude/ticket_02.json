@@ -1,0 +1,12 @@
+{
+  "resumen": "El usuario propone incorporar un modo oscuro en la aplicación móvil para reducir el cansancio visual al usarla de noche, aclarando que no es urgente y que por lo demás está satisfecho con el funcionamiento de la app.",
+  "categoria": "otros",
+  "prioridad": "baja",
+  "producto": "modo oscuro app móvil",
+  "accion": "registrar la sugerencia de modo oscuro para valoración del equipo de producto",
+  "sentimiento": "positivo",
+  "meta": {
+    "evidencia": "sería genial si añadierais un modo oscuro a la aplicación móvil",
+    "omitidos": []
+  }
+}

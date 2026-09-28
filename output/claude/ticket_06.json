@@ -1,0 +1,12 @@
+{
+  "resumen": "La clienta agradece la atención recibida el día anterior por chat, donde se le resolvió en pocos minutos un problema de sincronización de archivos que arrastraba desde hacía varios días, y confirma que continuará siendo cliente.",
+  "categoria": "otros",
+  "prioridad": "baja",
+  "producto": "sincronización de archivos",
+  "accion": "trasladar el agradecimiento al agente Ana y registrar la valoración positiva del cliente",
+  "sentimiento": "positivo",
+  "meta": {
+    "evidencia": "Tenía un problema con la sincronización de mis archivos que llevaba días dándome dolores de cabeza, y en diez minutos me lo resolvió y además me explicó por qué pasaba para que no volviera a ocurrir.",
+    "omitidos": []
+  }
+}

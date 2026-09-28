@@ -1,0 +1,12 @@
+{
+  "resumen": "El usuario reporta una caída total del servicio en producción desde hace más de 40 minutos, con error 500 visible para todos los clientes e imposibilidad de procesar pedidos. Indica que es la tercera incidencia similar en el mes y solicita contacto telefónico inmediato.",
+  "categoria": "software",
+  "prioridad": "critica",
+  "producto": "servicio web de pedidos",
+  "accion": "restablecer el servicio en producción y contactar al cliente por teléfono de inmediato",
+  "sentimiento": "hostil",
+  "meta": {
+    "evidencia": "Llevamos más de 40 minutos con el servicio completamente caído en producción. Todos nuestros clientes están viendo un error 500 en la web y no podemos procesar ningún pedido.",
+    "omitidos": []
+  }
+}

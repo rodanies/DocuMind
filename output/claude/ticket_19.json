@@ -1,0 +1,12 @@
+{
+  "resumen": "El usuario informa de que la tablet utilizada para la firma de entregas se apaga sola varias veces al día pese a tener batería suficiente, un reinicio y una actualización del sistema, lo que está retrasando las rutas de reparto.",
+  "categoria": "hardware",
+  "prioridad": "alta",
+  "producto": "tablet Samsung Galaxy Tab",
+  "accion": "diagnosticar el fallo de apagado del dispositivo y gestionar su reparación o sustitución",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "se apaga sola varias veces al día, incluso con la batería por encima del 80%",
+    "omitidos": []
+  }
+}

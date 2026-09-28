@@ -1,0 +1,12 @@
+{
+  "resumen": "La aplicación de escritorio TaskFlow se congela completamente al abrir proyectos con más de 200 tareas, obligando a forzar el cierre; el fallo comenzó tras la actualización de la semana pasada y no afecta a proyectos pequeños.",
+  "categoria": "software",
+  "prioridad": "alta",
+  "producto": "apertura de proyectos grandes",
+  "accion": "investigar la causa del congelamiento al cargar proyectos con más de 200 tareas tras la última actualización",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "La aplicación de escritorio TaskFlow se queda completamente congelada cada vez que intento abrir uno de nuestros proyectos con más de 200 tareas.",
+    "omitidos": []
+  }
+}

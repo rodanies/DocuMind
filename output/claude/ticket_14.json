@@ -1,0 +1,12 @@
+{
+  "resumen": "El equipo de contabilidad sufre cortes periódicos de conexión con la nueva VPN corporativa implantada el lunes, lo que le impide trabajar de forma continuada con los ficheros compartidos.",
+  "categoria": "conexion",
+  "prioridad": "alta",
+  "producto": "VPN corporativa",
+  "accion": "investigar la causa de las desconexiones intermitentes de la VPN corporativa",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "perdemos la conexión con el servidor cada 10 o 15 minutos",
+    "omitidos": []
+  }
+}

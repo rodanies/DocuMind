@@ -1,0 +1,12 @@
+{
+  "resumen": "La clienta informa de que lleva dos años usando la plataforma a diario sin incidencias graves y agradece el trabajo del equipo.",
+  "categoria": "otros",
+  "prioridad": "baja",
+  "producto": "plataforma en general",
+  "accion": "agradecer el comentario a la clienta y registrar el feedback positivo en el histórico de la cuenta",
+  "sentimiento": "positivo",
+  "meta": {
+    "evidencia": "Llevamos ya dos años usando la plataforma a diario y en todo este tiempo no hemos tenido ningún problema serio.",
+    "omitidos": []
+  }
+}

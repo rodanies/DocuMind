@@ -1,0 +1,12 @@
+{
+  "resumen": "El usuario pregunta dónde puede cambiar el idioma de la interfaz de inglés a español, ya que no ha encontrado la opción en los ajustes generales.",
+  "categoria": "consulta",
+  "prioridad": "baja",
+  "producto": "idioma de la interfaz",
+  "accion": "indicar al usuario la ubicación del ajuste para cambiar el idioma de la interfaz",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "¿dónde puedo cambiar el idioma de la interfaz? Actualmente está en inglés y me gustaría cambiarlo a español. He mirado en los ajustes generales pero no encuentro la opción.",
+    "omitidos": []
+  }
+}
