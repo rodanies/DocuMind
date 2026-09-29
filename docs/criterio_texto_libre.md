@@ -1,6 +1,6 @@
 # Criterio de puntuación de los campos de texto libre
 
-**Proyecto:** DocuMind · **Autor:** Antonio (rol C) · **Fecha:** 26/09/2026
+**Proyecto:** DocuMind · **Autor:** Antonio (rol C) · **Fecha:** 28/09/2026
 **Estado:** congelado antes de ejecutar ninguna medición de la Semana 3.
 
 ---
@@ -121,7 +121,7 @@ seguido de su objeto, describiendo qué hacer y no el síntoma, sin valores de r
 | "N/A" | 0 | Valor de relleno, prohibido por el esquema. |
 
 Caso especial: en los tickets que no piden intervención técnica (agradecimientos
-del 06, 17, 24, 38; sugerencias del 02 y 31), la acción correcta es la gestión que
+del 06, 17 y 24; sugerencia del 02), la acción correcta es la gestión que
 corresponde —"trasladar la felicitación al equipo", "estudiar la sugerencia"—. Un
 "ninguna" o un campo vacío es **0**, no un acierto.
 

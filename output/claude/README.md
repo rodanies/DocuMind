@@ -22,6 +22,12 @@ Salidas de Claude para los 30 tickets de `data/tickets/`, usadas como referencia
 - **Sesgo declarado.** El borrador del GT se generó con ayuda de Claude y se revisó a mano, así que la ventaja de Claude en la comparación es una cota superior.
 - **Desbalance de `sentimiento`.** 24 de 30 tickets son `neutro`; la exactitud de ese campo apenas discrimina.
 - **Puntuación a ciegas** de los campos de texto libre (resumen, producto, acción), según `docs/criterio_texto_libre.md`.
+- **Claude corrió en Claude Desktop, no por API.** La aplicación añade sus propias
+  instrucciones de sistema, y nuestro prompt iba como adjunto en el mensaje del
+  usuario, no como system. Comprobado el 29/09/2026: las instrucciones personales
+  para Claude estaban vacías y la memoria (buscar en chats anteriores y generar
+  memoria) desactivada. Es una sola corrida y no se controla la temperatura,
+  mientras que el modelo local es determinista (temperatura 0, seed 42).
 
 ## Validación de formato (sin juzgar contenido)
 
