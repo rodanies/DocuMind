@@ -148,6 +148,33 @@ Se usa el parámetro `format` de Ollama con el esquema del proyecto, no tool cal
 - **Coste en tokens.** En la primera llamada sobre `ticket_05` (mismo prompt, mismo modelo), `format` consumió 1.585 tokens de entrada frente a 2.928 con `tools`: unos 1.350 tokens menos (−46 %). Con `tools`, el esquema completo (con sus `description`) viaja además como definición de la herramienta, lo que explica probablemente la diferencia; no se ha medido por separado.
 - **Fiabilidad.** Ambas vías devolvieron JSON válido y conforme al esquema en esa llamada, y `format` restringe la generación por gramática. La tasa de JSON válido no desempata entre vías (10/10 del 14B en el benchmark, también en modo libre).
 - **Alcance de la evidencia.** La comparación de coste sale de **un solo ticket**; la de fiabilidad, del benchmark en modo forzado. Si en las Semanas 2-3 aparecieran fallos atribuibles a la gramática, se reabre la decisión con datos.
+
+### 🔁 Semana 3: esquema v1 y medición oficial (30 tickets)
+
+**El fallo de partida estaba en el esquema, no en el modelo.** La descripción de `meta.evidencia` pedía a la vez que el fragmento justificara categoría, prioridad y acción, y que fueran frases seguidas del ticket. En `ticket_01` y `ticket_20` lo que justifica cada cosa está en párrafos distintos, así que el modelo unía frases separadas y el reintento no lo arreglaba. La v1 del esquema pide **un único fragmento continuo que muestre el problema o la petición**, como ya hacía el ground truth. El tipo del campo no cambia. El prompt v1 (`prompts/extraccion_v1.txt`) solo cambia la regla 6, para que diga lo mismo.
+
+Medición en el nodo AMD con el protocolo del runbook (§7), 30 tickets y el mismo ground truth. La línea base usa el esquema de la Semana 2, restaurado desde el tag `semana-2`:
+
+| Modo | Métrica | Base: esquema S2 + prompt v0 | Esquema S3 + prompt v0 | Esquema S3 + prompt v1 |
+|---|---|---|---|---|
+| forzado | Evidencia literal | 27/30 | 29/30 | 29/30 |
+| forzado | `categoria` / `prioridad` / `sentimiento` | 93 / 73 / 87 % | 93 / 70 / 80 % | 93 / 70 / 80 % |
+| libre | Evidencia literal | 28/30 | 29/30 | 29/30 |
+| libre | `categoria` / `prioridad` / `sentimiento` | 93 / 77 / 83 % | 93 / 73 / 80 % | 93 / 70 / 77 % |
+| ambos | JSON válido a la primera · tiempo medio | 30/30 · ~2,5 s | 30/30 · ~2,5 s | 30/30 · ~2,4 s |
+
+Huellas del prompt montado: `f687d56823d0`, `85c9ff408a4a` y `aa21a8c0ad16`. Corridas: `benchmarks/results_qwen2.5_14b-instruct-q4_K_M_amd_extraccion_v*_20260928-*.json`. En la columna central, "prompt v0" es la plantilla v0 con el esquema nuevo: el bloque de campos del prompt se genera desde el esquema, así que no es la v0 de la Semana 2.
+
+- **El esquema v1 arregla la evidencia de `ticket_01` y `ticket_19`.** La de `ticket_20` salía bien también con el esquema anterior en estas condiciones: su fallo de la Semana 2 dependía de las condiciones del lote, con el servidor compartido. `ticket_09` falla en las tres corridas, porque une el asunto con una subordinada del cuerpo. Queda para la Semana 4.
+- **La regla 6 del prompt v1 no cambia nada medible** respecto a la v0. Aun así la v1 pasa a producción: rinde igual y es la que se usó en la referencia de Claude, así que producción ejecuta lo que se ha medido.
+- **Coste en los enums.** Frente a la línea base hay 8 cambios. En todos, la base acertaba y el esquema nuevo falla, y siempre hacia más gravedad: `neutro` pasa a `frustrado` en 4 tickets y `media` a `alta` en 2. Con una sola corrida por configuración no se puede distinguir de la sensibilidad del modelo a cualquier cambio de prompt. En la Semana 4 se repetirán las corridas.
+- **Decisión: se mantiene el esquema v1.** Que la evidencia sea literal se comprueba de forma mecánica contra el ticket, así que un fallo ahí es un defecto del pipeline. Los enums dependen del criterio del modelo, y eso es lo que se compara con Claude, que recibe el mismo esquema. La comparación sigue siendo justa.
+
+La comparativa con Claude está en el README, sección 8.
+
+### ✅ Vía de salida estructurada (Semana 3): se mantiene `format`; la alternativa no se prueba
+
+El enunciado pide probar la alternativa (tool calling) solo si la vía elegida no rinde. **No se ha dado el caso.** Hay 0 JSON inválidos en todas las corridas de la Semana 3: 30/30 en modo forzado y también en modo libre, sin gramática, con las tres configuraciones. No ha aparecido ningún fallo atribuible a la gramática, y tool calling costaba un 46 % más de tokens de entrada (Semana 1). Se reabriría si los tickets nuevos de la demo produjeran fallos de estructura.
  
 ---
  

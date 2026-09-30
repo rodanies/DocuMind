@@ -77,7 +77,35 @@ Consecuencias prácticas:
 
 ## 8. Métricas y comparativa local vs. referencia
 
-`<TBD — Semana 3>`
+**El modelo local devuelve JSON válido en los 30 tickets y acierta la categoría en 28 de 30. Donde se queda claramente por detrás de Claude es en `prioridad` (70 % frente a 87 %), y el fallo es sistemático: no devuelve `media` en ningún ticket. Acierta los 21 tickets `baja`, `alta` o `critica` y falla los 9 `media`.**
+
+| Métrica (30 tickets) | Local, forzado (producción) | Local, libre (sin gramática) | Claude (referencia) |
+| --- | --- | --- | --- |
+| JSON válido a la primera | 30/30 | 30/30 | 30/30 |
+| `categoria` | 93,3 % | 93,3 % | 100 % |
+| `prioridad` | 70,0 % | 70,0 % | 86,7 % |
+| `sentimiento` | 80,0 % | 76,7 % | 100 % |
+| `resumen` / `producto` / `accion` (a ciegas) | 85,0 / 83,3 / 90,0 % | — | 95,0 / 98,3 / 95,0 % |
+| Evidencia literal en el ticket | 29/30 | 29/30 | 30/30 |
+| Tiempo medio por documento | 2,48 s (máx. 3,19 s) | 2,41 s | no medido (chat manual) |
+
+**Condiciones.** Local: `qwen2.5:14b-instruct-q4_K_M` en el nodo AMD, con el protocolo del runbook (§7: `NUM_PARALLEL=1` y servidor en exclusiva), `temperature = 0`, `seed = 42`, el 28/9/2026. Corrida: `benchmarks/results_qwen2.5_14b-instruct-q4_K_M_amd_extraccion_v1_20260928-2105.json`. Referencia: Claude Sonnet 5 en Claude Desktop, un chat nuevo por ticket, el 28/9/2026 (`output/claude/`). Las dos partes reciben el mismo esquema y el mismo prompt (`prompts/extraccion_v1.txt`, huella `aa21a8c0ad16`). La tasa de JSON inválido es del 0 % en todas las columnas. La del modo forzado no dice nada, porque la gramática la garantiza. La que vale para comparar con Claude es la del modo libre. Los campos de texto libre se puntúan con el criterio de `docs/criterio_texto_libre.md` (1 / 0,5 / 0). El detalle, ticket a ticket, está en [`docs/comparacion_local_vs_claude.md`](docs/comparacion_local_vs_claude.md).
+
+**Dónde basta el modelo local:** en la validez del JSON (también sin gramática), en `categoria` (falla dos agradecimientos, que clasifica como `consulta` en vez de `otros`), en `accion` y en la evidencia literal. Todo ello a unos 2,5 s por documento en hardware propio.
+
+**Dónde no basta:**
+- **`prioridad`.** El modelo local no usa el nivel `media`. De los 9 tickets `media` del dataset, sube 8 a `alta` y baja 1 a `baja`, mientras que acierta los 21 restantes. Para ordenar una cola de soporte, el nivel intermedio es justo el que importa. Es el primer candidato de la Semana 4: los criterios de `media` en la descripción de `prioridad` del esquema.
+- **`sentimiento`.** Su 80 % coincide con lo que sacaría un modelo que respondiera siempre `neutro` (24 de los 30 tickets lo son). No es su caso: acierta 5 de los 6 tickets no neutros. Sus errores van en la dirección contraria, porque ve frustración en 5 tickets neutros.
+
+**Cómo leer la ventaja de Claude.** Es una cota superior, no una medida limpia:
+- **El ground truth partió de un borrador de Claude**, revisado a mano después. Se nota en las cifras: Claude saca un 100 % en `categoria` y `sentimiento`, y sus evidencias miden de media 15,8 palabras, frente a 16,9 en el ground truth y 28,6 en el modelo local.
+- **La puntuación a ciegas lo es solo en parte.** Cada ticket aparece dos veces, y el estilo de Claude es el del ground truth.
+- **Las condiciones no son iguales.** Claude corrió en una app con sus propias instrucciones de sistema, en una sola corrida y sin control de temperatura, mientras que el modelo local es determinista.
+- **La muestra es pequeña.** Con 30 tickets, un ticket son 3,3 puntos porcentuales, así que diferencias de uno o dos tickets en un campo no son concluyentes. Las de `prioridad` (5 tickets) y la media de texto libre (unas 9 notas de 90) sí se sostienen.
+
+**Lo que no se midió.** El lote de 30 tickets a través del pipeline completo (reintentos, reparaciones y descartes por etapa) no se pasó en la ventana de medición del 28/9. Queda para la Semana 4. El último lote procesado es el de la Semana 2 (27 `ok`, 3 `degradado`, 0 descartados), con el esquema y el prompt anteriores.
+
+El refinado del esquema de esta semana y su efecto medido están en `documind.md`, "Semana 3: esquema v1 y medición oficial".
 
 ## 9. Estructura del repositorio
 
@@ -90,7 +118,7 @@ documind/
 └── tests/          # Tests de reparación y reintentos, sin GPU ni red
 ```
 
-Los tests se lanzan desde la raíz con `python -m pytest` (41 tests, menos de un segundo). No necesitan el servidor: sustituyen Ollama por un servidor falso (`tests/servidor_falso.py`).
+Los tests se lanzan desde la raíz con `python -m pytest` (91 tests, menos de un segundo). No necesitan el servidor: sustituyen Ollama por un servidor falso (`tests/servidor_falso.py`).
 
 ## 10. Equipo
 
