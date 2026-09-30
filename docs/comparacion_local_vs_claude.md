@@ -64,11 +64,11 @@ no. Frente al modo `libre` del local (sin gramática) el resultado es también 3
    discrimina poco.
 3. **Claude corrió en Claude Desktop, no por API.** La aplicación añade sus propias
    instrucciones de sistema y el prompt iba como adjunto, no como system. Preferencias
-   personales y memoria: comprobar y anotar en `output/claude/README.md`. Una sola corrida,
+   personales vacías y memoria desactivada (comprobado el 29/09, ver `output/claude/README.md`). Una sola corrida,
    sin control de temperatura; el local es determinista.
 4. **Muestra pequeña:** 30 tickets, una corrida por modelo.
 5. **Puntuación de texto libre** hecha por una sola persona (Antonio) con el criterio
-   congelado el 26/09 y 60 elementos mezclados sin etiquetar (orden aleatorio, semilla 42).
+   congelado el 28/09 y 60 elementos mezclados sin etiquetar (orden aleatorio, semilla 42).
    Tras la primera pasada se revisaron cinco notas (elementos 02, 09, 17, 28 y 57, todas
    bajadas de 1 a 0,5) antes de conocer el resultado por modelo; se conservan las dos versiones
    en `puntuacion_ciega/`. Diferencia entre pasadas: media Claude 96,7 → 96,1, local
