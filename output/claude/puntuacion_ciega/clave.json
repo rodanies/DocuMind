@@ -1,0 +1,242 @@
+{
+ "01": {
+  "ticket": "ticket_20",
+  "modelo": "claude"
+ },
+ "02": {
+  "ticket": "ticket_12",
+  "modelo": "local_forzado"
+ },
+ "03": {
+  "ticket": "ticket_28",
+  "modelo": "claude"
+ },
+ "04": {
+  "ticket": "ticket_06",
+  "modelo": "local_forzado"
+ },
+ "05": {
+  "ticket": "ticket_09",
+  "modelo": "claude"
+ },
+ "06": {
+  "ticket": "ticket_11",
+  "modelo": "claude"
+ },
+ "07": {
+  "ticket": "ticket_28",
+  "modelo": "local_forzado"
+ },
+ "08": {
+  "ticket": "ticket_30",
+  "modelo": "claude"
+ },
+ "09": {
+  "ticket": "ticket_17",
+  "modelo": "local_forzado"
+ },
+ "10": {
+  "ticket": "ticket_10",
+  "modelo": "local_forzado"
+ },
+ "11": {
+  "ticket": "ticket_05",
+  "modelo": "local_forzado"
+ },
+ "12": {
+  "ticket": "ticket_19",
+  "modelo": "claude"
+ },
+ "13": {
+  "ticket": "ticket_16",
+  "modelo": "local_forzado"
+ },
+ "14": {
+  "ticket": "ticket_23",
+  "modelo": "local_forzado"
+ },
+ "15": {
+  "ticket": "ticket_16",
+  "modelo": "claude"
+ },
+ "16": {
+  "ticket": "ticket_25",
+  "modelo": "local_forzado"
+ },
+ "17": {
+  "ticket": "ticket_02",
+  "modelo": "local_forzado"
+ },
+ "18": {
+  "ticket": "ticket_11",
+  "modelo": "local_forzado"
+ },
+ "19": {
+  "ticket": "ticket_26",
+  "modelo": "claude"
+ },
+ "20": {
+  "ticket": "ticket_03",
+  "modelo": "claude"
+ },
+ "21": {
+  "ticket": "ticket_15",
+  "modelo": "local_forzado"
+ },
+ "22": {
+  "ticket": "ticket_06",
+  "modelo": "claude"
+ },
+ "23": {
+  "ticket": "ticket_30",
+  "modelo": "local_forzado"
+ },
+ "24": {
+  "ticket": "ticket_12",
+  "modelo": "claude"
+ },
+ "25": {
+  "ticket": "ticket_21",
+  "modelo": "local_forzado"
+ },
+ "26": {
+  "ticket": "ticket_13",
+  "modelo": "claude"
+ },
+ "27": {
+  "ticket": "ticket_01",
+  "modelo": "claude"
+ },
+ "28": {
+  "ticket": "ticket_23",
+  "modelo": "claude"
+ },
+ "29": {
+  "ticket": "ticket_13",
+  "modelo": "local_forzado"
+ },
+ "30": {
+  "ticket": "ticket_27",
+  "modelo": "claude"
+ },
+ "31": {
+  "ticket": "ticket_10",
+  "modelo": "claude"
+ },
+ "32": {
+  "ticket": "ticket_15",
+  "modelo": "claude"
+ },
+ "33": {
+  "ticket": "ticket_20",
+  "modelo": "local_forzado"
+ },
+ "34": {
+  "ticket": "ticket_14",
+  "modelo": "claude"
+ },
+ "35": {
+  "ticket": "ticket_25",
+  "modelo": "claude"
+ },
+ "36": {
+  "ticket": "ticket_07",
+  "modelo": "claude"
+ },
+ "37": {
+  "ticket": "ticket_18",
+  "modelo": "local_forzado"
+ },
+ "38": {
+  "ticket": "ticket_22",
+  "modelo": "claude"
+ },
+ "39": {
+  "ticket": "ticket_17",
+  "modelo": "claude"
+ },
+ "40": {
+  "ticket": "ticket_27",
+  "modelo": "local_forzado"
+ },
+ "41": {
+  "ticket": "ticket_07",
+  "modelo": "local_forzado"
+ },
+ "42": {
+  "ticket": "ticket_24",
+  "modelo": "claude"
+ },
+ "43": {
+  "ticket": "ticket_29",
+  "modelo": "local_forzado"
+ },
+ "44": {
+  "ticket": "ticket_02",
+  "modelo": "claude"
+ },
+ "45": {
+  "ticket": "ticket_14",
+  "modelo": "local_forzado"
+ },
+ "46": {
+  "ticket": "ticket_19",
+  "modelo": "local_forzado"
+ },
+ "47": {
+  "ticket": "ticket_03",
+  "modelo": "local_forzado"
+ },
+ "48": {
+  "ticket": "ticket_18",
+  "modelo": "claude"
+ },
+ "49": {
+  "ticket": "ticket_26",
+  "modelo": "local_forzado"
+ },
+ "50": {
+  "ticket": "ticket_22",
+  "modelo": "local_forzado"
+ },
+ "51": {
+  "ticket": "ticket_04",
+  "modelo": "claude"
+ },
+ "52": {
+  "ticket": "ticket_29",
+  "modelo": "claude"
+ },
+ "53": {
+  "ticket": "ticket_05",
+  "modelo": "claude"
+ },
+ "54": {
+  "ticket": "ticket_08",
+  "modelo": "claude"
+ },
+ "55": {
+  "ticket": "ticket_08",
+  "modelo": "local_forzado"
+ },
+ "56": {
+  "ticket": "ticket_09",
+  "modelo": "local_forzado"
+ },
+ "57": {
+  "ticket": "ticket_24",
+  "modelo": "local_forzado"
+ },
+ "58": {
+  "ticket": "ticket_01",
+  "modelo": "local_forzado"
+ },
+ "59": {
+  "ticket": "ticket_04",
+  "modelo": "local_forzado"
+ },
+ "60": {
+  "ticket": "ticket_21",
+  "modelo": "claude"
+ }
+}
