@@ -25,15 +25,95 @@ Recibe tickets de soporte técnico sin estructurar (`.txt`, `.pdf`) desde una ca
 
 ## 3. Esquema de extracción
 
-`<TBD – decidir en equipo el esquema JSON>`
+El esquema vive en [`documind_schema.json`](documind_schema.json) (JSON Schema, draft 2020-12) y es la única fuente de verdad: el prompt, el validador y el modelo local lo leen de ahí. Cada ticket produce un objeto con **siete campos**, todos obligatorios, sin campos adicionales:
+
+| Campo | Tipo | Valores / contenido |
+| --- | --- | --- |
+| `resumen` | texto | Síntesis del ticket en 1-2 frases, en tercera persona y con redacción propia |
+| `categoria` | enum | `acceso`, `hardware`, `software`, `conexion`, `facturacion`, `consulta`, `otros` |
+| `prioridad` | enum | `baja`, `media`, `alta`, `critica` |
+| `producto` | texto | Producto, equipo o funcionalidad afectada |
+| `accion` | texto | Acción que debería emprenderse |
+| `sentimiento` | enum | `positivo`, `neutro`, `frustrado`, `hostil` |
+| `meta` | objeto | `evidencia` (fragmento literal del ticket que justifica el problema o la petición) y `omitidos` (lista de campos que el ticket no permite deducir) |
+
+Todos los valores se deducen del texto del ticket; no se inventan datos que no aparezcan en él. Las descripciones completas de cada campo, con sus criterios, están en el propio `documind_schema.json`.
+
+Ejemplo (ticket `data/tickets/ticket_13.txt`, ground truth en `data/ground_truth/ticket_13.json`):
+
+```json
+{
+  "resumen": "La aplicación de escritorio TaskFlow se congela al abrir proyectos de más de 200 tareas y obliga a forzar el cierre, mientras que con proyectos pequeños funciona. El fallo aparece desde la actualización de la semana pasada",
+  "categoria": "software",
+  "prioridad": "media",
+  "producto": "apertura de proyectos en TaskFlow",
+  "accion": "diagnosticar el bloqueo al abrir proyectos de gran volumen tras la última actualización",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "La aplicación de escritorio TaskFlow se queda completamente congelada cada vez que intento abrir uno de nuestros proyectos con más de 200 tareas",
+    "omitidos": []
+  }
+}
+```
 
 ## 4. Instalación
 
-`<TBD — completar una vez se verifique que el pipeline en una máquina limpia>`
+Requisitos: **Python 3.13** (probado con 3.13.13), acceso al servidor Ollama del proyecto (ver sección 7) y `git`. No hace falta GPU en la máquina cliente: la inferencia ocurre en el servidor.
+
+```bash
+git clone https://github.com/rodanies/DocuMind.git
+cd DocuMind
+
+python3 -m venv .venv
+source .venv/bin/activate          # en Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Dependencias (`requirements.txt`): `pdfplumber` y `pdfminer.six` (lectura de PDF), `jsonschema` y `pydantic` (validación), `requests` (cliente HTTP de Ollama) y `pytest` (tests).
+
+El cliente necesita saber a qué servidor y con qué modelo hablar. Se indica con dos variables de entorno; sin ellas el programa se detiene con un `ConfigError`:
+
+```bash
+export DOCUMIND_OLLAMA_URL=http://<host-tailscale>:11434
+export DOCUMIND_MODEL=qwen2.5:14b-instruct-q4_K_M
+```
+
+`<host-tailscale>` es el nombre del servidor principal dentro de la red Tailscale del equipo (hay que tener Tailscale conectado). El puerto 11434 nunca está expuesto a internet.
+
+**Comprobación.** Los tests no usan servidor ni red, así que sirven para saber si la instalación es correcta:
+
+```bash
+python -m pytest
+```
 
 ## 5. Uso
 
-`<TBD — completar con las opciones reales una vez exista run_batch.py>`
+El pipeline procesa una carpeta de tickets (`.txt` y `.pdf`):
+
+```bash
+python src/batch_runner.py <carpeta> [--salida SALIDA] [--prompt PROMPT] [--max-reintentos N]
+```
+
+| Opción | Qué hace |
+| --- | --- |
+| `carpeta` | Carpeta con los tickets `.txt` / `.pdf` (obligatoria) |
+| `--salida` | Carpeta donde se escriben los resultados |
+| `--prompt` | Plantilla de prompt; por defecto la de producción (`prompts/extraccion_v1.txt`) |
+| `--max-reintentos` | Reintentos máximos por ticket cuando la salida no es válida |
+
+Ejemplos:
+
+```bash
+# Los 30 tickets del dataset
+python src/batch_runner.py data/tickets --salida output/lote
+
+# Los tickets de la demo (incluye un PDF)
+python src/batch_runner.py data/demo/tickets --salida output/demo
+```
+
+Cada ticket acaba como `ok` (JSON válido a la primera), `degradado` (válido, pero con reintentos, reparación o aviso de calidad) o descartado. El resumen del lote indica cuántos hay de cada tipo.
+
+*Aviso conocido:* el modelo local no suele asignar `prioridad: media`; tiende a subirla a `alta` (ver sección 8). Es una limitación medida, no un fallo de instalación.
 
 ## 6. Decisión de arquitectura
 
