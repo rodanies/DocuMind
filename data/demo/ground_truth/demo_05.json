@@ -1,0 +1,12 @@
+{
+  "resumen": "El cliente tiene el plan Equipo con 5 licencias y quiere saber si puede añadir dos licencias a mitad de mes o debe cambiar de plan, y cómo se calcula el importe del primer mes, para preparar su presupuesto",
+  "categoria": "consulta",
+  "prioridad": "baja",
+  "producto": "licencias del plan Equipo",
+  "accion": "responder cómo añadir licencias a mitad de mes y cómo se calcula el importe",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "¿Se pueden añadir licencias sueltas a mitad de mes o hay que cambiar de plan?",
+    "omitidos": []
+  }
+}

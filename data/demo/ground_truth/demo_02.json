@@ -1,0 +1,12 @@
+{
+  "resumen": "La impresora multifunción de la planta 2 imprime los documentos con una raya vertical negra a la derecha pese a haber cambiado el tóner y limpiado el cristal. No es urgente, pero afecta a los documentos para clientes",
+  "categoria": "hardware",
+  "prioridad": "baja",
+  "producto": "impresora multifunción de la planta 2",
+  "accion": "enviar a un técnico a revisar la impresora esta semana",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "imprime todos los documentos con una raya vertical negra en el lado derecho",
+    "omitidos": []
+  }
+}

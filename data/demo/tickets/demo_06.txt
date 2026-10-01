@@ -1,0 +1,10 @@
+Asunto: Sincronización con el calendario se retrasa horas
+
+Hola equipo,
+
+Las reuniones que creo en TaskFlow tardan entre tres y cuatro horas en aparecer en mi calendario de Outlook. Ayer una reunión con un cliente no me salió hasta que ya había empezado. En la aplicación sí aparecen al momento.
+
+Es la segunda vez este mes que me pasa y empieza a ser molesto, la verdad. Agradecería que lo miraran con calma.
+
+Gracias,
+Andrés Molina
