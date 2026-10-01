@@ -97,7 +97,7 @@ python src/batch_runner.py <carpeta> [--salida SALIDA] [--prompt PROMPT] [--max-
 | Opción | Qué hace |
 | --- | --- |
 | `carpeta` | Carpeta con los tickets `.txt` / `.pdf` (obligatoria) |
-| `--salida` | Carpeta donde se escriben los resultados |
+| `--salida` | Carpeta donde se escriben los resultados (por defecto `output/lote`) |
 | `--prompt` | Plantilla de prompt; por defecto la de producción (`prompts/extraccion_v1.txt`) |
 | `--max-reintentos` | Reintentos máximos por ticket cuando la salida no es válida |
 
@@ -111,7 +111,7 @@ python src/batch_runner.py data/tickets --salida output/lote
 python src/batch_runner.py data/demo/tickets --salida output/demo
 ```
 
-Cada ticket acaba como `ok` (JSON válido a la primera), `degradado` (válido, pero con reintentos, reparación o aviso de calidad) o descartado. El resumen del lote indica cuántos hay de cada tipo.
+En la carpeta de salida se escribe un `<ticket>.json` por cada ticket válido (`ok`, o `degradado` si hubo reintentos, reparación o aviso de calidad), un `descartados.json` con la etapa, el motivo y la respuesta del modelo de los tickets que no se pudieron procesar, y un `resumen_lote.json` con los contadores del lote. El programa termina con código 0 si todo el lote se procesó, aunque haya descartes.
 
 *Aviso conocido:* el modelo local no suele asignar `prioridad: media`; tiende a subirla a `alta` (ver sección 8). Es una limitación medida, no un fallo de instalación.
 
