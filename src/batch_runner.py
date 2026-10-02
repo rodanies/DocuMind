@@ -41,15 +41,13 @@ import json
 import statistics
 import sys
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
 from document_reader import DocumentReadError, read_document
 from llm_client import RAIZ, ConfigError, LLMError, extraer_ticket
 from validacion import validar
-
-from collections import Counter, defaultdict
 
 EXTENSIONES = {".txt", ".pdf"}
 
@@ -214,18 +212,31 @@ def main() -> int:
     if not args.carpeta.is_dir():
         print(f"[ERROR] No existe la carpeta {args.carpeta}", file=sys.stderr)
         return 1
-    ficheros = sorted(p for p in args.carpeta.iterdir() if p.suffix.lower() in EXTENSIONES)
+    ficheros = sorted(
+        p for p in args.carpeta.iterdir()
+        if p.suffix.lower() in EXTENSIONES
+    )
+
     if not ficheros:
-        print(f"[ERROR] No hay .txt ni .pdf en {args.carpeta}", file=sys.stderr)
+        print(
+            f"[ERROR] No hay .txt ni .pdf en {args.carpeta}",
+            file=sys.stderr,
+        )
         return 1
 
-        repetidos = nombres_base_repetidos(ficheros)
+    # Comprobar nombres base repetidos antes de procesar.
+    repetidos = nombres_base_repetidos(ficheros)
+
     if repetidos:
         for nombres in repetidos.values():
-            print(f"[ERROR] Mismo nombre base: {', '.join(nombres)}", file=sys.stderr)
+            print(
+                f"[ERROR] Mismo nombre base: {', '.join(nombres)}",
+                file=sys.stderr,
+            )
+
         print(
-            "Cada ticket se guarda como <nombre base>.json y estos se pisarían. "
-            "Deja un solo fichero por ticket.",
+            "Cada ticket se guarda como <nombre base>.json y estos "
+            "se pisarían. Deja un solo fichero por ticket.",
             file=sys.stderr,
         )
         return 1

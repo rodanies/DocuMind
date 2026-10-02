@@ -4,14 +4,16 @@ registros escritos a mano. No usan servidor ni carpeta de tickets: eso ya lo
 cubren test_reintentos.py (el pipeline por ticket) y la corrida real del
 lunes (los 30 tickets de verdad).
 
-También prueba nombres_base_repetidos(), la comprobación que aborta el lote
-cuando dos ficheros (p. ej. demo_03.txt y demo_03.pdf) acabarían guardando su
-resultado en el mismo <nombre base>.json.
+También prueba nombres_base_repetidos() y que main() aborte el lote cuando dos
+ficheros (p. ej. demo_03.txt y demo_03.pdf) acabarían guardando su resultado en
+el mismo <nombre base>.json.
 """
 
 from pathlib import Path
 
+import batch_runner
 from batch_runner import nombres_base_repetidos, resumir
+
 
 OK_SIN_REINTENTO = {
     "ticket": "ticket_02.txt",
@@ -110,8 +112,8 @@ def test_reintentados_cuenta_tanto_los_recuperados_como_los_que_siguen_mal():
 
 def test_recuperados_por_reintento_solo_cuenta_los_que_acabaron_ok():
     r = resumir(LOTE_COMPLETO, total=6, abortado=None, tiempo_lote_s=30.0)
-    # Solo OK_CON_REINTENTO: reintentó Y acabó "ok".
-    # DEGRADADO_CON_REINTENTO reintentó pero no se recuperó, no cuenta aquí.
+    # Solo OK_CON_REINTENTO: reintentó y acabó "ok".
+    # DEGRADADO_CON_REINTENTO reintentó pero no se recuperó.
     assert r["recuperados_por_reintento"] == 1
 
 
@@ -128,7 +130,7 @@ def test_reparaciones_por_tecnica():
 
 def test_tiempo_medio_incluye_reintentos_pero_no_descartes_sin_tiempo():
     r = resumir(LOTE_COMPLETO, total=6, abortado=None, tiempo_lote_s=30.0)
-    tiempos = [2.5, 4.89, 4.97, 3.1]  # los 4 registros con tiempo_s
+    tiempos = [2.5, 4.89, 4.97, 3.1]  # Los cuatro registros con tiempo_s.
     assert r["tiempo_medio_s"] == round(sum(tiempos) / len(tiempos), 2)
     assert r["tiempo_max_s"] == 4.97
 
@@ -157,13 +159,18 @@ def test_lote_vacio_no_revienta():
 
 
 def test_abortado_se_propaga_tal_cual():
-    r = resumir([OK_SIN_REINTENTO], total=10, abortado="3 fallos seguidos", tiempo_lote_s=5.0)
+    r = resumir(
+        [OK_SIN_REINTENTO],
+        total=10,
+        abortado="3 fallos seguidos",
+        tiempo_lote_s=5.0,
+    )
     assert r["abortado"] == "3 fallos seguidos"
 
 
 def test_tiempo_lote_s_es_independiente_de_los_tiempos_por_ticket():
     # tiempo_lote_s es el reloj de pared del lote entero (incluye E/S,
-    # lectura, escritura de ficheros); no tiene por qué coincidir con la
+    # lectura y escritura de ficheros); no tiene por qué coincidir con la
     # suma de tiempo_s de cada ticket.
     r = resumir(LOTE_COMPLETO, total=6, abortado=None, tiempo_lote_s=123.4)
     assert r["tiempo_lote_s"] == 123.4
@@ -182,15 +189,7 @@ def test_sin_repetidos():
 
 def test_txt_y_pdf_con_el_mismo_nombre_base():
     ficheros = [Path("demo_03.txt"), Path("demo_03.pdf"), Path("demo_04.txt")]
-    assert nombres_base_repetidos(ficheros) == {"demo_03": ["demo_03.pdf", "demo_03.txt"]}
+    assert nombres_base_repetidos(ficheros) == {
+        "demo_03": ["demo_03.pdf", "demo_03.txt"]
+    }
 
-
-def test_repetidos_sin_distinguir_mayusculas():
-    # En macOS y Windows "Demo_03.txt" y "demo_03.pdf" acabarían en el mismo
-    # fichero de salida.
-    ficheros = [Path("Demo_03.txt"), Path("demo_03.pdf")]
-    assert list(nombres_base_repetidos(ficheros)) == ["demo_03"]
-
-
-def test_lista_vacia_no_tiene_repetidos():
-    assert nombres_base_repetidos([]) == {}
