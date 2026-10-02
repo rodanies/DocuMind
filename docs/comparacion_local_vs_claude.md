@@ -2,6 +2,8 @@
 
 **Fecha:** 29/09/2026 · **Autor:** Antonio (rol C)
 
+**Actualización 2/10/2026:** revisado el ground truth de los tickets 13, 20 y 27 (el 13 y el 27 pasan de `media` a `alta`; el 20 se confirma en `media`). Las cifras de `prioridad` de este documento están recalculadas con ese GT sobre las mismas salidas. Las originales del 28/9 eran 86,7 % (Claude) y 70,0 % (local).
+
 Comparación sobre los 30 tickets del dataset, con el prompt `extraccion_v1.txt` y el
 `documind_schema.json` de main (hash `aa21a8c0ad16`, el mismo en ambos lados).
 
@@ -18,14 +20,13 @@ Comparación sobre los 30 tickets del dataset, con el prompt `extraccion_v1.txt`
 | Campo | Claude | Local (forzado) | Local (libre) |
 |---|---|---|---|
 | `categoria` | 30/30 (100 %) | 28/30 (93,3 %) | 28/30 (93,3 %) |
-| `prioridad` | 26/30 (86,7 %) | 21/30 (70,0 %) | 21/30 (70,0 %) |
+| `prioridad` | 28/30 (93,3 %) | 23/30 (76,7 %) | 23/30 (76,7 %) |
 | `sentimiento` | 30/30 (100 %) | 24/30 (80,0 %) | 23/30 (76,7 %) |
 
-Errores del local: `prioridad` sube a `alta` lo que el GT marca `media` (tickets 05, 07, 13, 15,
-20, 21, 27, 28) y baja el 29 a `baja`; `sentimiento` marca `frustrado` donde el GT dice
+Errores del local: `prioridad` sube a `alta` lo que el GT marca `media` (tickets 05, 07, 15,
+20, 21, 28) y baja el 29 a `baja`; `sentimiento` marca `frustrado` donde el GT dice
 `neutro` (01, 05, 11, 14, 15; en libre también el 18) y en el 03 pone `frustrado` en vez de
-`hostil`; `categoria` confunde `otros` con `consulta` en los tickets 06 y 17. Claude falla
-solo `prioridad` en 13, 20, 27 (`alta` por `media`) y 25 (`critica` por `alta`).
+`hostil`; `categoria` confunde `otros` con `consulta` en los tickets 06 y 17. Claude falla solo `prioridad` en 20 (`alta` por `media`) y 25 (`critica` por `alta`).
 
 ### Campos de texto libre (puntuación a ciegas, criterio en `docs/criterio_texto_libre.md`)
 

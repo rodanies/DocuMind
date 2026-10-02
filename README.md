@@ -158,13 +158,13 @@ Consecuencias prácticas:
 
 ## 8. Métricas y comparativa local vs. referencia
 
-**El modelo local devuelve JSON válido en los 30 tickets y acierta la categoría en 28 de 30. Donde se queda claramente por detrás de Claude es en `prioridad` (70 % frente a 87 %), y el fallo es sistemático: no devuelve `media` en ningún ticket. Acierta los 21 tickets `baja`, `alta` o `critica` y falla los 9 `media`.**
+**El modelo local devuelve JSON válido en los 30 tickets y acierta la categoría en 28 de 30. Donde se queda claramente por detrás de Claude es en `prioridad` (76,7 % frente a 93,3 %), y el fallo es sistemático: no devuelve `media` en ningún ticket. Acierta los 23 tickets `baja`, `alta` o `critica` y falla los 7 `media`.**
 
 | Métrica (30 tickets) | Local, forzado (producción) | Local, libre (sin gramática) | Claude (referencia) |
 | --- | --- | --- | --- |
 | JSON válido a la primera | 30/30 | 30/30 | 30/30 |
 | `categoria` | 93,3 % | 93,3 % | 100 % |
-| `prioridad` | 70,0 % | 70,0 % | 86,7 % |
+| `prioridad` 76,7 % | 76,7 % | 93,3 %
 | `sentimiento` | 80,0 % | 76,7 % | 100 % |
 | `resumen` / `producto` / `accion` (a ciegas) | 85,0 / 83,3 / 90,0 % | — | 95,0 / 98,3 / 95,0 % |
 | Evidencia literal en el ticket | 29/30 | 29/30 | 30/30 |
@@ -175,8 +175,10 @@ Consecuencias prácticas:
 **Dónde basta el modelo local:** en la validez del JSON (también sin gramática), en `categoria` (falla dos agradecimientos, que clasifica como `consulta` en vez de `otros`), en `accion` y en la evidencia literal. Todo ello a unos 2,5 s por documento en hardware propio.
 
 **Dónde no basta:**
-- **`prioridad`.** El modelo local no usa el nivel `media`. De los 9 tickets `media` del dataset, sube 8 a `alta` y baja 1 a `baja`, mientras que acierta los 21 restantes. Para ordenar una cola de soporte, el nivel intermedio es justo el que importa. Es el primer candidato de la Semana 4: los criterios de `media` en la descripción de `prioridad` del esquema.
+- **`prioridad`.** El modelo local no usa el nivel `media`. De los 7 tickets `media` del dataset, sube 6 a `alta` y baja 1 a `baja`, mientras que acierta los 23 restantes. Para ordenar una cola de soporte, el nivel intermedio es justo el que importa. Es el primer candidato de la Semana 4: los criterios de `media` en la descripción de `prioridad` del esquema.
 - **`sentimiento`.** Su 80 % coincide con lo que sacaría un modelo que respondiera siempre `neutro` (24 de los 30 tickets lo son). No es su caso: acierta 5 de los 6 tickets no neutros. Sus errores van en la dirección contraria, porque ve frustración en 5 tickets neutros.
+
+**Revisión del ground truth (2/10/2026).** Los GT de los tickets 13, 20 y 27 estaban pendientes de revisión humana. El 13 y el 27 pasan de `media` a `alta` y el 20 se confirma en `media`. Las cifras de `prioridad` de esta tabla están recalculadas con ese GT sobre las mismas salidas, sin volver a ejecutar los modelos. Los ficheros de resultados originales del 28/9 conservan las cifras con el GT anterior (70,0 % en local y 86,7 % en Claude).
 
 **Cómo leer la ventaja de Claude.** Es una cota superior, no una medida limpia:
 - **El ground truth partió de un borrador de Claude**, revisado a mano después. Se nota en las cifras: Claude saca un 100 % en `categoria` y `sentimiento`, y sus evidencias miden de media 15,8 palabras, frente a 16,9 en el ground truth y 28,6 en el modelo local.
