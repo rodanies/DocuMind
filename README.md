@@ -39,23 +39,22 @@ El esquema vive en [`documind_schema.json`](documind_schema.json) (JSON Schema, 
 
 Todos los valores se deducen del texto del ticket; no se inventan datos que no aparezcan en él. Las descripciones completas de cada campo, con sus criterios, están en el propio `documind_schema.json`.
 
-Ejemplo (ticket `data/tickets/ticket_13.txt`, ground truth en `data/ground_truth/ticket_13.json`):
+Ejemplo (ticket `data/demo/tickets/demo_03.pdf`, ground truth en `data/demo/ground_truth/demo_03.json`):
 
 ```json
 {
-  "resumen": "La aplicación de escritorio TaskFlow se congela al abrir proyectos de más de 200 tareas y obliga a forzar el cierre, mientras que con proyectos pequeños funciona. El fallo aparece desde la actualización de la semana pasada",
-  "categoria": "software",
-  "prioridad": "media",
-  "producto": "apertura de proyectos en TaskFlow",
-  "accion": "diagnosticar el bloqueo al abrir proyectos de gran volumen tras la última actualización",
-  "sentimiento": "neutro",
+  "resumen": "El TPV de la tienda de Valencia rechaza todos los pagos con tarjeta con el error \"Terminal no disponible\" desde hace veinte minutos, solo se puede cobrar en efectivo y se están perdiendo ventas. Solicita una resolución inmediata",
+  "categoria": "hardware",
+  "prioridad": "critica",
+  "producto": "TPV de la tienda de Valencia",
+  "accion": "restablecer de inmediato el servicio de cobro con tarjeta del TPV",
+  "sentimiento": "frustrado",
   "meta": {
-    "evidencia": "La aplicación de escritorio TaskFlow se queda completamente congelada cada vez que intento abrir uno de nuestros proyectos con más de 200 tareas",
+    "evidencia": "el TPV de la tienda de Valencia rechaza todos los pagos con tarjeta con el error \"Terminal no disponible\"",
     "omitidos": []
   }
 }
 ```
-
 ## 4. Instalación
 
 Requisitos: **Python 3.13** (probado con 3.13.13), acceso al servidor Ollama del proyecto (ver sección 7) y `git`. No hace falta GPU en la máquina cliente: la inferencia ocurre en el servidor.
@@ -111,7 +110,9 @@ python src/batch_runner.py data/tickets --salida output/lote
 python src/batch_runner.py data/demo/tickets --salida output/demo
 ```
 
-En la carpeta de salida se escribe un `<ticket>.json` por cada ticket válido (`ok`, o `degradado` si hubo reintentos, reparación o aviso de calidad), un `descartados.json` con la etapa, el motivo y la respuesta del modelo de los tickets que no se pudieron procesar, y un `resumen_lote.json` con los contadores del lote. El programa termina con código 0 si todo el lote se procesó, aunque haya descartes.
+En la carpeta de salida se escribe un `<ticket>.json` por cada ticket procesado: `ok` (JSON válido, también si hizo falta un reintento o la reparación) o `degradado` (válido, pero con un aviso de calidad o con la salida truncada), un `descartados.json` con la etapa, el motivo y la respuesta del modelo de los tickets que no se pudieron procesar, y un `resumen_lote.json` con los contadores del lote. El programa termina con código 0 si todo el lote se procesó, aunque haya descartes.
+
+El resultado se guarda por el nombre del fichero sin extensión: `ticket_01.txt` y `ticket_01.pdf` darían el mismo `ticket_01.json`. No pongas dos ficheros con el mismo nombre base en la carpeta.
 
 *Aviso conocido:* el modelo local no suele asignar `prioridad: media`; tiende a subirla a `alta` (ver sección 8). Es una limitación medida, no un fallo de instalación.
 
