@@ -59,15 +59,11 @@ def test_evidencia_parafraseada_se_corrige_con_un_reintento(servidor):
     assert res.estado == "conforme"
     assert len(res.intentos) == 2
 
-    # El reintento continúa la conversación: la respuesta mala del modelo
-    # como mensaje suyo, y a continuación qué tiene que corregir.
-    # Desempaquetado con asterisco: `anterior` y `correccion` se quedan con
-    # los dos ÚLTIMOS mensajes y `*_` recoge todos los de delante (el system
-    # y el ticket), que aquí no interesan.
-    *_, anterior, correccion = mensajes(servidor.peticiones[1])
-    assert anterior["role"] == "assistant"
-    assert json.loads(anterior["content"]) == PARAFRASEADA
-    assert correccion["role"] == "user"
+    # El reintento es el system, el ticket y la corrección. La respuesta mala
+    # NO se le devuelve al modelo: con ella delante se anclaba y la repetía
+    # (ticket_09, ver _mensajes_de_reintento).
+    system, ticket, correccion = mensajes(servidor.peticiones[1])
+    assert [m["role"] for m in (system, ticket, correccion)] == ["system", "user", "user"]
     assert FEEDBACK_POR_AVISO["evidencia_literal"] in correccion["content"]
 
 
