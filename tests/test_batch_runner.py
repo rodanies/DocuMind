@@ -3,9 +3,15 @@ Tests de batch_runner.resumir(): los contadores del lote, a partir de
 registros escritos a mano. No usan servidor ni carpeta de tickets: eso ya lo
 cubren test_reintentos.py (el pipeline por ticket) y la corrida real del
 lunes (los 30 tickets de verdad).
+
+También prueba nombres_base_repetidos(), la comprobación que aborta el lote
+cuando dos ficheros (p. ej. demo_03.txt y demo_03.pdf) acabarían guardando su
+resultado en el mismo <nombre base>.json.
 """
 
-from batch_runner import resumir
+from pathlib import Path
+
+from batch_runner import nombres_base_repetidos, resumir
 
 OK_SIN_REINTENTO = {
     "ticket": "ticket_02.txt",
@@ -161,3 +167,30 @@ def test_tiempo_lote_s_es_independiente_de_los_tiempos_por_ticket():
     # suma de tiempo_s de cada ticket.
     r = resumir(LOTE_COMPLETO, total=6, abortado=None, tiempo_lote_s=123.4)
     assert r["tiempo_lote_s"] == 123.4
+
+
+# ---------------------------------------------------------------------------
+# nombres_base_repetidos(): dos ficheros con el mismo nombre base se pisarían
+# al guardar <nombre base>.json
+# ---------------------------------------------------------------------------
+
+
+def test_sin_repetidos():
+    ficheros = [Path("demo_01.txt"), Path("demo_02.pdf"), Path("demo_03.txt")]
+    assert nombres_base_repetidos(ficheros) == {}
+
+
+def test_txt_y_pdf_con_el_mismo_nombre_base():
+    ficheros = [Path("demo_03.txt"), Path("demo_03.pdf"), Path("demo_04.txt")]
+    assert nombres_base_repetidos(ficheros) == {"demo_03": ["demo_03.pdf", "demo_03.txt"]}
+
+
+def test_repetidos_sin_distinguir_mayusculas():
+    # En macOS y Windows "Demo_03.txt" y "demo_03.pdf" acabarían en el mismo
+    # fichero de salida.
+    ficheros = [Path("Demo_03.txt"), Path("demo_03.pdf")]
+    assert list(nombres_base_repetidos(ficheros)) == ["demo_03"]
+
+
+def test_lista_vacia_no_tiene_repetidos():
+    assert nombres_base_repetidos([]) == {}

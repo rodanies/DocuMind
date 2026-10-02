@@ -49,6 +49,8 @@ from document_reader import DocumentReadError, read_document
 from llm_client import RAIZ, ConfigError, LLMError, extraer_ticket
 from validacion import validar
 
+from collections import Counter, defaultdict
+
 EXTENSIONES = {".txt", ".pdf"}
 
 # Si el servidor falla tantas veces seguidas, seguir es gastar tiempo: cada
@@ -184,6 +186,22 @@ def resumir(
         "abortado": abortado,
     }
 
+def nombres_base_repetidos(ficheros: list[Path]) -> dict[str, list[str]]:
+    """Ficheros del lote que comparten nombre base (demo_03.txt y demo_03.pdf).
+
+    La salida de cada ticket se guarda como <nombre base>.json, así que dos
+    ficheros con el mismo nombre base se pisarían: el último en procesarse
+    borraría el resultado del primero sin dejar rastro. Se compara sin
+    distinguir mayúsculas porque en macOS (y Windows) "Demo_03.txt" y
+    "demo_03.pdf" también acabarían en el mismo fichero de salida.
+
+    Devuelve {nombre base: [nombres de fichero]} solo para los repetidos.
+    """
+    grupos: dict[str, list[str]] = defaultdict(list)
+    for f in ficheros:
+        grupos[f.stem.casefold()].append(f.name)
+    return {base: sorted(nombres) for base, nombres in grupos.items() if len(nombres) > 1}
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Procesa un lote de tickets (DocuMind)")
@@ -199,6 +217,17 @@ def main() -> int:
     ficheros = sorted(p for p in args.carpeta.iterdir() if p.suffix.lower() in EXTENSIONES)
     if not ficheros:
         print(f"[ERROR] No hay .txt ni .pdf en {args.carpeta}", file=sys.stderr)
+        return 1
+
+        repetidos = nombres_base_repetidos(ficheros)
+    if repetidos:
+        for nombres in repetidos.values():
+            print(f"[ERROR] Mismo nombre base: {', '.join(nombres)}", file=sys.stderr)
+        print(
+            "Cada ticket se guarda como <nombre base>.json y estos se pisarían. "
+            "Deja un solo fichero por ticket.",
+            file=sys.stderr,
+        )
         return 1
 
     args.salida.mkdir(parents=True, exist_ok=True)
