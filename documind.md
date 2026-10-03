@@ -178,26 +178,27 @@ El enunciado pide probar la alternativa (tool calling) solo si la vía elegida n
 
 ### ⚠️ Semana 4: `prioridad: media`, limitación conocida (se mantiene el esquema v1)
 
-**El modelo local no devuelve `media` en ningún ticket.** En la medición oficial del 28/9 (esquema S3 y prompt v1, forzado y libre igual), de los 9 tickets `media` del ground truth sube 8 a `alta` y baja 1 (`ticket_29`) a `baja`; los otros 21 los acierta todos (70 %). Claude, con el mismo esquema y el mismo prompt, acierta 6 de los 9 `media` (26/30 en total).
+**El modelo local no devuelve `media` en ningún ticket.** En la medición oficial del 28/9 (esquema S3 y prompt v1, forzado y libre igual), recalculada con el ground truth revisado el 2/10, de los 7 tickets `media` sube 6 a `alta` y baja 1 (`ticket_29`) a `baja`; los otros 23 los acierta todos (76,7 %). Claude, con el mismo esquema y el mismo prompt, acierta 6 de los 7 `media` (28/30 en total).
 
 El criterio ya está escrito en el esquema: "media: existe una alternativa". El fallo es que el modelo no lo aplica. En `ticket_05` ("la exportación a Excel sí funciona") y en `ticket_21` ("en Chrome funciona") la alternativa aparece literalmente, y aun así responde `alta`.
 
-**Sondeo de una descripción v2 (1/10).** Se reescribió la descripción de `prioridad` con un orden de decisión explícito, una definición de plazo ("hoy o mañana"; "lo antes posible" no es un plazo) y la regla "si algo sí funciona, es `media`". El criterio de adopción se fijó antes de correr: acertar al menos 3 de los 9 `media` y perder como mucho 1 acierto en los otros 21. Se corrieron la v1 y la v2 alternando en cada ticket, con el servidor en configuración normal. Es un indicio, no una medición oficial, aunque la v1 reprodujo exactamente la matriz del 28/9. Huellas del prompt montado: v1 `aa21a8c0ad16` (la de producción), v2 `d22c8580aa35`.
+**Sondeo de una descripción v2 (1/10).** Se reescribió la descripción de `prioridad` con un orden de decisión explícito, una definición de plazo ("hoy o mañana"; "lo antes posible" no es un plazo) y la regla "si algo sí funciona, es `media`". El criterio de adopción se fijó antes de correr, con el ground truth de entonces (9 tickets `media`): acertar al menos 3 de los 9 y perder como mucho 1 acierto en los otros 21. Se corrieron la v1 y la v2 alternando en cada ticket, con el servidor en configuración normal. Es un indicio, no una medición oficial, aunque la v1 reprodujo exactamente la matriz del 28/9. Huellas del prompt montado: v1 `aa21a8c0ad16` (la de producción), v2 `d22c8580aa35`.
 
 | | v1 | v2 |
 |---|---|---|
-| Total | 21/30 | 24/30 |
-| `media` (9) | 0 | 6 |
-| Resto (21) | 21 | 18: `ticket_04` y `ticket_08` pasan de `baja` a `media`, `ticket_25` de `alta` a `critica` |
+| Total, GT del 1/10 | 21/30 | 24/30 |
+| `media` acertados, GT del 1/10 (9) | 0 | 6 |
+| Resto, GT del 1/10 (21) | 21 | 18: `ticket_04` y `ticket_08` pasan de `baja` a `media`, `ticket_25` de `alta` a `critica` |
+| **Total, GT revisado el 2/10** | **23/30** | **22/30**: `ticket_13` y `ticket_27`, que la v2 pasaba a `media`, son `alta` |
 
-**Decisión: no se adopta la v2 y se queda la v1.** La v2 mejora el total, pero no cumple el criterio fijado, y la mejora no es robusta:
+**Decisión (1/10): no se adopta la v2 y se queda la v1.** La v2 mejoraba el total, pero no cumplía el criterio fijado, y la mejora no era robusta:
 - Las regresiones en `baja` las provoca la propia regla nueva sobre cobros y solicitudes. Una duda sobre una factura que dice "No es urgente" pasa a `media`.
 - `ticket_05` y `ticket_15` siguen en `alta` aunque la v2 lo excluye de forma explícita.
 - Seguir retocando la descripción sobre estos 30 tickets sería ajustarla al mismo conjunto con el que se evalúa, y la demo es con tickets nuevos.
 
-Con la v1, la comparativa de la Semana 3 sigue siendo válida, sin repetir la referencia de Claude.
+Con el ground truth revisado, la v2 queda por debajo de la v1, así que la decisión se confirma. Con la v1, la comparativa con Claude sigue siendo válida sin repetir su referencia.
 
-**Lectura para el usuario del sistema:** en el modelo local, `alta` agrupa lo que el ground truth separa en `alta` y `media`. Los tickets `baja` y `critica` del ground truth los acierta todos (11/11 y 1/1), aunque una `baja` predicha puede ser una `media` (`ticket_29`). En `ticket_13`, `ticket_20` y `ticket_27` los dos modelos dicen `alta` contra un ground truth `media`; la revisión de esos tres tickets está pedida al rol C.
+**Lectura para el usuario del sistema:** en el modelo local, `alta` agrupa lo que el ground truth separa en `alta` y `media`. Los tickets `baja` y `critica` del ground truth los acierta todos (11/11 y 1/1), aunque una `baja` predicha puede ser una `media` (`ticket_29`). En `ticket_20` ("antes de fin de mes") los dos modelos dicen `alta`; el ground truth, revisado el 2/10, se mantiene en `media`.
  
 ---
  
