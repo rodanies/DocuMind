@@ -1,0 +1,12 @@
+{
+  "resumen": "El TPV de la tienda de Valencia rechaza todos los pagos con tarjeta con el error \"Terminal no disponible\" desde hace veinte minutos, solo se puede cobrar en efectivo y se están perdiendo ventas. Solicita una resolución inmediata",
+  "categoria": "hardware",
+  "prioridad": "critica",
+  "producto": "TPV de la tienda de Valencia",
+  "accion": "restablecer de inmediato el servicio de cobro con tarjeta del TPV",
+  "sentimiento": "frustrado",
+  "meta": {
+    "evidencia": "el TPV de la tienda de Valencia rechaza todos los pagos con tarjeta con el error \"Terminal no disponible\"",
+    "omitidos": []
+  }
+}

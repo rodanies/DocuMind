@@ -25,15 +25,96 @@ Recibe tickets de soporte técnico sin estructurar (`.txt`, `.pdf`) desde una ca
 
 ## 3. Esquema de extracción
 
-`<TBD – decidir en equipo el esquema JSON>`
+El esquema vive en [`documind_schema.json`](documind_schema.json) (JSON Schema, draft 2020-12) y es la única fuente de verdad: el prompt, el validador y el modelo local lo leen de ahí. Cada ticket produce un objeto con **siete campos**, todos obligatorios, sin campos adicionales:
 
+| Campo | Tipo | Valores / contenido |
+| --- | --- | --- |
+| `resumen` | texto | Síntesis del ticket en 1-2 frases, en tercera persona y con redacción propia |
+| `categoria` | enum | `acceso`, `hardware`, `software`, `conexion`, `facturacion`, `consulta`, `otros` |
+| `prioridad` | enum | `baja`, `media`, `alta`, `critica` |
+| `producto` | texto | Producto, equipo o funcionalidad afectada |
+| `accion` | texto | Acción que debería emprenderse |
+| `sentimiento` | enum | `positivo`, `neutro`, `frustrado`, `hostil` |
+| `meta` | objeto | `evidencia` (fragmento literal del ticket que justifica el problema o la petición) y `omitidos` (lista de campos que el ticket no permite deducir) |
+
+Todos los valores se deducen del texto del ticket; no se inventan datos que no aparezcan en él. Las descripciones completas de cada campo, con sus criterios, están en el propio `documind_schema.json`.
+
+Ejemplo (ticket `data/demo/tickets/demo_03.pdf`, ground truth en `data/demo/ground_truth/demo_03.json`):
+
+```json
+{
+  "resumen": "El TPV de la tienda de Valencia rechaza todos los pagos con tarjeta con el error \"Terminal no disponible\" desde hace veinte minutos, solo se puede cobrar en efectivo y se están perdiendo ventas. Solicita una resolución inmediata",
+  "categoria": "hardware",
+  "prioridad": "critica",
+  "producto": "TPV de la tienda de Valencia",
+  "accion": "restablecer de inmediato el servicio de cobro con tarjeta del TPV",
+  "sentimiento": "frustrado",
+  "meta": {
+    "evidencia": "el TPV de la tienda de Valencia rechaza todos los pagos con tarjeta con el error \"Terminal no disponible\"",
+    "omitidos": []
+  }
+}
+```
 ## 4. Instalación
 
-`<TBD — completar una vez se verifique que el pipeline en una máquina limpia>`
+Requisitos: **Python 3.13** (probado con 3.13.13), acceso al servidor Ollama del proyecto (ver sección 7) y `git`. No hace falta GPU en la máquina cliente: la inferencia ocurre en el servidor.
+
+```bash
+git clone https://github.com/rodanies/DocuMind.git
+cd DocuMind
+
+python3 -m venv .venv
+source .venv/bin/activate          # en Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Dependencias (`requirements.txt`): `pdfplumber` y `pdfminer.six` (lectura de PDF), `jsonschema` y `pydantic` (validación), `requests` (cliente HTTP de Ollama) y `pytest` (tests).
+
+El cliente necesita saber a qué servidor y con qué modelo hablar. Se indica con dos variables de entorno; sin ellas el programa se detiene con un `ConfigError`:
+
+```bash
+export DOCUMIND_OLLAMA_URL=http://<host-tailscale>:11434
+export DOCUMIND_MODEL=qwen2.5:14b-instruct-q4_K_M
+```
+
+`<host-tailscale>` es el nombre del servidor principal dentro de la red Tailscale del equipo (hay que tener Tailscale conectado). El puerto 11434 nunca está expuesto a internet.
+
+**Comprobación.** Los tests no usan servidor ni red, así que sirven para saber si la instalación es correcta:
+
+```bash
+python -m pytest
+```
 
 ## 5. Uso
 
-`<TBD — completar con las opciones reales una vez exista run_batch.py>`
+El pipeline procesa una carpeta de tickets (`.txt` y `.pdf`):
+
+```bash
+python src/batch_runner.py <carpeta> [--salida SALIDA] [--prompt PROMPT] [--max-reintentos N]
+```
+
+| Opción | Qué hace |
+| --- | --- |
+| `carpeta` | Carpeta con los tickets `.txt` / `.pdf` (obligatoria) |
+| `--salida` | Carpeta donde se escriben los resultados (por defecto `output/lote`) |
+| `--prompt` | Plantilla de prompt; por defecto la de producción (`prompts/extraccion_v1.txt`) |
+| `--max-reintentos` | Reintentos máximos por ticket cuando la salida no es válida |
+
+Ejemplos:
+
+```bash
+# Los 30 tickets del dataset
+python src/batch_runner.py data/tickets --salida output/lote
+
+# Los tickets de la demo (incluye un PDF)
+python src/batch_runner.py data/demo/tickets --salida output/demo
+```
+
+En la carpeta de salida se escribe un `<ticket>.json` por cada ticket procesado: `ok` (JSON válido, también si hizo falta un reintento o la reparación) o `degradado` (válido, pero con un aviso de calidad o con la salida truncada), un `descartados.json` con la etapa, el motivo y la respuesta del modelo de los tickets que no se pudieron procesar, y un `resumen_lote.json` con los contadores del lote. El programa termina con código 0 si todo el lote se procesó, aunque haya descartes.
+
+El resultado se guarda por el nombre del fichero sin extensión: `ticket_01.txt` y `ticket_01.pdf` darían el mismo `ticket_01.json`. No pongas dos ficheros con el mismo nombre base en la carpeta.
+
+*Aviso conocido:* el modelo local no suele asignar `prioridad: media`; tiende a subirla a `alta` (ver sección 8). Es una limitación medida, no un fallo de instalación.
 
 ## 6. Decisión de arquitectura
 
@@ -77,13 +158,13 @@ Consecuencias prácticas:
 
 ## 8. Métricas y comparativa local vs. referencia
 
-**El modelo local devuelve JSON válido en los 30 tickets y acierta la categoría en 28 de 30. Donde se queda claramente por detrás de Claude es en `prioridad` (70 % frente a 87 %), y el fallo es sistemático: no devuelve `media` en ningún ticket. Acierta los 21 tickets `baja`, `alta` o `critica` y falla los 9 `media`.**
+**El modelo local devuelve JSON válido en los 30 tickets y acierta la categoría en 28 de 30. Donde se queda claramente por detrás de Claude es en `prioridad` (76,7 % frente a 93,3 %), y el fallo es sistemático: no devuelve `media` en ningún ticket. Acierta los 23 tickets `baja`, `alta` o `critica` y falla los 7 `media`.**
 
 | Métrica (30 tickets) | Local, forzado (producción) | Local, libre (sin gramática) | Claude (referencia) |
 | --- | --- | --- | --- |
 | JSON válido a la primera | 30/30 | 30/30 | 30/30 |
 | `categoria` | 93,3 % | 93,3 % | 100 % |
-| `prioridad` | 70,0 % | 70,0 % | 86,7 % |
+| `prioridad` 76,7 % | 76,7 % | 93,3 %
 | `sentimiento` | 80,0 % | 76,7 % | 100 % |
 | `resumen` / `producto` / `accion` (a ciegas) | 85,0 / 83,3 / 90,0 % | — | 95,0 / 98,3 / 95,0 % |
 | Evidencia literal en el ticket | 29/30 | 29/30 | 30/30 |
@@ -94,8 +175,10 @@ Consecuencias prácticas:
 **Dónde basta el modelo local:** en la validez del JSON (también sin gramática), en `categoria` (falla dos agradecimientos, que clasifica como `consulta` en vez de `otros`), en `accion` y en la evidencia literal. Todo ello a unos 2,5 s por documento en hardware propio.
 
 **Dónde no basta:**
-- **`prioridad`.** El modelo local no usa el nivel `media`. De los 9 tickets `media` del dataset, sube 8 a `alta` y baja 1 a `baja`, mientras que acierta los 21 restantes. Para ordenar una cola de soporte, el nivel intermedio es justo el que importa. Es el primer candidato de la Semana 4: los criterios de `media` en la descripción de `prioridad` del esquema.
+- **`prioridad`.** El modelo local no usa el nivel `media`. De los 7 tickets `media` del dataset, sube 6 a `alta` y baja 1 a `baja`, mientras que acierta los 23 restantes. Para ordenar una cola de soporte, el nivel intermedio es justo el que importa. Es el primer candidato de la Semana 4: los criterios de `media` en la descripción de `prioridad` del esquema.
 - **`sentimiento`.** Su 80 % coincide con lo que sacaría un modelo que respondiera siempre `neutro` (24 de los 30 tickets lo son). No es su caso: acierta 5 de los 6 tickets no neutros. Sus errores van en la dirección contraria, porque ve frustración en 5 tickets neutros.
+
+**Revisión del ground truth (2/10/2026).** Los GT de los tickets 13, 20 y 27 estaban pendientes de revisión humana. El 13 y el 27 pasan de `media` a `alta` y el 20 se confirma en `media`. Las cifras de `prioridad` de esta tabla están recalculadas con ese GT sobre las mismas salidas, sin volver a ejecutar los modelos. Los ficheros de resultados originales del 28/9 conservan las cifras con el GT anterior (70,0 % en local y 86,7 % en Claude).
 
 **Cómo leer la ventaja de Claude.** Es una cota superior, no una medida limpia:
 - **El ground truth partió de un borrador de Claude**, revisado a mano después. Se nota en las cifras: Claude saca un 100 % en `categoria` y `sentimiento`, y sus evidencias miden de media 15,8 palabras, frente a 16,9 en el ground truth y 28,6 en el modelo local.

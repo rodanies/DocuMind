@@ -1,0 +1,12 @@
+{
+  "resumen": "Las reuniones creadas en TaskFlow tardan entre tres y cuatro horas en aparecer en el calendario de Outlook, y una reunión con un cliente no apareció hasta que ya había empezado. Es la segunda vez este mes",
+  "categoria": "conexion",
+  "prioridad": "media",
+  "producto": "sincronización de TaskFlow con Outlook",
+  "accion": "investigar el retraso en la sincronización del calendario con Outlook",
+  "sentimiento": "frustrado",
+  "meta": {
+    "evidencia": "Las reuniones que creo en TaskFlow tardan entre tres y cuatro horas en aparecer en mi calendario de Outlook",
+    "omitidos": []
+  }
+}
