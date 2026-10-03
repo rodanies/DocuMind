@@ -164,7 +164,7 @@ Consecuencias prácticas:
 | --- | --- | --- | --- |
 | JSON válido a la primera | 30/30 | 30/30 | 30/30 |
 | `categoria` | 93,3 % | 93,3 % | 100 % |
-| `prioridad` 76,7 % | 76,7 % | 93,3 %
+| `prioridad` | 76,7 % | 76,7 % | 93,3 % |
 | `sentimiento` | 80,0 % | 76,7 % | 100 % |
 | `resumen` / `producto` / `accion` (a ciegas) | 85,0 / 83,3 / 90,0 % | — | 95,0 / 98,3 / 95,0 % |
 | Evidencia literal en el ticket | 29/30 | 29/30 | 30/30 |
