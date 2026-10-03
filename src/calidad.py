@@ -132,12 +132,21 @@ FEEDBACK_POR_AVISO = {
     # separados: ticket_01, ticket_20). El texto cubre también el otro fallo
     # del lote de la Semana 2: en ticket_19 el principio y el final estaban
     # bien copiados, pero faltaba una subordinada de en medio.
+    # La frase del asunto y el cuerpo es por ticket_09: el modelo unía el
+    # asunto con una subordinada del cuerpo, y como cada trozo estaba bien
+    # copiado, "no juntes frases separadas" no le bastaba. Sin esa frase el
+    # reintento no lo corrige (2/10).
     "evidencia_literal": (
         "El fragmento que has puesto en meta.evidencia no aparece literalmente "
         "en el ticket. Cópialo tal cual del texto original, carácter a carácter, "
         "sin reescribirlo, parafrasearlo, resumirlo ni corregir su ortografía. "
         "No omitas palabras de en medio del fragmento ni juntes frases que en el "
         "original están separadas: elige un único trozo, aunque sea más corto."
+        " El asunto y el cuerpo del mensaje son partes separadas del ticket: el "
+        "fragmento debe salir entero de una sola de ellas, sin combinar texto del "
+        "asunto con texto del cuerpo, aunque cada parte por separado esté bien "
+        "copiada. Si el cuerpo describe el problema, toma el fragmento del cuerpo; "
+        "usa el asunto solo cuando el problema no esté descrito en ningún otro sitio."
     ),
     "accion_relleno": (
         "El campo accion no puede ser un valor vacío ni de relleno como 'N/A' o "

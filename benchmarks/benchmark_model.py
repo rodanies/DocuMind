@@ -20,6 +20,12 @@ Uso:
     python benchmarks/benchmark_model.py --model qwen2.5:14b-instruct-q4_K_M --nodo amd \
         --prompt prompts/extraccion_v0.txt
 
+    # Variantes neutras del prompt: qué tickets cambian de valor entre corridas
+    # que solo difieren en el prompt (la primera es la base). Sin servidor:
+    python benchmarks/benchmark_model.py --comparar \
+        benchmarks/results_<...>_extraccion_v1_<marca>.json \
+        benchmarks/results_<...>_extraccion_v1_orden_<marca>.json
+
     # Recalcular la precisión contra el ground truth actual, sin volver a llamar
     # al modelo (útil mientras el ground truth sigue en revisión):
     python benchmarks/benchmark_model.py --rescore benchmarks/results_<...>.json
@@ -686,6 +692,72 @@ def rescore(path: Path) -> None:
     print(f"Guardado en {salida}")
 
 
+def tickets_inestables(
+    corridas: list[dict[str, Any]], modo: str, campo: str
+) -> dict[str, list[Any]]:
+    """Tickets en los que `campo` no vale lo mismo en todas las corridas, con
+    el valor de cada una en el orden recibido.
+
+    Con el protocolo §7 la salida es determinista, así que cualquier diferencia
+    entre variantes neutras del prompt es sensibilidad al prompt, no ruido. Los
+    porcentajes no bastan: dos tickets que cambian en sentidos opuestos dejan
+    la precisión igual (sentimiento, v0 frente a v1, 28/9).
+    """
+    valores: dict[str, list[Any]] = {}
+    for corrida in corridas:
+        for d in corrida["detalle"]:
+            extraido = (d.get(modo) or {}).get("extraido")
+            valor = extraido.get(campo) if isinstance(extraido, dict) else None
+            valores.setdefault(d["ticket"], []).append(valor)
+    return {t: v for t, v in valores.items() if len(set(v)) > 1}
+
+
+def comparar(paths: list[Path]) -> None:
+    """Compara corridas que solo difieren en el prompt (variantes neutras).
+
+    La primera es la base: la concordancia de cada variante se mide contra ella.
+    """
+    corridas = [json.loads(p.read_text(encoding="utf-8")) for p in paths]
+    base = corridas[0]
+
+    def gt(corrida: dict[str, Any]) -> dict[str, str]:
+        return {d["ticket"]: d.get("ground_truth_sha") for d in corrida["detalle"]}
+
+    # Lo mismo que verificar_referencia() salvo el prompt, que aquí es justo
+    # lo que cambia a propósito.
+    for p, c in zip(paths[1:], corridas[1:]):
+        problemas = [
+            clave
+            for clave in ("modelo", "schema_sha", "tickets", "opciones")
+            if c["resumen"].get(clave) != base["resumen"].get(clave)
+        ]
+        if c["resumen"]["entorno"].get("digest") != base["resumen"]["entorno"].get("digest"):
+            problemas.append("digest")
+        if gt(c) != gt(base):
+            problemas.append("ground truth")
+        if problemas:
+            raise SystemExit(f"{p.name} no es comparable con la base: {', '.join(problemas)}")
+        if c["resumen"]["prompt_sha"] == base["resumen"]["prompt_sha"]:
+            print(f"[AVISO] {p.name} tiene la misma huella de prompt que la base: es una repetición, no una variante.")
+
+    for modo in ("forzado", "libre"):
+        print(f"\n== {modo}")
+        for p, c in zip(paths, corridas):
+            r = c["resumen"]
+            linea = f"{r['prompt']:<28} {r['prompt_sha']}  precisión {r[modo]['precision_enum']}"
+            if c is not base:
+                conc = concordancia(c["detalle"], base["detalle"])[modo]
+                linea += f"  igual que la base {dict((k, conc[k]) for k in ENUM_FIELDS)}"
+            print(linea)
+        for campo in ENUM_FIELDS:
+            inestables = tickets_inestables(corridas, modo, campo)
+            print(f"  {campo}: {len(inestables)} tickets cambian")
+            for ticket, valores in inestables.items():
+                gt_path = GROUND_TRUTH_DIR / f"{ticket}.json"
+                esperado = json.loads(gt_path.read_text(encoding="utf-8")).get(campo)
+                print(f"    {ticket}: {' / '.join(map(str, valores))}  (GT {esperado})")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
@@ -696,6 +768,12 @@ if __name__ == "__main__":
     )
     accion.add_argument(
         "--rescore", type=Path, help="Recalcular precisión de un results_*.json"
+    )
+    accion.add_argument(
+        "--comparar",
+        type=Path,
+        nargs="+",
+        help="Comparar results_*.json que solo difieren en el prompt (la primera es la base)",
     )
     parser.add_argument(
         "--host",
@@ -742,6 +820,8 @@ if __name__ == "__main__":
 
     if args.rescore:
         rescore(args.rescore)
+    elif args.comparar:
+        comparar(args.comparar)
     else:
         host = normalizar_host(args.host)
         try:

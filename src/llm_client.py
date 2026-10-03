@@ -280,8 +280,8 @@ def construir_mensajes(
     como texto explicativo (las `description`, que el modelo sí lee), y en
     `extraer()` como `format`, que es la gramática que restringe la sintaxis.
 
-    `extra` son los mensajes de un reintento: la respuesta anterior del modelo
-    y lo que hay que corregir. Van detrás, como continuación de la charla.
+    `extra` son los mensajes de un reintento: lo que hay que corregir. Van
+    detrás del ticket (ver _mensajes_de_reintento()).
     """
     if "{{CAMPOS}}" not in plantilla:
         raise ConfigError("La plantilla del prompt no contiene el marcador {{CAMPOS}}")
@@ -307,6 +307,13 @@ def huella_prompt(schema: dict[str, Any], plantilla: str) -> str:
     modelo lee. El resto del esquema (tipos, required...) viaja como `format`
     y ya lo cubre schema_sha: mezclarlos impediría saber cuál de los dos cambió.
     El ticket no entra (se pasa vacío y solo se toma el mensaje "system").
+
+    Límite: tampoco entran el envoltorio "Ticket:\\n\\n" ni el texto de los
+    reintentos (FEEDBACK_POR_AVISO y _mensajes_de_reintento()). Al benchmark
+    no le afecta, porque hace una sola llamada. En un lote con reintentos,
+    dos versiones del feedback comparten huella (ya pasó en ddac2dc), así que
+    la versión del feedback se identifica por el commit, que se cita junto a
+    las cifras del lote.
     """
     system = construir_mensajes("", schema, plantilla)[0]["content"]
     return hashlib.sha256(system.encode("utf-8")).hexdigest()[:12]
@@ -476,14 +483,21 @@ def extraer(
 # ---------------------------------------------------------------------------
 
 
-def _mensajes_de_reintento(respuesta_anterior: str, problemas: list[str]) -> list[dict[str, str]]:
-    """Continúa la conversación enseñándole al modelo qué salió mal.
+def _mensajes_de_reintento(problemas: list[str]) -> list[dict[str, str]]:
+    """El mensaje que se añade tras el ticket para pedir una corrección.
 
-    Se le devuelve su propia respuesta y luego la corrección, porque así el
-    reintento es una petición distinta y no la misma de antes. Con
+    La corrección hace que el reintento sea una petición distinta. Con
     temperature=0 y seed=42 una llamada idéntica devolvería el MISMO texto
     carácter a carácter: reintentar sin cambiar la entrada sería gastar GPU
     para recibir el mismo fallo.
+
+    No se le devuelve su respuesta anterior: el modelo se ancla a ella. Con
+    la respuesta delante, ticket_09 repitió la misma evidencia carácter a
+    carácter incluso con un feedback que citaba los dos trozos mal unidos;
+    sin ella, la corrigió (2/10, esquema S3 + prompt v1). Simulado sobre los
+    30 tickets, el reintento sin la respuesta anterior cambió un solo enum
+    (sentimiento de ticket_05, el ticket inestable de siempre) y no estropeó
+    ninguna evidencia literal.
 
     Se cambia la entrada y no la semilla a propósito. Todo el proyecto se
     apoya en que la misma entrada da la misma salida, que es lo que hace
@@ -491,7 +505,6 @@ def _mensajes_de_reintento(respuesta_anterior: str, problemas: list[str]) -> lis
     rompería esa propiedad justo en el camino más ejecutado.
     """
     return [
-        {"role": "assistant", "content": respuesta_anterior},
         {
             "role": "user",
             "content": "La respuesta anterior tiene estos problemas:\n\n"
@@ -589,7 +602,7 @@ def extraer_ticket(
         problemas = errores or [FEEDBACK_POR_AVISO[a] for a in justifican_reintento(avisos)]
         if not problemas or numero == max_reintentos:
             break
-        extra = _mensajes_de_reintento(llamada.crudo, problemas)
+        extra = _mensajes_de_reintento(problemas)
 
     if errores:
         estado = "invalido"
