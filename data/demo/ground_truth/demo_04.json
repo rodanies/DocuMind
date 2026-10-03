@@ -1,0 +1,12 @@
+{
+  "resumen": "El plan Profesional aparece cobrado dos veces en la factura de septiembre (días 3 y 5, 49 € cada vez). El usuario pide la devolución del cargo duplicado este mes",
+  "categoria": "facturacion",
+  "prioridad": "media",
+  "producto": "plan Profesional",
+  "accion": "verificar el cargo duplicado y tramitar la devolución",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "el plan Profesional aparece cobrado dos veces, el día 3 y el día 5, por 49 € cada vez",
+    "omitidos": []
+  }
+}

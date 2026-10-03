@@ -1,0 +1,12 @@
+{
+  "resumen": "El usuario no puede entrar al portal de facturas por un error de credenciales no válidas y el correo de restablecimiento de contraseña no le llega. Necesita descargar las facturas del trimestre antes del viernes",
+  "categoria": "acceso",
+  "prioridad": "media",
+  "producto": "portal de facturas",
+  "accion": "revisar el acceso del usuario y el envío del correo de recuperación de contraseña",
+  "sentimiento": "neutro",
+  "meta": {
+    "evidencia": "Desde ayer por la tarde el portal de facturas me dice \"credenciales no válidas\" aunque estoy seguro de que la contraseña es correcta",
+    "omitidos": []
+  }
+}
