@@ -23,7 +23,8 @@ Uso:
     python src/batch_runner.py data/tickets --prompt prompts/extraccion_v1.txt
 
 Código de salida: 0 si todo el lote se procesó (aunque haya descartes),
-1 si hubo que abortar (configuración o servidor caído).
+1 si hubo que abortar (configuración, servidor caído o nombres base
+repetidos en la carpeta).
 
 --- Semana 3 (rol B) ---
 Cambios sobre la versión de la Semana 2:
@@ -32,6 +33,9 @@ Cambios sobre la versión de la Semana 2:
     reintento (ver `resumir()`).
   - El cálculo del resumen se separa en una función pura (`resumir()`) para
     poder probarlo con registros construidos a mano, sin servidor ni disco.
+  - El lote aborta antes de llamar al modelo si dos ficheros comparten
+    nombre base (demo_03.txt y demo_03.pdf): se pisarían al guardar
+    <nombre base>.json (ver `nombres_base_repetidos()`).
 """
 
 from __future__ import annotations
@@ -41,7 +45,7 @@ import json
 import statistics
 import sys
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -58,6 +62,23 @@ MAX_FALLOS_SEGUIDOS = 3
 
 def _descarte(fichero: Path, etapa: str, motivo: str, **extra: Any) -> dict[str, Any]:
     return {"ticket": fichero.name, "resultado": "descartado", "etapa": etapa, "motivo": motivo, **extra}
+
+
+def nombres_base_repetidos(ficheros: list[Path]) -> dict[str, list[str]]:
+    """Ficheros del lote que comparten nombre base (demo_03.txt y demo_03.pdf).
+
+    La salida de cada ticket se guarda como <nombre base>.json, así que dos
+    ficheros con el mismo nombre base se pisarían: el último en procesarse
+    borraría el resultado del primero sin dejar rastro. Se compara sin
+    distinguir mayúsculas porque en macOS (y Windows) "Demo_03.txt" y
+    "demo_03.pdf" también acabarían en el mismo fichero de salida.
+
+    Devuelve {nombre base: [nombres de fichero]} solo para los repetidos.
+    """
+    grupos: dict[str, list[str]] = defaultdict(list)
+    for f in ficheros:
+        grupos[f.stem.casefold()].append(f.name)
+    return {base: sorted(nombres) for base, nombres in grupos.items() if len(nombres) > 1}
 
 
 def procesar_ticket(fichero: Path, prompt: Path | None, max_reintentos: int) -> dict[str, Any]:
@@ -88,6 +109,7 @@ def procesar_ticket(fichero: Path, prompt: Path | None, max_reintentos: int) -> 
         "modelo": ultima.modelo,
         "url": ultima.url,
         "prompt": res.prompt,
+        "prompt_sha": res.prompt_sha,
         "n_intentos": len(res.intentos),
         "reparacion": res.reparacion,
         "tiempo_s": tiempo,
@@ -145,9 +167,11 @@ def resumir(
         segunda es la comparable con el benchmark de una sola llamada.
       - tiempo_lote_s: reloj de pared del lote entero, con lectura y E/S
         incluidas, no solo la suma de tiempo_s de cada ticket.
-      - modelo / prompt / url: qué se usó en la corrida, para no tener que
-        abrir un JSON de ticket suelto para saberlo. Es una lista porque, si
-        alguien mezcla resultados de corridas distintas a mano, se nota.
+      - modelo / prompt / prompt_sha / url: qué se usó en la corrida, para no
+        tener que abrir un JSON de ticket suelto para saberlo. Es una lista
+        porque, si alguien mezcla resultados de corridas distintas a mano, se
+        nota. prompt_sha es la huella del prompt montado (plantilla + campos
+        del esquema): el nombre del fichero no distingue dos versiones.
 
     Los descartes de "lectura" y "modelo" no tienen tiempo_s (fallan antes
     de o durante la única medición de tiempo) y quedan fuera de las medias:
@@ -180,6 +204,7 @@ def resumir(
         "tiempo_lote_s": round(tiempo_lote_s, 1),
         "modelo": sorted({r["modelo"] for r in registros if "modelo" in r}),
         "prompt": sorted({r["prompt"] for r in registros if "prompt" in r}),
+        "prompt_sha": sorted({r["prompt_sha"] for r in registros if "prompt_sha" in r}),
         "url": sorted({r["url"] for r in registros if "url" in r}),
         "abortado": abortado,
     }
@@ -199,6 +224,19 @@ def main() -> int:
     ficheros = sorted(p for p in args.carpeta.iterdir() if p.suffix.lower() in EXTENSIONES)
     if not ficheros:
         print(f"[ERROR] No hay .txt ni .pdf en {args.carpeta}", file=sys.stderr)
+        return 1
+
+    # Al nivel de main(), no dentro del `if not ficheros:` de arriba. Se aborta
+    # antes de crear la carpeta de salida y de gastar GPU.
+    repetidos = nombres_base_repetidos(ficheros)
+    if repetidos:
+        for nombres in repetidos.values():
+            print(f"[ERROR] Mismo nombre base: {', '.join(nombres)}", file=sys.stderr)
+        print(
+            "Cada ticket se guarda como <nombre base>.json y estos se pisarían. "
+            "Deja un solo fichero por ticket.",
+            file=sys.stderr,
+        )
         return 1
 
     args.salida.mkdir(parents=True, exist_ok=True)
