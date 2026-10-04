@@ -1,0 +1,2785 @@
+{
+  "resumen": {
+    "modelo": "qwen2.5:14b-instruct-q4_K_M",
+    "nodo": "amd",
+    "host": "http://ollama-amd.hydra-betta.ts.net:11434",
+    "inicio": "2026-10-04T15:47:41+00:00",
+    "opciones": {
+      "temperature": 0,
+      "seed": 42,
+      "num_ctx": 4096,
+      "num_predict": 1024
+    },
+    "timeout_s": 300,
+    "schema_sha": "c3cd0cd06e9b",
+    "prompt": "extraccion_v1_orden.txt",
+    "prompt_sha": "33ff44442fb0",
+    "tickets": [
+      "ticket_01",
+      "ticket_02",
+      "ticket_03",
+      "ticket_04",
+      "ticket_05",
+      "ticket_06",
+      "ticket_07",
+      "ticket_08",
+      "ticket_09",
+      "ticket_10",
+      "ticket_11",
+      "ticket_12",
+      "ticket_13",
+      "ticket_14",
+      "ticket_15",
+      "ticket_16",
+      "ticket_17",
+      "ticket_18",
+      "ticket_19",
+      "ticket_20",
+      "ticket_21",
+      "ticket_22",
+      "ticket_23",
+      "ticket_24",
+      "ticket_25",
+      "ticket_26",
+      "ticket_27",
+      "ticket_28",
+      "ticket_29",
+      "ticket_30"
+    ],
+    "spill_ignorado": false,
+    "entorno": {
+      "ollama_version": "0.34.1",
+      "prompt_tokens_ticket_mas_largo": 1678,
+      "digest": "7cdf5a0187d5c58cc5d369b255592f7841d1c4696d45a8c8a9489440385b22f6",
+      "parameter_size": "14.8B",
+      "quantization_level": "Q4_K_M",
+      "size_bytes": 9470098799,
+      "size_vram_bytes": 9470098799,
+      "en_gpu_100": true
+    },
+    "llamadas_fallidas": 0,
+    "forzado": {
+      "n": 30,
+      "json_valido_a_la_primera": "30/30",
+      "tasa_json_valido": 1.0,
+      "fallos_por_tipo": {},
+      "tiempo_medio_s": 2.54,
+      "tiempo_max_s": 3.15,
+      "tokens_por_s_medio": 69.15,
+      "recargas_detectadas": 0,
+      "calidad": {
+        "evidencia_literal": "28/30",
+        "accion_una_palabra": "0/30",
+        "accion_relleno": "0/30"
+      },
+      "precision_enum": {
+        "categoria": 0.93,
+        "prioridad": 0.83,
+        "sentimiento": 0.8
+      },
+      "exact_match_texto_libre_orientativo": {
+        "resumen": 0.0,
+        "producto": 0.13,
+        "accion": 0.0
+      }
+    },
+    "libre": {
+      "n": 30,
+      "json_valido_a_la_primera": "30/30",
+      "tasa_json_valido": 1.0,
+      "fallos_por_tipo": {},
+      "tiempo_medio_s": 2.43,
+      "tiempo_max_s": 3.19,
+      "tokens_por_s_medio": 69.19,
+      "recargas_detectadas": 0,
+      "calidad": {
+        "evidencia_literal": "28/30",
+        "accion_una_palabra": "0/30",
+        "accion_relleno": "0/30"
+      },
+      "precision_enum": {
+        "categoria": 0.93,
+        "prioridad": 0.8,
+        "sentimiento": 0.8
+      },
+      "exact_match_texto_libre_orientativo": {
+        "resumen": 0.0,
+        "producto": 0.1,
+        "accion": 0.0
+      }
+    },
+    "fin": "2026-10-04T15:50:11+00:00"
+  },
+  "detalle": [
+    {
+      "ticket": "ticket_01",
+      "ground_truth_sha": "b4a11050abba",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.71,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.13,
+        "eval_s": 2.55,
+        "tokens_generados": 176,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "Marta G. no puede iniciar sesión en la plataforma desde ayer por un error de autenticación, a pesar de que los datos son correctos. Requiere acceso hoy mismo para enviar un informe a un cliente.",
+          "categoria": "acceso",
+          "prioridad": "alta",
+          "producto": "iniciar sesión",
+          "accion": "revisar los permisos de acceso de Marta G.",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Cuando introduzco mi usuario y contraseña me sale un mensaje de \"error de autenticación\" aunque estoy seguro de que los datos son correctos, porque los tengo guardados en el gestor de contraseñas.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.6,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.55,
+        "tokens_generados": 176,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "Marta G. no puede iniciar sesión en la plataforma desde ayer por un error de autenticación, a pesar de que los datos son correctos. Requiere acceso hoy mismo para enviar un informe a un cliente.",
+          "categoria": "acceso",
+          "prioridad": "alta",
+          "producto": "iniciar sesión",
+          "accion": "revisar los permisos de acceso de Marta G.",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Cuando introduzco mi usuario y contraseña me sale un mensaje de \"error de autenticación\" aunque estoy seguro de que los datos son correctos, porque los tengo guardados en el gestor de contraseñas.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_02",
+      "ground_truth_sha": "44e6b0e1624b",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.29,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.11,
+        "eval_s": 2.15,
+        "tokens_generados": 149,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario sugiere añadir un modo oscuro en la aplicación móvil para reducir el cansancio visual por la noche.",
+          "categoria": "otros",
+          "prioridad": "baja",
+          "producto": "aplicación móvil",
+          "accion": "considerar la implementación de un modo oscuro en la aplicación móvil",
+          "sentimiento": "positivo",
+          "meta": {
+            "evidencia": "sería genial si añadierais un modo oscuro a la aplicación móvil. Uso la app por la noche bastante a menudo y la pantalla en blanco cansa mucho la vista.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.22,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.18,
+        "tokens_generados": 151,
+        "tokens_por_s": 69.4,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario sugiere implementar un modo oscuro en la aplicación móvil para reducir el cansancio visual por uso nocturno.",
+          "categoria": "otros",
+          "prioridad": "baja",
+          "producto": "aplicación móvil",
+          "accion": "considerar la implementación de un modo oscuro en la aplicación móvil",
+          "sentimiento": "positivo",
+          "meta": {
+            "evidencia": "sería genial si añadierais un modo oscuro a la aplicación móvil. Uso la app por la noche bastante a menudo y la pantalla en blanco cansa mucho la vista.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_03",
+      "ground_truth_sha": "04b46139a8fe",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 3.06,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.13,
+        "eval_s": 2.9,
+        "tokens_generados": 200,
+        "tokens_por_s": 68.9,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El servicio en producción está caído desde hace más de 40 minutos, generando un error 500 en la web y afectando a la capacidad de procesar pedidos. Es la tercera vez este mes que ocurre, lo que plantea la posibilidad de cambiar de proveedor si no se soluciona de inmediato.",
+          "categoria": "software",
+          "prioridad": "critica",
+          "producto": "servicio web",
+          "accion": "investigar la causa del error 500 en el servicio web",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Llevamos más de 40 minutos con el servicio completamente caído en producción. Todos nuestros clientes están viendo un error 500 en la web y no podemos procesar ningún pedido.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.64,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.58,
+        "tokens_generados": 178,
+        "tokens_por_s": 69.0,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El servicio en producción está caído desde hace más de 40 minutos, generando errores 500 en la web y afectando la capacidad de procesar pedidos. Es la tercera ocurrencia este mes, con pérdida económica continua.",
+          "categoria": "software",
+          "prioridad": "critica",
+          "producto": "servicio web",
+          "accion": "investigar la causa del error 500 en el servicio web",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Llevamos más de 40 minutos con el servicio completamente caído en producción. Todos nuestros clientes están viendo un error 500 en la web y no podemos procesar ningún pedido.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_04",
+      "ground_truth_sha": "bb0e96fbfb42",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.34,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.1,
+        "eval_s": 2.21,
+        "tokens_generados": 153,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario solicita aclaración sobre un cargo adicional de 15€ en su factura mensual. No es urgente, pero desea comprenderlo antes del próximo cobro.",
+          "categoria": "facturacion",
+          "prioridad": "baja",
+          "producto": "factura",
+          "accion": "explicar el cargo adicional en la factura al usuario",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Veo un cargo de 15€ adicionales que no reconozco, aparte de la cuota mensual habitual de 29€.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.28,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.23,
+        "tokens_generados": 155,
+        "tokens_por_s": 69.4,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario solicita aclaración sobre un cargo adicional de 15€ en su factura mensual. No es urgente, pero desea comprender el concepto antes del próximo cobro.",
+          "categoria": "facturacion",
+          "prioridad": "baja",
+          "producto": "factura",
+          "accion": "explicar el cargo adicional en la factura al usuario",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Veo un cargo de 15€ adicionales que no reconozco, aparte de la cuota mensual habitual de 29€.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_05",
+      "ground_truth_sha": "a671b9057824",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.49,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.13,
+        "eval_s": 2.33,
+        "tokens_generados": 161,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario reporta que los informes exportados a PDF desde el panel de analíticas aparecen en blanco, afectando su trabajo semanal. El problema comenzó después de una actualización reciente.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "exportación PDF",
+          "accion": "investigar el problema de exportación a PDF en el panel de analíticas",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Cuando intento exportar cualquier informe a PDF desde el panel de analíticas, el archivo se descarga pero aparece en blanco, sin contenido.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": false,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": true,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.38,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.33,
+        "tokens_generados": 161,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario reporta que los informes exportados a PDF desde el panel de analíticas aparecen en blanco, afectando su trabajo semanal. El problema comenzó después de una actualización reciente.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "exportación PDF",
+          "accion": "investigar el problema de exportación a PDF en el panel de analíticas",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Cuando intento exportar cualquier informe a PDF desde el panel de analíticas, el archivo se descarga pero aparece en blanco, sin contenido.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": false,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": true,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_06",
+      "ground_truth_sha": "70e365dc52dd",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.93,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.13,
+        "eval_s": 2.77,
+        "tokens_generados": 191,
+        "tokens_por_s": 69.0,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario agradece la ayuda recibida por un técnico en la resolución de un problema de sincronización de archivos.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "sincronización de archivos",
+          "accion": "registrar el agradecimiento del usuario",
+          "sentimiento": "positivo",
+          "meta": {
+            "evidencia": "Solo quería escribir para agradecer a la persona que me atendió ayer por chat, creo que se llamaba Ana. Tenía un problema con la sincronización de mis archivos que llevaba días dándome dolores de cabeza, y en diez minutos me lo resolvió y además me explicó por qué pasaba para que no volviera a ocurrir.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": false,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": true,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.83,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.77,
+        "tokens_generados": 191,
+        "tokens_por_s": 68.8,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario agradece la ayuda recibida por un técnico en la resolución de un problema de sincronización de archivos.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "sincronización de archivos",
+          "accion": "registrar el agradecimiento del usuario",
+          "sentimiento": "positivo",
+          "meta": {
+            "evidencia": "Solo quería escribir para agradecer a la persona que me atendió ayer por chat, creo que se llamaba Ana. Tenía un problema con la sincronización de mis archivos que llevaba días dándome dolores de cabeza, y en diez minutos me lo resolvió y además me explicó por qué pasaba para que no volviera a ocurrir.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": false,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": true,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_07",
+      "ground_truth_sha": "f6f110756c1d",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.61,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.13,
+        "eval_s": 2.45,
+        "tokens_generados": 169,
+        "tokens_por_s": 69.0,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario no recibe notificaciones por correo electrónico desde hace una semana, lo que le impide estar al día de las actualizaciones del equipo. Se solicita revisar el sistema de envío de correos o la configuración de la cuenta del usuario.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "notificaciones por correo",
+          "accion": "revisar el sistema de envío de correos y la configuración de notificaciones del usuario",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Desde hace aproximadamente una semana he dejado de recibir las notificaciones por correo electrónico cuando alguien comenta en mis proyectos.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": false,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.49,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.45,
+        "tokens_generados": 169,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario no recibe notificaciones por correo electrónico desde hace una semana, lo que le impide estar al día de las actualizaciones del equipo. Se solicita revisar el sistema de envío de correos o la configuración de la cuenta del usuario.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "notificaciones por correo",
+          "accion": "revisar el sistema de envío de correos y la configuración de notificaciones del usuario",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Desde hace aproximadamente una semana he dejado de recibir las notificaciones por correo electrónico cuando alguien comenta en mis proyectos.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": false,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_08",
+      "ground_truth_sha": "fa6bc279c2c9",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.84,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.11,
+        "eval_s": 2.69,
+        "tokens_generados": 186,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El equipo de Nébula Studios consulta sobre la integración con Slack en el plan Business, preguntando si se pueden recibir notificaciones en canales específicos y si hay límite de usuarios para esta funcionalidad.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "integración con Slack",
+          "accion": "informar sobre las características de la integración con Slack en el plan Business",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Estamos valorando contratar el plan Business y queríamos saber si la integración con Slack permite recibir notificaciones en canales específicos, o solo en mensajes directos. También nos gustaría saber si hay límite de usuarios para esa integración.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.74,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.69,
+        "tokens_generados": 186,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El equipo de Nébula Studios consulta sobre la integración con Slack en el plan Business, preguntando si se pueden recibir notificaciones en canales específicos y si hay límite de usuarios para esta funcionalidad.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "integración con Slack",
+          "accion": "informar sobre las características de la integración con Slack en el plan Business",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Estamos valorando contratar el plan Business y queríamos saber si la integración con Slack permite recibir notificaciones en canales específicos, o solo en mensajes directos. También nos gustaría saber si hay límite de usuarios para esa integración.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_09",
+      "ground_truth_sha": "05859cfacf55",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.38,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.13,
+        "eval_s": 2.22,
+        "tokens_generados": 153,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "La aplicación se cierra constantemente, especialmente al subir archivos, lo que afecta el trabajo diario del usuario. El impacto es significativo debido a su uso frecuente para tareas laborales.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "aplicación móvil",
+          "accion": "investigar los errores de cierre inesperado en la aplicación móvil",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "La aplicación se cierra constantemente, especialmente al subir archivos, lo que afecta el trabajo diario del usuario.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": false,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.0,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 1.94,
+        "tokens_generados": 134,
+        "tokens_por_s": 69.0,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "La aplicación se cierra constantemente, especialmente al subir archivos, lo que afecta el trabajo diario del usuario.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "aplicación móvil",
+          "accion": "investigar los errores de cierre inesperado en la aplicación móvil",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "La aplicación se cierra constantemente, especialmente al subir archivos, lo que afecta el trabajo diario del usuario.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": false,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_10",
+      "ground_truth_sha": "acabceb63f71",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.18,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.09,
+        "eval_s": 2.06,
+        "tokens_generados": 143,
+        "tokens_por_s": 69.4,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario pregunta cómo cambiar el idioma de la interfaz a español, ya que actualmente está en inglés.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "configuración de idioma",
+          "accion": "indicar al usuario dónde encontrar la opción para cambiar el idioma",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Es una pregunta rápida: ¿dónde puedo cambiar el idioma de la interfaz? Actualmente está en inglés y me gustaría cambiarlo a español.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.11,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.06,
+        "tokens_generados": 143,
+        "tokens_por_s": 69.4,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario pregunta cómo cambiar el idioma de la interfaz a español, ya que actualmente está en inglés.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "configuración de idioma",
+          "accion": "indicar al usuario dónde encontrar la opción para cambiar el idioma",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Es una pregunta rápida: ¿dónde puedo cambiar el idioma de la interfaz? Actualmente está en inglés y me gustaría cambiarlo a español.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_11",
+      "ground_truth_sha": "9808bf3a3239",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.76,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.11,
+        "eval_s": 2.62,
+        "tokens_generados": 181,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario no puede acceder como administrador debido a un error 403 'Acceso denegado' y necesita resolverlo hoy para aprobar permisos pendientes.",
+          "categoria": "acceso",
+          "prioridad": "alta",
+          "producto": "inicio de sesión",
+          "accion": "revisar los permisos del usuario en el sistema",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Desde que cambié mi contraseña ayer no consigo acceder al portal web con mi cuenta de administrador. Me sale un error 403 'Acceso denegado' nada más introducir las credenciales, aunque estoy seguro de que son correctas porque las acabo de resetear.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.66,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.62,
+        "tokens_generados": 181,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario no puede acceder como administrador debido a un error 403 'Acceso denegado' y necesita resolverlo hoy para aprobar permisos pendientes.",
+          "categoria": "acceso",
+          "prioridad": "alta",
+          "producto": "inici sesión",
+          "accion": "revisar los permisos del usuario en el sistema",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Desde que cambié mi contraseña ayer no consigo acceder al portal web con mi cuenta de administrador. Me sale un error 403 'Acceso denegado' nada más introducir las credenciales, aunque estoy seguro de que son correctas porque las acabo de resetear.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_12",
+      "ground_truth_sha": "acfda5fc6cdb",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 3.15,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.13,
+        "eval_s": 2.99,
+        "tokens_generados": 206,
+        "tokens_por_s": 68.9,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El lector de código de barras Zebra DS2208 no es reconocido por Windows en tres ordenadores distintos, lo que interrumpe el proceso de recepción de mercancía.",
+          "categoria": "hardware",
+          "prioridad": "alta",
+          "producto": "lector de código de barras",
+          "accion": "investigar la compatibilidad del lector con los sistemas operativos de los ordenadores",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "El lector de códigos de barras Zebra DS2208 que usamos en el almacén ha dejado de funcionar en los tres ordenadores donde lo probamos, conectado por USB. Windows no lo detecta en ninguno, aparece como \"dispositivo desconocido\" en el administrador de dispositivos.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 3.19,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 3.14,
+        "tokens_generados": 216,
+        "tokens_por_s": 68.8,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El lector de código de barras Zebra DS2208 no es reconocido por Windows en tres ordenadores distintos, lo que afecta al proceso de recepción de mercancía. Se necesita una solución inmediata.",
+          "categoria": "hardware",
+          "prioridad": "alta",
+          "producto": "lector de código de barras",
+          "accion": "revisar la configuración del driver del lector de código de barras en los ordenadores",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "El lector de códigos de barras Zebra DS2208 que usamos en el almacén ha dejado de funcionar en los tres ordenadores donde lo probamos, conectado por USB. Windows no lo detecta en ninguno, aparece como \"dispositivo desconocido\" en el administrador de dispositivos.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_13",
+      "ground_truth_sha": "3c66f5c2290e",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.18,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.1,
+        "eval_s": 2.04,
+        "tokens_generados": 141,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "La aplicación TaskFlow se congela al abrir proyectos con más de 200 tareas desde la actualización de la semana pasada.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "TaskFlow",
+          "accion": "investigar el rendimiento de TaskFlow con proyectos grandes",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "La aplicación de escritorio TaskFlow se queda completamente congelada cada vez que intento abrir uno de nuestros proyectos con más de 200 tareas.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.08,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.03,
+        "tokens_generados": 141,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "La aplicación TaskFlow se congela al abrir proyectos con más de 200 tareas desde la actualización de la semana pasada.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "TaskFlow",
+          "accion": "investigar el rendimiento de TaskFlow con proyectos grandes",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "La aplicación de escritorio TaskFlow se queda completamente congelada cada vez que intento abrir uno de nuestros proyectos con más de 200 tareas.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_14",
+      "ground_truth_sha": "558288fb972e",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.98,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.11,
+        "eval_s": 2.85,
+        "tokens_generados": 196,
+        "tokens_por_s": 68.8,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El equipo de contabilidad sufre cortes constantes en la conexión con el servidor a través de la nueva VPN corporativa, lo que interrumpe el trabajo con ficheros compartidos. El problema afecta a todos los miembros del equipo desde la migración del lunes.",
+          "categoria": "conexion",
+          "prioridad": "alta",
+          "producto": "VPN corporativa",
+          "accion": "investigar los problemas de conexión con la nueva VPN corporativa",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Desde que migrasteis a la nueva VPN corporativa el lunes, perdemos la conexión con el servidor cada 10 o 15 minutos. Se reconecta sola al cabo de un rato, pero mientras tanto no podemos trabajar con los ficheros compartidos.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": true,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.88,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.83,
+        "tokens_generados": 195,
+        "tokens_por_s": 68.8,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El equipo de contabilidad sufre cortes constantes en la conexión con el servidor a través de la nueva VPN corporativa, lo que impide el trabajo con ficheros compartidos. El problema afecta a todos los miembros del equipo desde la migración del lunes.",
+          "categoria": "conexion",
+          "prioridad": "alta",
+          "producto": "VPN corporativa",
+          "accion": "investigar los problemas de conexión con la nueva VPN corporativa",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Desde que migrasteis a la nueva VPN corporativa el lunes, perdemos la conexión con el servidor cada 10 o 15 minutos. Se reconecta sola al cabo de un rato, pero mientras tanto no podemos trabajar con los ficheros compartidos.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": true,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_15",
+      "ground_truth_sha": "bbbcc1dd1268",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.76,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.11,
+        "eval_s": 2.62,
+        "tokens_generados": 181,
+        "tokens_por_s": 69.0,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario reporta un cobro duplicado en su factura mensual y solicita su devolución inmediata. El plazo es lo que condiciona la gestión.",
+          "categoria": "facturacion",
+          "prioridad": "alta",
+          "producto": "facturas",
+          "accion": "revisar las facturas duplicadas y proceder a la devolución del cargo",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Al revisar el extracto de la tarjeta he visto que nos habéis cobrado dos veces la cuota mensual: una vez con la factura #4521 y otra con la #4522, ambas por el mismo importe y en la misma fecha.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": false,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.61,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.57,
+        "tokens_generados": 177,
+        "tokens_por_s": 69.0,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario reporta un cobro duplicado en su factura mensual y solicita su devolución inmediata. El plazo es lo que más condiciona la gestión.",
+          "categoria": "facturacion",
+          "prioridad": "alta",
+          "producto": "facturas",
+          "accion": "revisar los cargos duplicados en las facturas",
+          "sentimiento": "frustrado",
+          "meta": {
+            "evidencia": "Al revisar el extracto de la tarjeta he visto que nos habéis cobrado dos veces la cuota mensual: una vez con la factura #4521 y otra con la #4522, ambas por el mismo importe y en la misma fecha.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": false,
+            "sentimiento": false
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_16",
+      "ground_truth_sha": "5b082dc99a81",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.08,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.09,
+        "eval_s": 1.95,
+        "tokens_generados": 135,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario pregunta por la posibilidad de exportar el historial de tickets a CSV para análisis interno, sin urgencia.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "exportación de datos",
+          "accion": "informar sobre opciones de exportación de historial de tickets",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Nos gustaría saber si existe alguna forma de exportar el historial completo de tickets de soporte a un fichero CSV.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 1.99,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 1.94,
+        "tokens_generados": 135,
+        "tokens_por_s": 69.4,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario pregunta por la posibilidad de exportar el historial de tickets a CSV para análisis interno, sin urgencia.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "exportación de datos",
+          "accion": "informar sobre opciones de exportación de historial de tickets",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Nos gustaría saber si existe alguna forma de exportar el historial completo de tickets de soporte a un fichero CSV.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_17",
+      "ground_truth_sha": "50fc284a3cec",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.39,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.08,
+        "eval_s": 2.28,
+        "tokens_generados": 158,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario felicita al equipo por el rediseño del dashboard reciente, destacando su mayor facilidad de uso.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "dashboard",
+          "accion": "agradecer la retroalimentación a Patricia Núñez",
+          "sentimiento": "positivo",
+          "meta": {
+            "evidencia": "Solo quería escribiros para felicitaros por el rediseño del dashboard que lanzasteis la semana pasada. Es mucho más intuitivo que el anterior y hemos notado que el equipo tarda menos en encontrar lo que necesita.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": false,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.32,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.28,
+        "tokens_generados": 158,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario felicita al equipo por el rediseño del dashboard reciente, destacando su mayor facilidad de uso.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "dashboard",
+          "accion": "agradecer la retroalimentación a Patricia Núñez",
+          "sentimiento": "positivo",
+          "meta": {
+            "evidencia": "Solo quería escribiros para felicitaros por el rediseño del dashboard que lanzasteis la semana pasada. Es mucho más intuitivo que el anterior y hemos notado que el equipo tarda menos en encontrar lo que necesita.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": false,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_18",
+      "ground_truth_sha": "56c4c4105650",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.47,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.11,
+        "eval_s": 2.33,
+        "tokens_generados": 161,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El enlace de desbloqueo de la cuenta no funciona, lleva a una página de error 404. El usuario necesita acceso urgente para una entrega hoy.",
+          "categoria": "acceso",
+          "prioridad": "alta",
+          "producto": "enlace de desbloqueo de cuenta",
+          "accion": "revisar el enlace de desbloqueo de la cuenta del usuario",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Me llegó un correo con un enlace para desbloquearla, pero al hacer clic me lleva a una página de error 404.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": true,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.28,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.24,
+        "tokens_generados": 155,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El enlace de desbloqueo de la cuenta no funciona, lleva a una página de error 404. El usuario necesita acceso urgente para una entrega hoy.",
+          "categoria": "acceso",
+          "prioridad": "alta",
+          "producto": "inicio de sesión",
+          "accion": "revisar el enlace de desbloqueo de la cuenta del usuario",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Me llegó un correo con un enlace para desbloquearla, pero al hacer clic me lleva a una página de error 404.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_19",
+      "ground_truth_sha": "f70659af8959",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.66,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.11,
+        "eval_s": 2.53,
+        "tokens_generados": 175,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "La tablet Samsung Galaxy Tab se apaga sola varias veces al día, afectando las rutas de reparto. El problema persiste tras reiniciar y actualizar el sistema.",
+          "categoria": "hardware",
+          "prioridad": "alta",
+          "producto": "tablet",
+          "accion": "analizar el estado de la batería y el sistema de la tablet",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "La tablet Samsung Galaxy Tab que usamos para que los clientes firmen la recepción de entregas se apaga sola varias veces al día, incluso con la batería por encima del 80%. Ya la hemos reiniciado y actualizado el sistema y sigue igual.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.64,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.59,
+        "tokens_generados": 179,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "La tablet Samsung Galaxy Tab se apaga sola varias veces al día, afectando las rutas de reparto. El problema persiste tras reiniciar y actualizar el sistema.",
+          "categoria": "hardware",
+          "prioridad": "alta",
+          "producto": "tablet",
+          "accion": "analizar el comportamiento de la batería y la configuración del sistema en la tablet",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "La tablet Samsung Galaxy Tab que usamos para que los clientes firmen la recepción de entregas se apaga sola varias veces al día, incluso con la batería por encima del 80%. Ya la hemos reiniciado y actualizado el sistema y sigue igual.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_20",
+      "ground_truth_sha": "f95402aea708",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.68,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.1,
+        "eval_s": 2.55,
+        "tokens_generados": 176,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario reporta que las tablas en el informe PDF generado desde la plataforma aparecen cortadas, afectando la visualización de datos numéricos. La solución se requiere antes de fin de mes debido al envío a la dirección.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "exportación PDF",
+          "accion": "investigar el problema de visualización en la exportación a PDF",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Cuando genero el informe mensual en PDF desde la plataforma, varias de las tablas aparecen cortadas por el margen derecho y algunos datos numéricos no se muestran completos.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": false,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.59,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.55,
+        "tokens_generados": 176,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario reporta que las tablas en el informe PDF generado desde la plataforma aparecen cortadas, afectando la visualización de datos numéricos. La solución se requiere antes de fin de mes debido al envío a la dirección.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "exportación PDF",
+          "accion": "investigar el problema de visualización en la exportación a PDF",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Cuando genero el informe mensual en PDF desde la plataforma, varias de las tablas aparecen cortadas por el margen derecho y algunos datos numéricos no se muestran completos.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": false,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_21",
+      "ground_truth_sha": "0240e9f1135b",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.5,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.09,
+        "eval_s": 2.38,
+        "tokens_generados": 165,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El widget de chat en directo no se carga en Safari en Mac, permaneciendo en bucle, mientras que en Chrome funciona correctamente. El impacto es parcial ya que afecta solo a Safari.",
+          "categoria": "software",
+          "prioridad": "media",
+          "producto": "widget de chat en directo",
+          "accion": "investigar el comportamiento del widget en Safari",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "El widget de chat en directo de vuestra web no llega a cargar cuando lo abrimos desde Safari en Mac, se queda con el círculo girando indefinidamente.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.35,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.31,
+        "tokens_generados": 160,
+        "tokens_por_s": 69.4,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El widget de chat en directo no se carga en Safari en Mac, permaneciendo en bucle, mientras que en Chrome funciona correctamente. Impacto en la interacción con clientes.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "widget de chat en directo",
+          "accion": "investigar el comportamiento del widget en Safari",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "El widget de chat en directo de vuestra web no llega a cargar cuando lo abrimos desde Safari en Mac, se queda con el círculo girando indefinidamente.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": false,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_22",
+      "ground_truth_sha": "30551b60ded1",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.38,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.11,
+        "eval_s": 2.24,
+        "tokens_generados": 155,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario consulta sobre la diferencia en el IVA de la última factura en comparación con meses anteriores, aunque el servicio contratado no ha cambiado.",
+          "categoria": "facturacion",
+          "prioridad": "baja",
+          "producto": "factura",
+          "accion": "explicar la diferencia en el IVA de la factura al usuario",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Revisando la última factura he visto que el IVA aplicado es distinto al de las facturas de meses anteriores, aunque el servicio contratado no ha cambiado.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.29,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.24,
+        "tokens_generados": 155,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario consulta sobre la diferencia en el IVA de la última factura en comparación con meses anteriores, aunque el servicio contratado no ha cambiado.",
+          "categoria": "facturacion",
+          "prioridad": "baja",
+          "producto": "factura",
+          "accion": "explicar la diferencia en el IVA de la factura al usuario",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Revisando la última factura he visto que el IVA aplicado es distinto al de las facturas de meses anteriores, aunque el servicio contratado no ha cambiado.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_23",
+      "ground_truth_sha": "9d8aaa7116e6",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.56,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.09,
+        "eval_s": 2.44,
+        "tokens_generados": 169,
+        "tokens_por_s": 69.2,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario solicita información sobre el límite de peticiones por minuto o por día en la API para el plan contratado.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "API",
+          "accion": "revisar los límites de peticiones del plan contratado por el usuario",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Estamos integrando vuestra API en nuestro sistema interno y no encontramos en la documentación si existe un límite de peticiones por minuto o por día. ¿Podríéis indicarnos cuál es el límite del plan que tenemos contratado?",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": false,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.48,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.44,
+        "tokens_generados": 169,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario solicita información sobre el límite de peticiones por minuto o por día en la API para el plan contratado.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "API",
+          "accion": "revisar los límites de peticiones del plan contratado por el usuario",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Estamos integrando vuestra API en nuestro sistema interno y no encontramos en la documentación si existe un límite de peticiones por minuto o por día. ¿Podríéis indicarnos cuál es el límite del plan que tenemos contratado?",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": false,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_24",
+      "ground_truth_sha": "81c4cd9fc259",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 1.96,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.09,
+        "eval_s": 1.85,
+        "tokens_generados": 128,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario expresa satisfacción por el funcionamiento continuo de la plataforma durante dos años sin problemas significativos.",
+          "categoria": "otros",
+          "prioridad": "baja",
+          "producto": "plataforma",
+          "accion": "agradecer la retroalimentación positiva",
+          "sentimiento": "positivo",
+          "meta": {
+            "evidencia": "Llevamos ya dos años usando la plataforma a diario y en todo este tiempo no hemos tenido ningún problema serio.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 1.89,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 1.85,
+        "tokens_generados": 128,
+        "tokens_por_s": 69.4,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario expresa satisfacción por el funcionamiento continuo de la plataforma durante dos años sin problemas significativos.",
+          "categoria": "otros",
+          "prioridad": "baja",
+          "producto": "plataforma",
+          "accion": "agradecer la retroalimentación positiva",
+          "sentimiento": "positivo",
+          "meta": {
+            "evidencia": "Llevamos ya dos años usando la plataforma a diario y en todo este tiempo no hemos tenido ningún problema serio.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_25",
+      "ground_truth_sha": "7a66a82de225",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.49,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.09,
+        "eval_s": 2.38,
+        "tokens_generados": 165,
+        "tokens_por_s": 69.2,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "Desde ayer por la tarde, el inicio de sesión con SSO de Google no funciona y redirige a una pantalla en blanco, afectando al departamento comercial completo.",
+          "categoria": "acceso",
+          "prioridad": "alta",
+          "producto": "SSO de Google",
+          "accion": "investigar el problema de autenticación con SSO de Google",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Desde ayer por la tarde el inicio de sesión con SSO de Google deja de funcionar: tras introducir las credenciales de Google, la página redirige a una pantalla completamente en blanco y se queda así.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.41,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.36,
+        "tokens_generados": 164,
+        "tokens_por_s": 69.4,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El inicio de sesión con SSO de Google no funciona desde el día anterior, redirigiendo a una pantalla en blanco. El departamento comercial completo está afectado.",
+          "categoria": "acceso",
+          "prioridad": "alta",
+          "producto": "SSO de Google",
+          "accion": "investigar el problema de autenticación con SSO de Google",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Desde ayer por la tarde el inicio de sesión con SSO de Google deja de funcionar: tras introducir las credenciales de Google, la página redirige a una pantalla completamente en blanco y se queda así.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_26",
+      "ground_truth_sha": "51e5be3baa5c",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.68,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.11,
+        "eval_s": 2.53,
+        "tokens_generados": 175,
+        "tokens_por_s": 69.0,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "La impresora Zebra ZD420 imprime con rayas horizontales desde la actualización del driver, afectando al etiquetado de salida de almacén. Se requiere solución inmediata.",
+          "categoria": "hardware",
+          "prioridad": "alta",
+          "producto": "impresora Zebra ZD420",
+          "accion": "revertir la actualización del driver de la impresora",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "La impresora de etiquetas Zebra ZD420 ha empezado a imprimir con rayas horizontales en todas las etiquetas desde que actualizamos el driver la semana pasada.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.58,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.53,
+        "tokens_generados": 175,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "La impresora Zebra ZD420 imprime con rayas horizontales desde la actualización del driver, afectando al etiquetado de salida de almacén. Se requiere solución inmediata.",
+          "categoria": "hardware",
+          "prioridad": "alta",
+          "producto": "impresora Zebra ZD420",
+          "accion": "revertir la actualización del driver de la impresora",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "La impresora de etiquetas Zebra ZD420 ha empezado a imprimir con rayas horizontales en todas las etiquetas desde que actualizamos el driver la semana pasada.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_27",
+      "ground_truth_sha": "60cb82afa725",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.29,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.09,
+        "eval_s": 2.18,
+        "tokens_generados": 151,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El buscador interno de documentos no encuentra resultados aunque los términos buscan aparecen en documentos existentes. Antes de la última actualización funcionaba correctamente.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "buscador interno",
+          "accion": "investigar el comportamiento del buscador interno tras la última actualización",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "El buscador interno de documentos no devuelve resultados aunque el término que busco aparece claramente en varios documentos que sé que existen.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.22,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.18,
+        "tokens_generados": 151,
+        "tokens_por_s": 69.4,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El buscador interno de documentos no encuentra resultados aunque los términos buscan aparecen en documentos existentes. Antes de la última actualización funcionaba correctamente.",
+          "categoria": "software",
+          "prioridad": "alta",
+          "producto": "buscador interno",
+          "accion": "investigar el comportamiento del buscador interno tras la última actualización",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "El buscador interno de documentos no devuelve resultados aunque el término que busco aparece claramente en varios documentos que sé que existen.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_28",
+      "ground_truth_sha": "efc4051010d3",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.59,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.11,
+        "eval_s": 2.46,
+        "tokens_generados": 170,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario reporta un fallo al subir archivos grandes, que falla alrededor del 60% de la subida. El impacto es específico para archivos de formación del equipo.",
+          "categoria": "software",
+          "prioridad": "media",
+          "producto": "subida de archivos",
+          "accion": "investigar el límite de subida para archivos grandes",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Cuando intentamos subir archivos de más de 500MB, la subida falla siempre en el mismo punto, alrededor del 60% del progreso, y hay que empezar de nuevo.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.5,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.46,
+        "tokens_generados": 170,
+        "tokens_por_s": 69.1,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario reporta un fallo al subir archivos grandes, que falla alrededor del 60% de la subida. El impacto es específico para archivos de formación del equipo.",
+          "categoria": "software",
+          "prioridad": "media",
+          "producto": "subida de archivos",
+          "accion": "investigar el límite de subida para archivos grandes",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Cuando intentamos subir archivos de más de 500MB, la subida falla siempre en el mismo punto, alrededor del 60% del progreso, y hay que empezar de nuevo.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_29",
+      "ground_truth_sha": "eb9ba662dd73",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.38,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.08,
+        "eval_s": 2.27,
+        "tokens_generados": 157,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario solicita confirmación sobre el estado de una solicitud de cambio de facturación de mensual a anual pendiente hace dos semanas.",
+          "categoria": "facturacion",
+          "prioridad": "baja",
+          "producto": "plan de facturación",
+          "accion": "revisar el estado de la solicitud de cambio de facturación",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Hace dos semanas solicitamos por correo el cambio de nuestra facturación de mensual a anual para aprovechar el descuento, y seguimos recibiendo el cargo mensual de siempre.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": false,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.33,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.26,
+        "tokens_generados": 157,
+        "tokens_por_s": 69.4,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario solicita confirmación sobre el estado de una solicitud de cambio de facturación de mensual a anual pendiente hace dos semanas.",
+          "categoria": "facturacion",
+          "prioridad": "baja",
+          "producto": "plan de facturación",
+          "accion": "revisar el estado de la solicitud de cambio de facturación",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Hace dos semanas solicitamos por correo el cambio de nuestra facturación de mensual a anual para aprovechar el descuento, y seguimos recibiendo el cargo mensual de siempre.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": false,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    },
+    {
+      "ticket": "ticket_30",
+      "ground_truth_sha": "2fada5af32d5",
+      "forzado": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.38,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.09,
+        "eval_s": 2.27,
+        "tokens_generados": 157,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario consulta si el plan Enterprise incluye soporte telefónico las 24 horas del día, 7 días a la semana.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "plan Enterprise",
+          "accion": "revisar las características del plan Enterprise",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Estamos valorando pasar al plan Enterprise y nos gustaría confirmar si incluye soporte telefónico disponible 24 horas los 7 días de la semana, o si el soporte fuera de horario laboral es solo por email.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "libre": {
+        "json_valido_a_la_primera": true,
+        "tipo_fallo": null,
+        "errores_schema": [],
+        "tiempo_s": 2.43,
+        "load_s": 0.0,
+        "prompt_eval_s": 0.02,
+        "eval_s": 2.39,
+        "tokens_generados": 166,
+        "tokens_por_s": 69.3,
+        "done_reason": "stop",
+        "texto_crudo": null,
+        "extraido": {
+          "resumen": "El usuario consulta si el plan Enterprise incluye soporte telefónico 24/7 o solo por correo electrónico fuera de horario laboral.",
+          "categoria": "consulta",
+          "prioridad": "baja",
+          "producto": "plan Enterprise",
+          "accion": "revisar las condiciones del plan Enterprise para el soporte telefónico",
+          "sentimiento": "neutro",
+          "meta": {
+            "evidencia": "Estamos valorando pasar al plan Enterprise y nos gustaría confirmar si incluye soporte telefónico disponible 24 horas los 7 días de la semana, o si el soporte fuera de horario laboral es solo por email.",
+            "omitidos": []
+          }
+        },
+        "puntuacion": {
+          "enum": {
+            "categoria": true,
+            "prioridad": true,
+            "sentimiento": true
+          },
+          "texto_libre_orientativo": {
+            "resumen": false,
+            "producto": false,
+            "accion": false
+          }
+        },
+        "calidad": {
+          "evidencia_literal": true,
+          "accion_relleno": false,
+          "accion_una_palabra": false
+        }
+      },
+      "error_llamada": null
+    }
+  ]
+}
