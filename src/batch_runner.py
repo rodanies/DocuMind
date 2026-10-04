@@ -109,6 +109,7 @@ def procesar_ticket(fichero: Path, prompt: Path | None, max_reintentos: int) -> 
         "modelo": ultima.modelo,
         "url": ultima.url,
         "prompt": res.prompt,
+        "prompt_sha": res.prompt_sha,
         "n_intentos": len(res.intentos),
         "reparacion": res.reparacion,
         "tiempo_s": tiempo,
@@ -166,9 +167,11 @@ def resumir(
         segunda es la comparable con el benchmark de una sola llamada.
       - tiempo_lote_s: reloj de pared del lote entero, con lectura y E/S
         incluidas, no solo la suma de tiempo_s de cada ticket.
-      - modelo / prompt / url: qué se usó en la corrida, para no tener que
-        abrir un JSON de ticket suelto para saberlo. Es una lista porque, si
-        alguien mezcla resultados de corridas distintas a mano, se nota.
+      - modelo / prompt / prompt_sha / url: qué se usó en la corrida, para no
+        tener que abrir un JSON de ticket suelto para saberlo. Es una lista
+        porque, si alguien mezcla resultados de corridas distintas a mano, se
+        nota. prompt_sha es la huella del prompt montado (plantilla + campos
+        del esquema): el nombre del fichero no distingue dos versiones.
 
     Los descartes de "lectura" y "modelo" no tienen tiempo_s (fallan antes
     de o durante la única medición de tiempo) y quedan fuera de las medias:
@@ -201,6 +204,7 @@ def resumir(
         "tiempo_lote_s": round(tiempo_lote_s, 1),
         "modelo": sorted({r["modelo"] for r in registros if "modelo" in r}),
         "prompt": sorted({r["prompt"] for r in registros if "prompt" in r}),
+        "prompt_sha": sorted({r["prompt_sha"] for r in registros if "prompt_sha" in r}),
         "url": sorted({r["url"] for r in registros if "url" in r}),
         "abortado": abortado,
     }
