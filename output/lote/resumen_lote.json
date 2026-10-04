@@ -2,10 +2,28 @@
   "total": 30,
   "procesados": 30,
   "por_resultado": {
-    "degradado": 3,
-    "ok": 27
+    "ok": 30
   },
   "descartados_por_etapa": {},
-  "reintentados": 4,
+  "reintentados": 2,
+  "recuperados_por_reintento": 2,
+  "avisos_por_tipo": {},
+  "reparaciones_por_tecnica": {},
+  "tiempo_medio_s": 2.73,
+  "tiempo_medio_sin_reintento_s": 2.6,
+  "tiempo_max_s": 5.24,
+  "tiempo_lote_s": 81.9,
+  "modelo": [
+    "qwen2.5:14b-instruct-q4_K_M"
+  ],
+  "prompt": [
+    "extraccion_v1.txt"
+  ],
+  "prompt_sha": [
+    "aa21a8c0ad16"
+  ],
+  "url": [
+    "http://ollama-amd.hydra-betta.ts.net:11434"
+  ],
   "abortado": null
 }

@@ -3,21 +3,22 @@
   "resultado": "ok",
   "avisos": [],
   "datos": {
-    "resumen": "El lector de código de barras Zebra DS2208 no es reconocido por los ordenadores conectados por USB, apareciendo como 'dispositivo desconocido'. Se necesita solucionar el problema de forma inmediata debido a la interrupción del proceso de recepción de mercancía.",
+    "resumen": "El lector de código de barras Zebra DS2208 no es reconocido por Windows en tres ordenadores, lo que interrumpe el proceso de recepción de mercancía.",
     "categoria": "hardware",
     "prioridad": "alta",
     "producto": "lector de código de barras",
-    "accion": "instalar los controladores adecuados para el lector de código de barras Zebra DS2208",
+    "accion": "revisar la configuración del driver del lector de código de barras en los ordenadores",
     "sentimiento": "neutro",
     "meta": {
-      "evidencia": "El lector de códigos de barras Zebra DS2208 que usamos en el almacén ha dejado de funcionar en los tres ordenadores donde lo probamos, conectado por USB. Windows no lo detecta en ninguno, aparece como 'dispositivo desconocido' en el administrador de dispositivos.",
+      "evidencia": "El lector de códigos de barras Zebra DS2208 que usamos en el almacén ha dejado de funcionar en los tres ordenadores donde lo probamos, conectado por USB. Windows no lo detecta en ninguno, aparece como \"dispositivo desconocido\" en el administrador de dispositivos.",
       "omitidos": []
     }
   },
   "modelo": "qwen2.5:14b-instruct-q4_K_M",
   "url": "http://ollama-amd.hydra-betta.ts.net:11434",
-  "prompt": "extraccion_v0.txt",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
   "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 3.63
+  "tiempo_s": 3.17
 }

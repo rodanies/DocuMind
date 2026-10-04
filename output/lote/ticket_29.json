@@ -3,10 +3,10 @@
   "resultado": "ok",
   "avisos": [],
   "datos": {
-    "resumen": "El usuario solicita confirmación sobre el estado de una solicitud de cambio de facturación de mensual a anual pendiente desde hace dos semanas.",
+    "resumen": "El usuario solicita confirmación sobre el estado de una solicitud de cambio de facturación de mensual a anual pendiente hace dos semanas.",
     "categoria": "facturacion",
     "prioridad": "baja",
-    "producto": "facturación",
+    "producto": "plan de facturación",
     "accion": "revisar el estado de la solicitud de cambio de facturación",
     "sentimiento": "neutro",
     "meta": {
@@ -16,8 +16,9 @@
   },
   "modelo": "qwen2.5:14b-instruct-q4_K_M",
   "url": "http://ollama-amd.hydra-betta.ts.net:11434",
-  "prompt": "extraccion_v0.txt",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
   "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 2.39
+  "tiempo_s": 2.38
 }

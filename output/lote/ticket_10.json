@@ -3,21 +3,22 @@
   "resultado": "ok",
   "avisos": [],
   "datos": {
-    "resumen": "El usuario pregunta cómo cambiar el idioma de la interfaz a español desde ajustes generales.",
+    "resumen": "El usuario pregunta cómo cambiar el idioma de la interfaz a español.",
     "categoria": "consulta",
     "prioridad": "baja",
     "producto": "configuración de idioma",
-    "accion": "explicar al usuario cómo cambiar el idioma en la configuración de la cuenta",
+    "accion": "indicar al usuario dónde cambiar el idioma en la configuración",
     "sentimiento": "neutro",
     "meta": {
-      "evidencia": "Es una pregunta rápida: ¿dónde puedo cambiar el idioma de la interfaz? Actualmente está en inglés y me gustaría cambiarlo a español.",
+      "evidencia": "¿dónde puedo cambiar el idioma de la interfaz?",
       "omitidos": []
     }
   },
   "modelo": "qwen2.5:14b-instruct-q4_K_M",
   "url": "http://ollama-amd.hydra-betta.ts.net:11434",
-  "prompt": "extraccion_v0.txt",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
   "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 2.2
+  "tiempo_s": 1.79
 }

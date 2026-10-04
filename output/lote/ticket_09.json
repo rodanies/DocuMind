@@ -3,21 +3,22 @@
   "resultado": "ok",
   "avisos": [],
   "datos": {
-    "resumen": "La aplicación se cierra constantemente, especialmente al subir archivos, lo que afecta el trabajo diario del usuario. El impacto es significativo debido a la pérdida de trabajo y la necesidad de una solución rápida.",
+    "resumen": "La aplicación se cierra constantemente cada pocos minutos, especialmente al subir fotos o documentos, lo que afecta el trabajo diario del usuario. El usuario ha actualizado y reinstalado la aplicación sin éxito.",
     "categoria": "software",
     "prioridad": "alta",
     "producto": "aplicación móvil",
-    "accion": "investigar los errores de cierre inesperado en la aplicación móvil",
+    "accion": "investigar fallos de la aplicación en dispositivos iOS",
     "sentimiento": "frustrado",
     "meta": {
-      "evidencia": "Llevo dos días con la aplicación cerrándose sola cada pocos minutos, sobre todo cuando intento subir una foto o un documento.",
+      "evidencia": "La app se cierra sola constantemente",
       "omitidos": []
     }
   },
   "modelo": "qwen2.5:14b-instruct-q4_K_M",
   "url": "http://ollama-amd.hydra-betta.ts.net:11434",
-  "prompt": "extraccion_v0.txt",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
   "n_intentos": 2,
   "reparacion": null,
-  "tiempo_s": 4.89
+  "tiempo_s": 4.27
 }

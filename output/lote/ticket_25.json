@@ -3,7 +3,7 @@
   "resultado": "ok",
   "avisos": [],
   "datos": {
-    "resumen": "Desde ayer por la tarde, el inicio de sesión con SSO de Google no funciona y redirige a una pantalla en blanco, afectando al departamento comercial completo.",
+    "resumen": "Desde ayer por la tarde, el inicio de sesión con SSO de Google no funciona y redirige a una pantalla en blanco, afectando al departamento comercial.",
     "categoria": "acceso",
     "prioridad": "alta",
     "producto": "SSO de Google",
@@ -16,8 +16,9 @@
   },
   "modelo": "qwen2.5:14b-instruct-q4_K_M",
   "url": "http://ollama-amd.hydra-betta.ts.net:11434",
-  "prompt": "extraccion_v0.txt",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
   "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 2.53
+  "tiempo_s": 2.49
 }

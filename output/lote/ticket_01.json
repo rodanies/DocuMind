@@ -1,9 +1,7 @@
 {
   "ticket": "ticket_01.txt",
-  "resultado": "degradado",
-  "avisos": [
-    "evidencia_literal"
-  ],
+  "resultado": "ok",
+  "avisos": [],
   "datos": {
     "resumen": "Marta G. no puede iniciar sesión en la plataforma desde ayer por la tarde y necesita acceso hoy mismo para enviar un informe a un cliente.",
     "categoria": "acceso",
@@ -12,14 +10,15 @@
     "accion": "revisar los permisos de acceso de Marta G.",
     "sentimiento": "frustrado",
     "meta": {
-      "evidencia": "Desde ayer por la tarde no consigo iniciar sesión en la plataforma. Necesito entrar hoy mismo porque tengo que enviar un informe a un cliente y todo está en la plataforma.",
+      "evidencia": "Desde ayer por la tarde no consigo iniciar sesión en la plataforma. Cuando introduzco mi usuario y contraseña me sale un mensaje de \"error de autenticación\" aunque estoy seguro de que los datos son correctos, porque los tengo guardados en el gestor de contraseñas.",
       "omitidos": []
     }
   },
   "modelo": "qwen2.5:14b-instruct-q4_K_M",
   "url": "http://ollama-amd.hydra-betta.ts.net:11434",
-  "prompt": "extraccion_v0.txt",
-  "n_intentos": 2,
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
+  "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 4.77
+  "tiempo_s": 5.24
 }

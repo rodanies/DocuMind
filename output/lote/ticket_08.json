@@ -3,7 +3,7 @@
   "resultado": "ok",
   "avisos": [],
   "datos": {
-    "resumen": "El equipo de Nébula Studios consulta sobre la integración con Slack en el plan Business, preguntando si permite notificaciones en canales específicos y si hay límite de usuarios para la integración. Esto es un factor importante para su decisión de contratar el plan.",
+    "resumen": "El equipo de Nébula Studios consulta sobre la integración con Slack en el plan Business, preguntando si se pueden recibir notificaciones en canales específicos y si hay límite de usuarios para esta funcionalidad.",
     "categoria": "consulta",
     "prioridad": "baja",
     "producto": "integración con Slack",
@@ -16,8 +16,9 @@
   },
   "modelo": "qwen2.5:14b-instruct-q4_K_M",
   "url": "http://ollama-amd.hydra-betta.ts.net:11434",
-  "prompt": "extraccion_v0.txt",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
   "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 3.01
+  "tiempo_s": 2.84
 }

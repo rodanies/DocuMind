@@ -3,10 +3,10 @@
   "resultado": "ok",
   "avisos": [],
   "datos": {
-    "resumen": "El usuario no puede iniciar sesión como administrador debido a un error 403 'Acceso denegado', a pesar de haber reseteado la contraseña. El acceso es necesario hoy para aprobar permisos pendientes.",
+    "resumen": "El usuario no puede acceder como administrador debido a un error 403 'Acceso denegado' después de cambiar la contraseña, con un plazo de hoy para aprobar permisos pendientes.",
     "categoria": "acceso",
     "prioridad": "alta",
-    "producto": "iniciar sesión",
+    "producto": "inici sesión",
     "accion": "revisar los permisos del usuario en el sistema",
     "sentimiento": "frustrado",
     "meta": {
@@ -16,8 +16,9 @@
   },
   "modelo": "qwen2.5:14b-instruct-q4_K_M",
   "url": "http://ollama-amd.hydra-betta.ts.net:11434",
-  "prompt": "extraccion_v0.txt",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
   "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 3.19
+  "tiempo_s": 2.86
 }

@@ -3,11 +3,11 @@
   "resultado": "ok",
   "avisos": [],
   "datos": {
-    "resumen": "El usuario reporta que la subida de archivos grandes de más de 500MB falla alrededor del 60% del progreso, afectando especialmente al subir vídeos de formación. El impacto se refiere a la dificultad en la subida de estos archivos específicos.",
+    "resumen": "El usuario reporta que la subida de archivos grandes de más de 500MB falla alrededor del 60% del progreso, afectando especialmente al subir vídeos de formación. El problema no ocurre con archivos más pequeños.",
     "categoria": "software",
-    "prioridad": "media",
+    "prioridad": "alta",
     "producto": "subida de archivos",
-    "accion": "investigar el límite de tamaño de archivo en la configuración del sistema",
+    "accion": "investigar el límite de tamaño de archivo en la subida",
     "sentimiento": "neutro",
     "meta": {
       "evidencia": "Cuando intentamos subir archivos de más de 500MB, la subida falla siempre en el mismo punto, alrededor del 60% del progreso, y hay que empezar de nuevo.",
@@ -16,8 +16,9 @@
   },
   "modelo": "qwen2.5:14b-instruct-q4_K_M",
   "url": "http://ollama-amd.hydra-betta.ts.net:11434",
-  "prompt": "extraccion_v0.txt",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
   "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 3.01
+  "tiempo_s": 2.82
 }

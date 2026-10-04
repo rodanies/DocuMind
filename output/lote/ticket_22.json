@@ -7,7 +7,7 @@
     "categoria": "facturacion",
     "prioridad": "baja",
     "producto": "factura",
-    "accion": "explicar la diferencia en el IVA en la factura",
+    "accion": "explicar la diferencia en el IVA de la factura al usuario",
     "sentimiento": "neutro",
     "meta": {
       "evidencia": "Revisando la última factura he visto que el IVA aplicado es distinto al de las facturas de meses anteriores, aunque el servicio contratado no ha cambiado.",
@@ -16,8 +16,9 @@
   },
   "modelo": "qwen2.5:14b-instruct-q4_K_M",
   "url": "http://ollama-amd.hydra-betta.ts.net:11434",
-  "prompt": "extraccion_v0.txt",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
   "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 2.34
+  "tiempo_s": 2.36
 }

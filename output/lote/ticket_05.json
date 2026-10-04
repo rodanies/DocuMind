@@ -3,7 +3,7 @@
   "resultado": "ok",
   "avisos": [],
   "datos": {
-    "resumen": "El usuario reporta que los informes exportados a PDF desde el panel de analíticas aparecen en blanco, sin contenido, desde hace dos días. El problema afecta la capacidad del usuario para cumplir con sus obligaciones semanales.",
+    "resumen": "El usuario reporta que los informes exportados a PDF desde el panel de analíticas aparecen en blanco, sin contenido, desde hace dos días. El problema afecta la capacidad de enviar informes a su equipo semanalmente.",
     "categoria": "software",
     "prioridad": "alta",
     "producto": "exportación PDF",
@@ -16,8 +16,9 @@
   },
   "modelo": "qwen2.5:14b-instruct-q4_K_M",
   "url": "http://ollama-amd.hydra-betta.ts.net:11434",
-  "prompt": "extraccion_v0.txt",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
   "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 2.6
+  "tiempo_s": 2.57
 }

@@ -1,25 +1,24 @@
 {
   "ticket": "ticket_20.txt",
-  "resultado": "degradado",
-  "avisos": [
-    "evidencia_literal"
-  ],
+  "resultado": "ok",
+  "avisos": [],
   "datos": {
     "resumen": "El usuario reporta que las tablas en el informe PDF generado desde la plataforma están cortadas y algunos datos numéricos no se muestran completos, pidiendo que se solucione antes de fin de mes.",
     "categoria": "software",
     "prioridad": "alta",
     "producto": "exportación PDF",
-    "accion": "investigar el motivo de la cortadura de tablas en el informe PDF",
+    "accion": "investigar el motivo del corte de tablas en la exportación PDF",
     "sentimiento": "neutro",
     "meta": {
-      "evidencia": "Cuando genero el informe mensual en PDF desde la plataforma, varias de las tablas aparecen cortadas por el margen derecho y algunos datos numéricos no se muestran completos. Necesitaría que se solucionara antes de fin de mes porque este informe se lo enviamos a dirección.",
+      "evidencia": "Cuando genero el informe mensual en PDF desde la plataforma, varias de las tablas aparecen cortadas por el margen derecho y algunos datos numéricos no se muestran completos.",
       "omitidos": []
     }
   },
   "modelo": "qwen2.5:14b-instruct-q4_K_M",
   "url": "http://ollama-amd.hydra-betta.ts.net:11434",
-  "prompt": "extraccion_v0.txt",
-  "n_intentos": 2,
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
+  "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 6.24
+  "tiempo_s": 2.67
 }

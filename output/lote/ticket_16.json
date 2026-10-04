@@ -3,11 +3,11 @@
   "resultado": "ok",
   "avisos": [],
   "datos": {
-    "resumen": "El usuario pregunta por la posibilidad de exportar el historial de tickets a CSV para análisis interno, sin impacto ni urgencia.",
+    "resumen": "El usuario pregunta por la posibilidad de exportar el historial de tickets a CSV para análisis interno, sin urgencia.",
     "categoria": "consulta",
     "prioridad": "baja",
-    "producto": "exportación de datos",
-    "accion": "informar sobre la funcionalidad de exportación de datos",
+    "producto": "exportación de historial",
+    "accion": "informar sobre opciones de exportación de historial",
     "sentimiento": "neutro",
     "meta": {
       "evidencia": "Nos gustaría saber si existe alguna forma de exportar el historial completo de tickets de soporte a un fichero CSV.",
@@ -16,8 +16,9 @@
   },
   "modelo": "qwen2.5:14b-instruct-q4_K_M",
   "url": "http://ollama-amd.hydra-betta.ts.net:11434",
-  "prompt": "extraccion_v0.txt",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
   "n_intentos": 1,
   "reparacion": null,
-  "tiempo_s": 2.13
+  "tiempo_s": 2.05
 }

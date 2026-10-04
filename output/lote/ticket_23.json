@@ -3,11 +3,11 @@
   "resultado": "ok",
   "avisos": [],
   "datos": {
-    "resumen": "El usuario solicita información sobre el límite de peticiones por minuto o por día en la API para el plan contratado.",
+    "resumen": "El usuario solicita información sobre el límite de peticiones de la API para el plan que tienen contratado.",
     "categoria": "consulta",
     "prioridad": "baja",
     "producto": "API",
-    "accion": "revisar los límites de peticiones de la API para el plan contratado",
+    "accion": "informar sobre el límite de peticiones del plan contratado",
     "sentimiento": "neutro",
     "meta": {
       "evidencia": "Estamos integrando vuestra API en nuestro sistema interno y no encontramos en la documentación si existe un límite de peticiones por minuto o por día.",
@@ -16,8 +16,9 @@
   },
   "modelo": "qwen2.5:14b-instruct-q4_K_M",
   "url": "http://ollama-amd.hydra-betta.ts.net:11434",
-  "prompt": "extraccion_v0.txt",
-  "n_intentos": 1,
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
+  "n_intentos": 2,
   "reparacion": null,
-  "tiempo_s": 2.3
+  "tiempo_s": 4.82
 }
