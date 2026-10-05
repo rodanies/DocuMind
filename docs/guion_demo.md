@@ -1,6 +1,6 @@
 # Guion de la demo — DocuMind (≈ 10 min)
 
-Demo en directo ante 4i, **miércoles 7/10** (hito, presencial). El mismo guion sirve para la presentación final del **miércoles 14/10**. **Borrador de Antonio (rol C): el reparto de quién habla es una propuesta, hay que acordarlo entre los tres.** Las celdas marcadas «(rellenar tras el ensayo)» se completan con lo que salga de verdad en el ensayo del martes 6, no antes. **No se promete ningún valor concreto de los enums: con el servidor compartido la salida puede cambiar entre el ensayo y el directo, y se enseña lo que salga en el ensayo.**
+Demo en directo ante 4i, **miércoles 7/10** (hito, presencial). El mismo guion sirve para la presentación final del **miércoles 14/10**. **Borrador de Antonio (rol C): el reparto de quién habla es una propuesta, hay que acordarlo entre los tres.** Las celdas marcadas «(rellenar tras el ensayo)» se completan con lo que salga de verdad en el ensayo del martes 6, no antes. **Ensayo y demo con el servidor en exclusiva (`NUM_PARALLEL=1`): la salida es determinista y el directo repite el ensayo. Aun así no se promete ningún valor concreto de los enums: se enseña lo que salga en el ensayo.**
 
 ## Idea que queremos que se lleven
 
@@ -46,7 +46,7 @@ Los tickets `demo_01`, `demo_04` y `demo_06` tienen `prioridad: media` en el gro
 | `demo_04` | `media` | (rellenar tras el ensayo) |
 | `demo_06` | `media` | (rellenar tras el ensayo) |
 
-Qué decir: «en los 30 tickets falla de forma sistemática, y esto importa porque `media` es el nivel que ordena una cola de soporte. Probamos una descripción más estricta de `media` y no mejora (22/30 frente a 23/30 con el ground truth revisado): el modelo no aplica un criterio que ya está escrito». Si en el ensayo acierta alguno, decirlo igual y recordar que con 3 tickets no se concluye nada.
+Qué decir: «en los 30 tickets falla de forma sistemática, y esto importa porque `media` es el nivel que ordena una cola de soporte. En un sondeo con una descripción más estricta de `media` no mejora (22/30 frente a 23/30 con el ground truth revisado): el modelo no aplica un criterio que ya está escrito». Si en el ensayo acierta alguno, decirlo igual y recordar que con 3 tickets no se concluye nada.
 
 ## Resultados de la semana 3 (7:00–8:30)
 
@@ -65,7 +65,7 @@ Decir siempre, junto a la tabla:
 
 - El ground truth partió de un borrador de Claude, revisado a mano: la ventaja de Claude es una **cota superior**.
 - Claude corrió en Claude Desktop, una sola vez, sin control de temperatura; el local es determinista.
-- 30 tickets: un ticket son 3,3 puntos porcentuales. Lo sólido es `prioridad` (5 tickets de diferencia).
+- 30 tickets: un ticket son 3,3 puntos porcentuales. Lo sólido es `prioridad` (5 tickets de diferencia): en tres variantes neutras del prompt los enums se mueven 1-2 tickets y la diferencia con Claude (≥3 tickets) se mantiene en todas.
 
 ## Antes de la demo (lista de comprobación)
 
