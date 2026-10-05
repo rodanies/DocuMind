@@ -1,6 +1,6 @@
 # Guion de la demo — DocuMind (≈ 10 min)
 
-Demo en directo ante 4i, miércoles 14/10, presencial. **Borrador de Antonio (rol C): los reparto de quién habla son una propuesta, hay que acordarlos entre los tres.** Las celdas marcadas «(rellenar tras el ensayo)» se completan con lo que salga de verdad en la ventana de medición y en el ensayo, no antes.
+Demo en directo ante 4i, **miércoles 7/10** (hito, presencial). El mismo guion sirve para la presentación final del **miércoles 14/10**. **Borrador de Antonio (rol C): el reparto de quién habla es una propuesta, hay que acordarlo entre los tres.** Las celdas marcadas «(rellenar tras el ensayo)» se completan con lo que salga de verdad en el ensayo del martes 6, no antes. **No se promete ningún valor concreto de los enums: con el servidor compartido la salida puede cambiar entre el ensayo y el directo, y se enseña lo que salga en el ensayo.**
 
 ## Idea que queremos que se lleven
 
@@ -17,7 +17,7 @@ Demo en directo ante 4i, miércoles 14/10, presencial. **Borrador de Antonio (ro
 | 2:30–5:30 | **Demo en directo** | Ángela lanza, Antonio comenta | Ver «Demo en directo» abajo. |
 | 5:30–7:00 | **El caso honesto: `prioridad: media`** | Antonio | Ver «Caso `media`» abajo. |
 | 7:00–8:30 | **Resultados de la semana 3** | Antonio | Tabla de abajo, con los sesgos dichos en voz alta. |
-| 8:30–9:30 | **Límites y siguientes pasos** | Daniel | Lo que no se midió, qué se puede mejorar (descripción de `prioridad` en el esquema). |
+| 8:30–9:30 | **Límites y siguientes pasos** | Daniel | Lo que no se midió y lo que se probó: una descripción más estricta de `media` en el esquema no mejora el resultado (ver «Caso `media`»). |
 | 9:30–10:00 | **Cierre y preguntas** | Todos | |
 
 ## Demo en directo (2:30–5:30)
@@ -30,15 +30,15 @@ python src/batch_runner.py data/demo/tickets --salida output/demo
 
 Son 6 tickets a ~2,5 s cada uno: caben en directo, unos 15 s. Después se abre `output/demo/` y se enseña:
 
-1. `demo_03.pdf` → su JSON. Es el ticket que entra como PDF: se ve el PDF y el JSON al lado. Ticket urgente (TPV caído), esperado `hardware` · `critica` · `frustrado`.
-2. `demo_05.json` → una **consulta** sin problema técnico: esperado `consulta` · `baja`. Sirve para decir que el modelo distingue «pregunta» de «incidencia».
+1. `demo_03.pdf` → su JSON. Es el ticket que entra como PDF: se ve el PDF y el JSON al lado. Ticket urgente (TPV caído); en el ground truth es `critica`.
+2. `demo_05.json` → una pregunta sin urgencia (licencias e importes del plan); en el ground truth es `consulta` · `baja`. **Mensaje:** «distingue una urgencia (`demo_03`) de una pregunta sin urgencia (`demo_05`)», es decir, el contraste está en `prioridad`. Si en el ensayo `demo_05` sale con otra categoría (por ejemplo `facturacion` en lugar de `consulta`), contarlo con naturalidad: pregunta por licencias e importes, así que es una confusión razonable; no se enseña como «distingue pregunta de incidencia». Qué versión se usa se decide tras el ensayo del martes 6.
 3. `resumen_lote.json` → contadores del lote (cuántos `ok`, `degradado`, descartados).
 
 Mostrar siempre el campo `meta.evidencia`: el fragmento literal del ticket que justifica la extracción. Es lo que permite comprobar que no se inventa nada.
 
 ## Caso `media` (5:30–7:00)
 
-Los tickets `demo_01`, `demo_04` y `demo_06` tienen `prioridad: media` en el ground truth. En la medición oficial (30 tickets) el modelo local **no devolvió `media` en ninguno de los 7 tickets que la tenían**: subió 6 a `alta` y bajó 1 a `baja`. Enseñar la salida de esos tres frente al ground truth:
+Los tickets `demo_01`, `demo_04` y `demo_06` tienen `prioridad: media` en el ground truth. En la medición oficial (30 tickets) el modelo local **no devolvió `media` en ninguno de los 7 tickets que la tenían**: subió 6 a `alta` y bajó 1 a `baja`. Eso es en los 30 tickets: **en la demo puede acertar alguno** (en la prueba del sábado acertó `demo_06`, y puso `media` en `demo_02`, cuyo ground truth es `baja`). No se dice «falla siempre»; se enseña lo que salga en el ensayo, frente al ground truth:
 
 | Ticket | Ground truth | Salida del modelo local |
 | --- | --- | --- |
@@ -46,7 +46,7 @@ Los tickets `demo_01`, `demo_04` y `demo_06` tienen `prioridad: media` en el gro
 | `demo_04` | `media` | (rellenar tras el ensayo) |
 | `demo_06` | `media` | (rellenar tras el ensayo) |
 
-Qué decir: «aquí falla, de forma sistemática, y esto importa porque `media` es el nivel que ordena una cola de soporte. Es el primer candidato de mejora: los criterios de `media` en la descripción de `prioridad` del esquema». Si en el ensayo acierta alguno, decirlo igual y recordar que con 3 tickets no se concluye nada.
+Qué decir: «en los 30 tickets falla de forma sistemática, y esto importa porque `media` es el nivel que ordena una cola de soporte. Probamos una descripción más estricta de `media` y no mejora (22/30 frente a 23/30 con el ground truth revisado): el modelo no aplica un criterio que ya está escrito». Si en el ensayo acierta alguno, decirlo igual y recordar que con 3 tickets no se concluye nada.
 
 ## Resultados de la semana 3 (7:00–8:30)
 
@@ -72,7 +72,7 @@ Decir siempre, junto a la tabla:
 - [ ] Servidor AMD en exclusiva y Tailscale conectado en el portátil de la demo.
 - [ ] Venv activado, variables `DOCUMIND_OLLAMA_URL` y `DOCUMIND_MODEL` exportadas (probar con un solo ticket).
 - [ ] `python -m pytest` en verde.
-- [ ] Ensayo completo con cronómetro, como mínimo dos días antes del 14 (fecha por confirmar), y **guardar la salida del ensayo** en `output/demo_ensayo/` (para el plan B).
+- [ ] Ensayo completo con cronómetro el **martes 6**, y **guardar la salida del ensayo** en `output/demo_ensayo/` (para el plan B). Rellenar la tabla de `media` y decidir la versión del ejemplo de `demo_05` con esa salida.
 - [ ] Terminal con letra grande, un solo comando preparado para pegar.
 - [ ] Este guion impreso o en el móvil.
 
@@ -91,5 +91,5 @@ Decir siempre, junto a la tabla:
 
 - Quién habla en cada bloque (la tabla es una propuesta).
 - Si se enseña el nodo Mac como plan B en vivo o solo se menciona.
-- Si hay schema v2 congelado (Daniel avisa antes del sábado): en ese caso se actualizan los números de «Resultados» tras repetir la comparación de Claude con el mismo procedimiento.
+- No hay schema v2: los números de «Resultados» son los de v1 con el ground truth revisado.
 - Formato del informe final (Ángela) para añadir un minuto de «qué se entrega».
