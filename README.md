@@ -4,8 +4,6 @@ Pipeline de NLP que extrae información estructurada de tickets de soporte técn
 
 Proyecto FullStack · Empresa colaboradora: 4i Intelligent Insights.
 
-> 📌 Este README se completa de forma incremental a lo largo de las 4 semanas. Las secciones marcadas `<TBD>` se rellenan cuando el equipo cierre la decisión correspondiente (ver `documind.md`, apartado "Decisiones aún abiertas").
-
 ---
 
 ## 1. Qué hace
@@ -118,7 +116,38 @@ El resultado se guarda por el nombre del fichero sin extensión: `ticket_01.txt`
 
 ## 6. Decisión de arquitectura
 
-`<TBD — Semana 4>`
+**El motor de producción es un modelo local (Qwen2.5-14B-Instruct Q4) servido con Ollama en hardware propio. Claude se usa solo como referencia para medir. Con un JSON siempre válido, el modelo local basta para estructurar los tickets, clasificarlos y citar la evidencia. No basta para graduar la prioridad: no distingue `media` de `alta`.**
+
+### Por qué local
+
+- **Los tickets no salen de la infraestructura del equipo en producción.** El servidor solo es accesible por Tailscale y el puerto 11434 no se expone a internet (sección 7).
+- **Sin coste por llamada**, a unos 2,5 s por documento en una RX 7900XTX (2,73 s de media con reintentos incluidos en el lote de 30 del 4/10).
+- **El 14B frente al 32B:** el mismo 100 % de JSON válido, una precisión equivalente y el doble de rápido (2,55 s frente a 5,01 s). Sin gramática, el 14B fue más fiable (10/10 frente a 9/10). Detalle en `documind.md`.
+- **JSON Schema (`format`) frente a tool calling:** un 46 % menos de tokens de entrada en la misma llamada. Además, 0 JSON inválidos en todas las corridas de 30 tickets, también sin gramática, así que la alternativa no ha hecho falta.
+- **El coste de ir en local es la capa de robustez**, que con una API comercial sería más fina: reparación de JSON, puerta de calidad (evidencia literal, acción no vacía), reintentos con corrección y estados `ok` / `degradado` / `descartado`. En el lote de 30 del 4/10: 30/30 `ok`, con 2 tickets recuperados por reintento.
+
+### Dónde se apoya en Claude
+
+Claude no procesa tickets en producción. Interviene en dos puntos, siempre fuera del pipeline:
+
+1. **Borrador del ground truth.** Claude propuso una primera versión, que se revisó y corrigió a mano. La referencia es la versión revisada, no el borrador.
+2. **Referencia de la comparativa.** Claude procesó los mismos 30 tickets con exactamente el mismo esquema y el mismo prompt que el modelo local (huella `aa21a8c0ad16`), para que la comparación mida el modelo y no las instrucciones.
+
+### Qué dice la comparativa
+
+Cifras completas y sesgos en la sección 8. Lo esencial:
+
+| 30 tickets | Local (producción) | Claude |
+| --- | --- | --- |
+| JSON válido a la primera | 30/30 | 30/30 |
+| `categoria` | 93,3 % | 100 % |
+| `prioridad` | 76,7 % | 93,3 % |
+| `sentimiento` | 80,0 % | 100 % |
+| Evidencia literal | 29/30 | 30/30 |
+
+- **La única diferencia sólida es `prioridad`.** Con tres variantes neutras del prompt, los enums del modelo local se mueven 1 o 2 tickets, pero la distancia con Claude en `prioridad` se mantiene en al menos 3 tickets en todas. Con el prompt de producción, el modelo no devuelve `media` en ninguno de los 7 tickets que la tienen, y en un sondeo una descripción más estricta de `media` no lo corrigió.
+- **La ventaja de Claude es una cota superior:** el ground truth partió de un borrador suyo.
+- **Consecuencia práctica:** en una cola de soporte, una `alta` del modelo local puede ser una `media`. Los tickets `baja` y `critica` del dataset se aciertan todos (11/11 y 1/1), aunque una `baja` del modelo también puede ser una `media` (`ticket_29`).
 
 ## 7. Infraestructura — guía de reproducción del entorno
 
