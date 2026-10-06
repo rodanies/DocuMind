@@ -174,7 +174,7 @@ La comparativa con Claude está en el README, sección 8.
 
 ### ✅ Vía de salida estructurada (Semana 3): se mantiene `format`; la alternativa no se prueba
 
-El enunciado pide probar la alternativa (tool calling) solo si la vía elegida no rinde. **No se ha dado el caso.** Hay 0 JSON inválidos en todas las corridas de la Semana 3: 30/30 en modo forzado y también en modo libre, sin gramática, con las tres configuraciones. No ha aparecido ningún fallo atribuible a la gramática, y tool calling costaba un 46 % más de tokens de entrada (Semana 1). Se reabriría si los tickets nuevos de la demo produjeran fallos de estructura.
+El enunciado pide probar la alternativa (tool calling) solo si la vía elegida no rinde. **No se ha dado el caso.** Hay 0 JSON inválidos en todas las corridas de la Semana 3: 30/30 en modo forzado y también en modo libre, sin gramática, con las tres configuraciones. No ha aparecido ningún fallo atribuible a la gramática, y tool calling costaba un 85 % más de tokens de entrada (Semana 1: 2.928 frente a 1.585). Se reabriría si los tickets nuevos de la demo produjeran fallos de estructura.
 
 ### ⚠️ Semana 4: `prioridad: media`, limitación conocida (se mantiene el esquema v1)
 
@@ -321,7 +321,7 @@ Y un añadido propio de esta versión: **no escondáis la degradación del model
  
 **Decisiones cerradas en la Semana 1:** modelo (Qwen2.5-14B-Instruct Q4) y vía de salida estructurada (JSON Schema con `format`).
 
-**Decisiones cerradas en la Semana 2:** `num_ctx = 4096`, el mismo valor en el cliente y en el benchmark. El prompt más largo ocupa 1630 tokens y la salida ronda los 200; con `num_predict = 1024` el techo son ~2650 tokens. La razón es que no hace falta más, no la VRAM: subir a 8192 duplicaría el KV cache (de 2,25 a 4,50 GiB con los tres slots de `OLLAMA_NUM_PARALLEL=3`), que aún cabría en la 7900XTX. Se reabre si algún ticket del dataset ampliado se acerca a los 3000 tokens de prompt. **Re-verificado con los 30 tickets:** el más largo sigue siendo `ticket_03` (612 caracteres; ninguno de los 20 nuevos lo supera), que ocupa 1630 tokens de prompt, y el lote completo se procesó sin que saltara la guarda de truncado. No se reabre.
+**Decisiones cerradas en la Semana 2:** `num_ctx = 4096`, el mismo valor en el cliente y en el benchmark. El prompt más largo ocupa 1630 tokens y la salida ronda los 200; con `num_predict = 1024` el techo son ~2650 tokens. La razón es que no hace falta más, no la VRAM: subir a 8192 duplicaría el KV cache (de 2,25 a 4,50 GiB con los tres slots de `OLLAMA_NUM_PARALLEL=3`), que aún cabría en la 7900XTX. Se reabre si algún ticket del dataset ampliado se acerca a los 3000 tokens de prompt. **Re-verificado con los 30 tickets:** el más largo sigue siendo `ticket_03` (612 caracteres; ninguno de los 20 nuevos lo supera), que ocupa 1630 tokens de prompt, y el lote completo se procesó sin que saltara la guarda de truncado. No se reabre. **Actualización (Semana 4):** con el esquema de la Semana 3, más largo en sus descripciones, el mismo ticket ocupa 1678 tokens (benchmarks del 28/9 y del 4/10) y el techo sube a ~2700. La decisión no cambia.
 
 **Decisiones aún abiertas:** campos exactos del esquema (hay una versión en `documind_schema.json`, con ground truth de 10 tickets validado contra ella) y tamaño de la muestra para la comparativa.
  

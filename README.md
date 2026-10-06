@@ -19,7 +19,7 @@ Recibe tickets de soporte técnico sin estructurar (`.txt`, `.pdf`) desde una ca
 | Servidor de inferencia | Ollama, servidor principal (Ryzen 7 5800X3D · RX 7900XTX 24GB · Linux/ROCm) |
 | Nodo secundario | MacBook M2 Max (macOS · MLX/llama.cpp) — iteración y respaldo |
 | Acceso remoto | Tailscale (red privada; puerto 11434 nunca expuesto a internet) |
-| Modelo de referencia | Claude API (Sonnet) — ground truth y validación cruzada |
+| Modelo de referencia | Claude Sonnet 5, en Claude Desktop (no por API) — borrador del ground truth y referencia de la comparativa (sección 8) |
 
 ## 3. Esquema de extracción
 
@@ -158,7 +158,7 @@ Estado de verificación (Semana 1):
 - El servidor responde por Tailscale desde los equipos de Ángela y Antonio.
 - Ángela ha ejecutado el runbook, con lo que el procedimiento ya no depende solo de Daniel.
 
-`num_ctx` = **4096**, mismo valor en el cliente y en el benchmark (Semana 2). El prompt más largo medido ocupa 1630 tokens y la salida ronda los 200, así que con `num_predict = 1024` el techo son ~2650 y sobra margen; la guarda `truncado_sospechoso` avisa si un ticket nuevo se acerca al límite, y ese ticket queda como `degradado`, no como bueno. Hace falta: con `num_ctx = 512` el modelo vio 258 de 1630 tokens y aun así devolvió un JSON conforme al esquema. No se sube a 8192 porque no hace falta, no por VRAM: el KV cache pasaría de 2,25 a 4,50 GiB (el coste por token se paga tres veces, una por slot de `OLLAMA_NUM_PARALLEL=3`) y aun así cabría en los 24 GB. Medición en el runbook, §7.1.
+`num_ctx` = **4096**, mismo valor en el cliente y en el benchmark (Semana 2). El prompt más largo medido ocupa 1678 tokens con el esquema actual y la salida ronda los 200, así que con `num_predict = 1024` el techo son ~2700 y sobra margen; la guarda `truncado_sospechoso` avisa si un ticket nuevo se acerca al límite, y ese ticket queda como `degradado`, no como bueno. Hace falta: con `num_ctx = 512` el modelo vio 258 de los 1630 tokens del prompt de entonces y aun así devolvió un JSON conforme al esquema. No se sube a 8192 porque no hace falta, no por VRAM: el KV cache pasaría de 2,25 a 4,50 GiB (el coste por token se paga tres veces, una por slot de `OLLAMA_NUM_PARALLEL=3`) y aun así cabría en los 24 GB. Medición en el runbook, §7.1.
 
 ### Concordancia entre nodos (Semana 2)
 
