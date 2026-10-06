@@ -209,6 +209,21 @@ Consecuencias prácticas:
 
 **Revisión del ground truth (2/10/2026).** Los GT de los tickets 13, 20 y 27 estaban pendientes de revisión humana. El 13 y el 27 pasan de `media` a `alta` y el 20 se confirma en `media`. Las cifras de `prioridad` de esta tabla están recalculadas con ese GT sobre las mismas salidas, sin volver a ejecutar los modelos. Los ficheros de resultados originales del 28/9 conservan las cifras con el GT anterior (70,0 % en local y 86,7 % en Claude).
 
+**Sensibilidad al prompt (4/10/2026).** Con el protocolo §7 la salida es determinista: el 4/10 la v1 se volvió a ejecutar y sus 60 salidas (30 tickets × 2 modos) salieron idénticas carácter a carácter a las del 28/9. Repetir una corrida no mide nada, así que se midieron tres variantes neutras del prompt. Cada una cambia una sola cosa respecto a la v1 y ninguna cambia lo que se pide:
+
+| Modo forzado, 30 tickets | Huella | `categoria` | `prioridad` | `sentimiento` | Evidencia literal |
+| --- | --- | --- | --- | --- | --- |
+| v1 (producción) | `aa21a8c0ad16` | 93,3 % | 76,7 % | 80,0 % | 29/30 |
+| Orden: la regla de `prioridad` y `sentimiento`, al final | `33ff44442fb0` | 93,3 % | 83,3 % | 80,0 % | 28/30 |
+| Formato: viñetas en vez de números | `d78121a4fc2b` | 93,3 % | 76,7 % | 80,0 % | 29/30 |
+| Paráfrasis: el mismo contenido con otras palabras | `d67081e114fb` | 93,3 % | 80,0 % | 76,7 % | 29/30 |
+
+- **`categoria` no cambia en ningún ticket.** `prioridad` cambia en 2: el 21 pasa a `media` con la variante de orden, y el 28 con las de orden y paráfrasis, como dice el GT y `sentimiento` en 3 (el 05, el 18 y el 19, en las dos direcciones). Son siempre los mismos tickets límite. Los tres de `sentimiento` ya cambiaban entre los prompts v0 y v1 el 28/9.
+- **Una diferencia de 1 o 2 tickets entre configuraciones está dentro de lo que mueve un prompt neutro**, y no es una señal. En cambio, la distancia con Claude en `prioridad` se mantiene en al menos 3 tickets con las cuatro versiones (de 3 a 5, también en modo libre).
+- **No se adopta la variante de orden** aunque saque más en `prioridad`. Elegir un prompt por su resultado en el mismo conjunto con el que se evalúa sería ajustarlo a estos 30 tickets.
+
+Corridas: `benchmarks/results_qwen2.5_14b-instruct-q4_K_M_amd_extraccion_v1*_20261004-*.json`. Para compararlas: `python benchmarks/benchmark_model.py --comparar <corridas>`.
+
 **Cómo leer la ventaja de Claude.** Es una cota superior, no una medida limpia:
 - **El ground truth partió de un borrador de Claude**, revisado a mano después. Se nota en las cifras: Claude saca un 100 % en `categoria` y `sentimiento`, y sus evidencias miden de media 15,8 palabras, frente a 16,9 en el ground truth y 28,6 en el modelo local.
 - **La puntuación a ciegas lo es solo en parte.** Cada ticket aparece dos veces, y el estilo de Claude es el del ground truth.
@@ -217,7 +232,7 @@ Consecuencias prácticas:
 
 **Lo que no se midió.** El lote de 30 tickets a través del pipeline completo (reintentos, reparaciones y descartes por etapa) no se pasó en la ventana de medición del 28/9. Queda para la Semana 4. El último lote procesado es el de la Semana 2 (27 `ok`, 3 `degradado`, 0 descartados), con el esquema y el prompt anteriores.
 
-El refinado del esquema de esta semana y su efecto medido están en `documind.md`, "Semana 3: esquema v1 y medición oficial".
+El refinado del esquema de la Semana 3 y su efecto medido están en `documind.md`, "Semana 3: esquema v1 y medición oficial".
 
 ## 9. Estructura del repositorio
 
@@ -230,7 +245,7 @@ documind/
 └── tests/          # Tests de reparación y reintentos, sin GPU ni red
 ```
 
-Los tests se lanzan desde la raíz con `python -m pytest` (91 tests, menos de un segundo). No necesitan el servidor: sustituyen Ollama por un servidor falso (`tests/servidor_falso.py`).
+Los tests se lanzan desde la raíz con `python -m pytest` (103 tests, menos de un segundo). No necesitan el servidor: sustituyen Ollama por un servidor falso (`tests/servidor_falso.py`).
 
 ## 10. Equipo
 
@@ -242,4 +257,4 @@ Los tests se lanzan desde la raíz con `python -m pytest` (91 tests, menos de un
 
 ---
 
-*Documento vivo — última revisión: Semana 2.*
+*Documento vivo — última revisión: Semana 4 (6/10/2026).*
