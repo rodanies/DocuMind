@@ -110,6 +110,12 @@ python src/batch_runner.py data/demo/tickets --salida output/demo
 
 En la carpeta de salida se escribe un `<ticket>.json` por cada ticket procesado: `ok` (JSON válido, también si hizo falta un reintento o la reparación) o `degradado` (válido, pero con un aviso de calidad o con la salida truncada), un `descartados.json` con la etapa, el motivo y la respuesta del modelo de los tickets que no se pudieron procesar, y un `resumen_lote.json` con los contadores del lote. El programa termina con código 0 si todo el lote se procesó, aunque haya descartes.
 
+Con el lote procesado, el informe legible se genera a partir de la carpeta de salida:
+
+```bash
+python src/informe.py output/demo
+```
+
 El resultado se guarda por el nombre del fichero sin extensión: `ticket_01.txt` y `ticket_01.pdf` darían el mismo `ticket_01.json`. No pongas dos ficheros con el mismo nombre base en la carpeta.
 
 *Aviso conocido:* el modelo local no suele asignar `prioridad: media`; tiende a subirla a `alta` (ver sección 8). Es una limitación medida, no un fallo de instalación.
