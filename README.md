@@ -55,7 +55,7 @@ Ejemplo (ticket `data/demo/tickets/demo_03.pdf`, ground truth en `data/demo/grou
 ```
 ## 4. Instalación
 
-Requisitos: **Python 3.13** (probado con 3.13.13), acceso al servidor Ollama del proyecto (ver sección 7) y `git`. No hace falta GPU en la máquina cliente: la inferencia ocurre en el servidor.
+Requisitos: **Python 3.13** (probado con 3.13.13 y 3.13.16), acceso al servidor Ollama del proyecto (ver sección 7) y `git`. No hace falta GPU en la máquina cliente: la inferencia ocurre en el servidor.
 
 ```bash
 git clone https://github.com/rodanies/DocuMind.git
@@ -71,11 +71,11 @@ Dependencias (`requirements.txt`): `pdfplumber` y `pdfminer.six` (lectura de PDF
 El cliente necesita saber a qué servidor y con qué modelo hablar. Se indica con dos variables de entorno; sin ellas el programa se detiene con un `ConfigError`:
 
 ```bash
-export DOCUMIND_OLLAMA_URL=http://<host-tailscale>:11434
+export DOCUMIND_OLLAMA_URL=http://<host>:11434
 export DOCUMIND_MODEL=qwen2.5:14b-instruct-q4_K_M
 ```
 
-`<host-tailscale>` es el nombre del servidor principal dentro de la red Tailscale del equipo (hay que tener Tailscale conectado). El puerto 11434 nunca está expuesto a internet.
+`<host>` es la dirección del servidor Ollama, que tiene que ser alcanzable desde el cliente, en LAN o por VPN. El equipo usa Tailscale para trabajar en remoto (sección 7). El puerto 11434 no debe exponerse a internet, porque Ollama no tiene autenticación.
 
 **Comprobación.** Los tests no usan servidor ni red, así que sirven para saber si la instalación es correcta:
 

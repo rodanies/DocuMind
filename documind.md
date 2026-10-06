@@ -223,6 +223,8 @@ Medición en el nodo AMD con el protocolo del runbook (§7), con el código cong
 **Evidencia de `ticket_09` y lote completo.** El reintento no corregía el 09: con su respuesta anterior en la conversación, el modelo la repetía carácter a carácter (anclaje), aunque el feedback le citara los dos trozos mal unidos. Desde `f0d3983`, el reintento ya no incluye la respuesta anterior y el feedback dice que el asunto y el cuerpo son partes separadas del ticket. El lote de 30 del 4/10 (`batch_runner.py`, en la misma ventana) da 30/30 `ok`, sin `degradado` ni descartes. Se reintentaron 2 tickets (el 09 y el 23) y se recuperaron los dos. El tiempo medio fue de 2,73 s por ticket, con la huella `aa21a8c0ad16`. El benchmark sigue en 29/30 de evidencia literal porque mide solo la primera llamada.
 
 Corridas: `benchmarks/results_qwen2.5_14b-instruct-q4_K_M_amd_extraccion_v1*_20261004-*.json` (se comparan con `--comparar`) y `output/lote/`.
+
+**Máquina limpia (6/10).** Se siguió solo el README en el Mac de Daniel, con un venv nuevo en Python 3.13.16 y sin cachés ni variables de entorno previas. Los 13 paquetes de `requirements.txt` se instalaron con la versión exacta. Un clon nuevo desde GitHub (`9b897c0`) pasa los 103 tests. Sobre los tickets de la demo, el lote da 6/6 `ok` (PDF incluido) e `informe.py` genera el informe. Lo único que el README no puede dar es la dirección del servidor, que depende de la red de cada uno; se aclaró que basta con que sea alcanzable desde el cliente. Linux y Windows están cubiertos por los entornos de desarrollo de Ángela y de Antonio.
  
 ---
  
