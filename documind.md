@@ -167,7 +167,7 @@ Huellas del prompt montado: `f687d56823d0`, `85c9ff408a4a` y `aa21a8c0ad16`. Cor
 
 - **El esquema v1 arregla la evidencia de `ticket_01` y `ticket_19`.** La de `ticket_20` salía bien también con el esquema anterior en estas condiciones: su fallo de la Semana 2 dependía de las condiciones del lote, con el servidor compartido. `ticket_09` falla en las tres corridas, porque une el asunto con una subordinada del cuerpo. Queda para la Semana 4.
 - **La regla 6 del prompt v1 no cambia nada medible** respecto a la v0. Aun así la v1 pasa a producción: rinde igual y es la que se usó en la referencia de Claude, así que producción ejecuta lo que se ha medido.
-- **Coste en los enums.** Frente a la línea base hay 8 cambios. En todos, la base acertaba y el esquema nuevo falla, y siempre hacia más gravedad: `neutro` pasa a `frustrado` en 4 tickets y `media` a `alta` en 2. Con una sola corrida por configuración no se puede distinguir de la sensibilidad del modelo a cualquier cambio de prompt. En la Semana 4 se repetirán las corridas.
+- **Coste en los enums.** Frente a la línea base, con el prompt v1, hay 7 cambios contando los dos modos *(corregido en la Semana 4: aquí ponía 8)*. En todos, la base acertaba y el esquema nuevo falla, y siempre hacia más gravedad: `neutro` pasa a `frustrado` 4 veces (tickets 01, 05 y 18) y `media` a `alta` 3 veces (tickets 21 y 28). Con una sola corrida por configuración no se puede distinguir de la sensibilidad del modelo a cualquier cambio de prompt. *Medido en la Semana 4: es sobre todo esa sensibilidad (ver "Semana 4: medición del 4/10").*
 - **Decisión: se mantiene el esquema v1.** Que la evidencia sea literal se comprueba de forma mecánica contra el ticket, así que un fallo ahí es un defecto del pipeline. Los enums dependen del criterio del modelo, y eso es lo que se compara con Claude, que recibe el mismo esquema. La comparación sigue siendo justa.
 
 La comparativa con Claude está en el README, sección 8.
@@ -199,6 +199,30 @@ El criterio ya está escrito en el esquema: "media: existe una alternativa". El 
 Con el ground truth revisado, la v2 queda por debajo de la v1, así que la decisión se confirma. Con la v1, la comparativa con Claude sigue siendo válida sin repetir su referencia.
 
 **Lectura para el usuario del sistema:** en el modelo local, `alta` agrupa lo que el ground truth separa en `alta` y `media`. Los tickets `baja` y `critica` del ground truth los acierta todos (11/11 y 1/1), aunque una `baja` predicha puede ser una `media` (`ticket_29`). En `ticket_20` ("antes de fin de mes") los dos modelos dicen `alta`; el ground truth, revisado el 2/10, se mantiene en `media`.
+
+### 🔁 Semana 4: medición del 4/10 (sensibilidad al prompt y lote completo)
+
+Medición en el nodo AMD con el protocolo del runbook (§7), con el código congelado en `main` (`5d40a55`) y el ground truth revisado el 2/10.
+
+**La salida es reproducible.** La v1 se volvió a ejecutar y sus 60 salidas (30 tickets × 2 modos) salieron idénticas carácter a carácter a las del 28/9: misma huella, mismo esquema, mismo digest del modelo y Ollama 0.34.1.
+
+**Sensibilidad al prompt.** Como repetir una corrida no mide nada, se midieron tres variantes neutras de la v1. Cada una cambia una sola cosa: la regla de `prioridad` y `sentimiento` al final, viñetas en vez de números, o el mismo contenido con otras palabras (`prompts/extraccion_v1_*.txt`).
+
+| Modo forzado, 30 tickets | Huella | `categoria` | `prioridad` | `sentimiento` | Evidencia literal |
+|---|---|---|---|---|---|
+| v1 (producción) | `aa21a8c0ad16` | 93,3 % | 76,7 % | 80,0 % | 29/30 |
+| Orden | `33ff44442fb0` | 93,3 % | 83,3 % | 80,0 % | 28/30 |
+| Formato | `d78121a4fc2b` | 93,3 % | 76,7 % | 80,0 % | 29/30 |
+| Paráfrasis | `d67081e114fb` | 93,3 % | 80,0 % | 76,7 % | 29/30 |
+
+- **`categoria` no cambia en ningún ticket.** En `prioridad` cambian el 21 (con la variante de orden) y el 28 (con orden y paráfrasis), los dos hacia `media`, como dice el GT. En `sentimiento` cambian el 05, el 18 y el 19, en las dos direcciones. En modo libre se mueven los mismos tickets, salvo el 21.
+- **Respuesta a la pregunta de la Semana 3.** Los cambios del esquema S3 frente a la base de la Semana 2 tocaron 5 tickets: 01, 05 y 18 en `sentimiento`, y 21 y 28 en `prioridad`. Cuatro de los cinco (05, 18, 21 y 28) se mueven también con un prompt neutro. El coste que se atribuyó al esquema es, sobre todo, la sensibilidad del modelo en tickets límite, no un efecto propio del esquema. Que entonces fuera siempre hacia más gravedad no se puede separar del azar con 7 cambios; con las variantes neutras, `prioridad` se movió en sentido contrario.
+- **Una diferencia de 1 o 2 tickets entre configuraciones no es una señal.** La distancia con Claude en `prioridad` sí lo es: se mantiene en 3 a 5 tickets con las cuatro versiones y en los dos modos.
+- **No se adopta la variante de orden** aunque saque más en `prioridad`: elegirla por su resultado en el mismo conjunto con el que se evalúa sería ajustar el prompt a estos 30 tickets.
+
+**Evidencia de `ticket_09` y lote completo.** El reintento no corregía el 09: con su respuesta anterior en la conversación, el modelo la repetía carácter a carácter (anclaje), aunque el feedback le citara los dos trozos mal unidos. Desde `f0d3983`, el reintento ya no incluye la respuesta anterior y el feedback dice que el asunto y el cuerpo son partes separadas del ticket. El lote de 30 del 4/10 (`batch_runner.py`, en la misma ventana) da 30/30 `ok`, sin `degradado` ni descartes. Se reintentaron 2 tickets (el 09 y el 23) y se recuperaron los dos. El tiempo medio fue de 2,73 s por ticket, con la huella `aa21a8c0ad16`. El benchmark sigue en 29/30 de evidencia literal porque mide solo la primera llamada.
+
+Corridas: `benchmarks/results_qwen2.5_14b-instruct-q4_K_M_amd_extraccion_v1*_20261004-*.json` (se comparan con `--comparar`) y `output/lote/`.
  
 ---
  
@@ -323,7 +347,9 @@ Y un añadido propio de esta versión: **no escondáis la degradación del model
 
 **Decisiones cerradas en la Semana 2:** `num_ctx = 4096`, el mismo valor en el cliente y en el benchmark. El prompt más largo ocupa 1630 tokens y la salida ronda los 200; con `num_predict = 1024` el techo son ~2650 tokens. La razón es que no hace falta más, no la VRAM: subir a 8192 duplicaría el KV cache (de 2,25 a 4,50 GiB con los tres slots de `OLLAMA_NUM_PARALLEL=3`), que aún cabría en la 7900XTX. Se reabre si algún ticket del dataset ampliado se acerca a los 3000 tokens de prompt. **Re-verificado con los 30 tickets:** el más largo sigue siendo `ticket_03` (612 caracteres; ninguno de los 20 nuevos lo supera), que ocupa 1630 tokens de prompt, y el lote completo se procesó sin que saltara la guarda de truncado. No se reabre. **Actualización (Semana 4):** con el esquema de la Semana 3, más largo en sus descripciones, el mismo ticket ocupa 1678 tokens (benchmarks del 28/9 y del 4/10) y el techo sube a ~2700. La decisión no cambia.
 
-**Decisiones aún abiertas:** campos exactos del esquema (hay una versión en `documind_schema.json`, con ground truth de 10 tickets validado contra ella) y tamaño de la muestra para la comparativa.
+**Decisiones cerradas en las Semanas 3 y 4:** esquema v1 de siete campos (`documind_schema.json`, `schema_sha` `c3cd0cd06e9b`), prompt v1 en producción (huella `aa21a8c0ad16`), muestra de 30 tickets con ground truth revisado (el 2/10 en los tickets 13 y 27) y sin esquema v2 para `prioridad: media`.
+
+**Decisiones aún abiertas:** ninguna para el hito de la Semana 4.
  
 ---
  
