@@ -215,7 +215,16 @@ Consecuencias prácticas:
 - **Las condiciones no son iguales.** Claude corrió en una app con sus propias instrucciones de sistema, en una sola corrida y sin control de temperatura, mientras que el modelo local es determinista.
 - **La muestra es pequeña.** Con 30 tickets, un ticket son 3,3 puntos porcentuales, así que diferencias de uno o dos tickets en un campo no son concluyentes. Las de `prioridad` (5 tickets) y la media de texto libre (unas 9 notas de 90) sí se sostienen.
 
-**Lo que no se midió.** El lote de 30 tickets a través del pipeline completo (reintentos, reparaciones y descartes por etapa) no se pasó en la ventana de medición del 28/9. Queda para la Semana 4. El último lote procesado es el de la Semana 2 (27 `ok`, 3 `degradado`, 0 descartados), con el esquema y el prompt anteriores.
+**Lote completo por el pipeline (4/10/2026).** Los 30 tickets pasaron por `batch_runner.py` (lectura, modelo, reintento, validación pydantic) en la ventana de medición, con el servidor en exclusiva y `main` en `5d40a55`. Prompt v1, huella `aa21a8c0ad16`: la misma del benchmark y de la referencia de Claude. Resultado (`output/lote/resumen_lote.json`):
+
+- 30 `ok`, 0 `degradado`, 0 descartados.
+- 2 tickets reintentados (`ticket_09` y `ticket_23`), y los dos se recuperaron.
+- Tiempo medio por ticket: 2,73 s, con reintentos incluidos (máx. 5,24 s). Lote completo: 81,9 s.
+- Los 28 tickets que salieron bien a la primera tardaron 2,6 s de media. Esa cifra no es comparable con los 2,48 s del benchmark: aquella es la media de una sola llamada sobre los 30 tickets, y esta es la de los 28 que no necesitaron reintento.
+
+`ok` significa JSON válido, conforme al esquema y sin avisos de calidad. No significa que el contenido sea correcto: en `prioridad` el lote da 17 `alta`, 12 `baja`, 1 `critica` y ninguna `media`, que es la limitación conocida de arriba.
+
+**Lo que no se midió:** la precisión de este lote contra el ground truth no se recalculó. Las cifras de precisión de la tabla son las del benchmark del 28/9, con el mismo prompt y el mismo esquema.
 
 El refinado del esquema de esta semana y su efecto medido están en `documind.md`, "Semana 3: esquema v1 y medición oficial".
 
