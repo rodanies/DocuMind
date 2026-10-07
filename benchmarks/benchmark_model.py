@@ -137,15 +137,22 @@ def normalizar_host(valor: str) -> str:
     ("100.x.y.z:11434", como lo acepta el CLI de Ollama) o copiando la
     dirección de escucha del servidor ("0.0.0.0:11434"). requests necesita
     esquema, y 0.0.0.0 significa "escucha en todas las interfaces": es una
-    dirección válida para escuchar pero no para conectarse a ella.
+    dirección válida para escuchar pero no para conectarse a ella. Lo mismo
+    vale para "::" en IPv6, que pasa a ::1. Una dirección IPv6 va entre
+    corchetes en la URL; sin ellos, el puerto se confundiría con su último
+    grupo.
     """
     v = valor.strip().rstrip("/")
     if "://" not in v:
         v = "http://" + v
     u = urlparse(v)
     host = u.hostname or "localhost"
-    if host in ("0.0.0.0", "::"):
+    if host == "0.0.0.0":
         host = "127.0.0.1"
+    if host == "::":
+        host = "::1"
+    if ":" in host:  # urlparse().hostname devuelve IPv6 sin corchetes
+        host = f"[{host}]"
     return f"{u.scheme}://{host}:{u.port or 11434}"
 
 
@@ -835,5 +842,5 @@ if __name__ == "__main__":
             )
         except requests.ConnectionError as e:
             raise SystemExit(
-                f"No se pudo conectar con {host}: ¿Tailscale activo? ¿servicio levantado?\n{e}"
+                f"No se pudo conectar con {host}: ¿servidor alcanzable desde esta máquina? ¿servicio levantado?\n{e}"
             )
