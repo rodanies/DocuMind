@@ -1,0 +1,24 @@
+{
+  "ticket": "demo_02.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "La impresora multifunción de la planta 2 imprime con una raya vertical negra en el lado derecho, pese a haber cambiado el tóner y limpiado el cristal. Se solicita revisión esta semana.",
+    "categoria": "hardware",
+    "prioridad": "media",
+    "producto": "impresora multifunción",
+    "accion": "revisar la impresora multifunción en la planta 2",
+    "sentimiento": "neutro",
+    "meta": {
+      "evidencia": "La impresora multifunción de la planta 2 (la de recepción) imprime todos los documentos con una raya vertical negra en el lado derecho. Ya he cambiado el tóner y he limpiado el cristal, pero sigue igual.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.99
+}

@@ -1,0 +1,24 @@
+{
+  "ticket": "demo_04.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El usuario reporta un cargo duplicado en su factura de septiembre por el plan Profesional, solicitando su devolución. No hay prisa para resolverlo.",
+    "categoria": "facturacion",
+    "prioridad": "baja",
+    "producto": "factura",
+    "accion": "revisar los cargos duplicados en la factura de septiembre",
+    "sentimiento": "neutro",
+    "meta": {
+      "evidencia": "Al revisar la factura de septiembre veo que el plan Profesional aparece cobrado dos veces, el día 3 y el día 5, por 49 € cada vez.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.68
+}

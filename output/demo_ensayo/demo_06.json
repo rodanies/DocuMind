@@ -1,0 +1,24 @@
+{
+  "ticket": "demo_06.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "Las reuniones creadas en TaskFlow tardan hasta cuatro horas en sincronizarse con el calendario de Outlook, afectando la planificación de reuniones. El usuario solicita una revisión del problema.",
+    "categoria": "software",
+    "prioridad": "media",
+    "producto": "sincronización calendario",
+    "accion": "investigar la causa del retraso en la sincronización de eventos entre TaskFlow y Outlook",
+    "sentimiento": "frustrado",
+    "meta": {
+      "evidencia": "Las reuniones que creo en TaskFlow tardan entre tres y cuatro horas en aparecer en mi calendario de Outlook.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.55
+}

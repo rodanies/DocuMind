@@ -1,0 +1,24 @@
+{
+  "ticket": "demo_05.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El usuario pregunta sobre la adición de licencias sueltas a mitad de mes en el plan Equipo y cómo calcular el importe del primer mes.",
+    "categoria": "facturacion",
+    "prioridad": "baja",
+    "producto": "plan Equipo",
+    "accion": "explicar el proceso de adición de licencias sueltas y el cálculo del importe del primer mes",
+    "sentimiento": "neutro",
+    "meta": {
+      "evidencia": "Tenemos el plan Equipo con 5 licencias y vamos a incorporar a dos personas nuevas el mes que viene. ¿Se pueden añadir licencias sueltas a mitad de mes o hay que cambiar de plan? ¿Y cómo se calcula el importe de ese primer mes?",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.95
+}

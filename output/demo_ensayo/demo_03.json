@@ -1,0 +1,24 @@
+{
+  "ticket": "demo_03.pdf",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "El terminal de pago de la tienda de Valencia rechaza pagos con tarjeta desde hace veinte minutos, causando una pérdida de ventas inmediata.",
+    "categoria": "hardware",
+    "prioridad": "critica",
+    "producto": "TPV",
+    "accion": "investigar el estado de la conexión del TPV en la tienda de Valencia",
+    "sentimiento": "frustrado",
+    "meta": {
+      "evidencia": "Desde hace veinte minutos el TPV de la tienda de Valencia rechaza todos los pagos con tarjeta con el error \"Terminal no disponible\". Solo podemos cobrar en efectivo y tenemos clientes esperando y marchándose.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 2.76
+}

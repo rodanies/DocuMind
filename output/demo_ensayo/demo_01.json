@@ -1,0 +1,24 @@
+{
+  "ticket": "demo_01.txt",
+  "resultado": "ok",
+  "avisos": [],
+  "datos": {
+    "resumen": "Marta Olivares no puede acceder al portal de facturas desde ayer por recibir un error de credenciales no válidas y no recibe correos de recuperación. Requiere acceso antes del viernes.",
+    "categoria": "acceso",
+    "prioridad": "alta",
+    "producto": "portal de facturas",
+    "accion": "revisar los intentos de acceso y los correos de recuperación de la cuenta de Marta Olivares",
+    "sentimiento": "frustrado",
+    "meta": {
+      "evidencia": "Desde ayer por la tarde el portal de facturas me dice \"credenciales no válidas\" aunque estoy seguro de que la contraseña es correcta. He probado a restablecerla dos veces, pero el correo de recuperación no me llega ni a la bandeja de spam.",
+      "omitidos": []
+    }
+  },
+  "modelo": "qwen2.5:14b-instruct-q4_K_M",
+  "url": "http://ollama-amd.hydra-betta.ts.net:11434",
+  "prompt": "extraccion_v1.txt",
+  "prompt_sha": "aa21a8c0ad16",
+  "n_intentos": 1,
+  "reparacion": null,
+  "tiempo_s": 5.71
+}
