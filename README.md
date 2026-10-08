@@ -151,7 +151,7 @@ Cifras completas y sesgos en la sección 8. Lo esencial:
 | `sentimiento` | 80,0 % | 100 % |
 | Evidencia literal | 29/30 | 30/30 |
 
-- **La única diferencia sólida es `prioridad`.** Con tres variantes neutras del prompt, los enums del modelo local se mueven 1 o 2 tickets, pero la distancia con Claude en `prioridad` se mantiene en al menos 3 tickets en todas. Con el prompt de producción, el modelo no devuelve `media` en ninguno de los 7 tickets que la tienen, y en un sondeo una descripción más estricta de `media` no lo corrigió.
+- **La única diferencia sólida es `prioridad`.** Con tres variantes neutras del prompt, el modelo local cambia hasta 2 tickets en `prioridad` y hasta 3 en `sentimiento`; la distancia con Claude en `prioridad` supera ese margen, con al menos 3 tickets en todas las versiones. Con el prompt de producción, el modelo no devuelve `media` en ninguno de los 7 tickets que la tienen, y en un sondeo una descripción más estricta de `media` no lo corrigió.
 - **La ventaja de Claude es una cota superior:** el ground truth partió de un borrador suyo.
 - **Consecuencia práctica:** en una cola de soporte, una `alta` del modelo local puede ser una `media`. Los tickets `baja` y `critica` del dataset se aciertan todos (11/11 y 1/1), aunque una `baja` del modelo también puede ser una `media` (`ticket_29`).
 
@@ -225,7 +225,7 @@ Consecuencias prácticas:
 | Paráfrasis: el mismo contenido con otras palabras | `d67081e114fb` | 93,3 % | 80,0 % | 76,7 % | 29/30 |
 
 - **`categoria` no cambia en ningún ticket.** `prioridad` cambia en 2: el 21 pasa a `media` con la variante de orden, y el 28 con las de orden y paráfrasis, como dice el GT y `sentimiento` en 3 (el 05, el 18 y el 19, en las dos direcciones). Son siempre los mismos tickets límite. Los tres de `sentimiento` ya cambiaban entre los prompts v0 y v1 el 28/9.
-- **Una diferencia de 1 o 2 tickets entre configuraciones está dentro de lo que mueve un prompt neutro**, y no es una señal. En cambio, la distancia con Claude en `prioridad` se mantiene en al menos 3 tickets con las cuatro versiones (de 3 a 5, también en modo libre).
+- **Lo que mueve un prompt neutro no es una señal:** hasta 2 tickets en `prioridad` y hasta 3 en `sentimiento` (la paráfrasis, en modo forzado). En cambio, la distancia con Claude en `prioridad` supera ese margen: al menos 3 tickets con las cuatro versiones (de 3 a 5, también en modo libre).
 - **No se adopta la variante de orden** aunque saque más en `prioridad`. Elegir un prompt por su resultado en el mismo conjunto con el que se evalúa sería ajustarlo a estos 30 tickets.
 
 Corridas: `benchmarks/results_qwen2.5_14b-instruct-q4_K_M_amd_extraccion_v1*_20261004-*.json`. Para compararlas: `python benchmarks/benchmark_model.py --comparar <corridas>`.
