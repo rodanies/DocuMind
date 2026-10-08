@@ -45,7 +45,7 @@ Después se abre `output/demo/` y se enseña:
 
 1. `demo_03.pdf` → su JSON. Es el ticket que entra como PDF: se ve el PDF y el JSON al lado. Ticket urgente (TPV caído); en el ground truth es `critica`.
 2. `demo_05.json` → una pregunta sin urgencia (licencias e importes del plan); en el ground truth es `consulta` · `baja`. **Mensaje:** «distingue una urgencia (`demo_03`) de una pregunta sin urgencia (`demo_05`)», es decir, el contraste está en `prioridad`. Si en el ensayo `demo_05` sale con otra categoría (por ejemplo `facturacion` en lugar de `consulta`), contarlo con naturalidad: pregunta por licencias e importes, así que es una confusión razonable; no se enseña como «distingue pregunta de incidencia». En el ensayo del 7/10 salió `facturacion`, así que se usa el contraste en `prioridad`.
-3. `informe.md` → lo que se entrega: contadores del lote, prioridad por categoría, degradados, descartados y una tabla por ticket.
+3. `informe.md` → lo que se entrega: contadores del lote, prioridad por categoría, degradados, descartados y una tabla por ticket. Se abre ya desplazado hasta «Resumen del lote»: la cabecera lleva la dirección del servidor, que no se proyecta (tampoco en capturas).
 
 Mostrar siempre el campo `meta.evidencia`: el fragmento literal del ticket que justifica la extracción. Es lo que permite comprobar que no se inventa nada.
 
@@ -78,7 +78,7 @@ Decir siempre, junto a la tabla:
 
 - El ground truth partió de un borrador de Claude, revisado a mano: la ventaja de Claude es una **cota superior**.
 - Claude corrió en Claude Desktop, una sola vez, sin control de temperatura; el local es determinista.
-- 30 tickets: un ticket son 3,3 puntos porcentuales. Lo sólido es `prioridad` (5 tickets de diferencia): en tres variantes neutras del prompt los enums se mueven 1-2 tickets y la diferencia con Claude (≥3 tickets) se mantiene en todas.
+- 30 tickets: un ticket son 3,3 puntos porcentuales. Lo sólido es `prioridad` (5 tickets de diferencia): en tres variantes neutras del prompt, `prioridad` se mueve hasta 2 tickets y `sentimiento` hasta 3, y la diferencia con Claude en `prioridad` (≥3 tickets) se mantiene en todas.
 
 ## Antes de la demo (lista de comprobación)
 
