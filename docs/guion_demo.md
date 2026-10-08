@@ -1,6 +1,6 @@
 # Guion de la demo — DocuMind (≈ 10 min)
 
-Demo en directo ante 4i, **miércoles 7/10** (hito, presencial). El mismo guion sirve para la presentación final del **miércoles 14/10**. **Borrador de Antonio (rol C): el reparto de quién habla es una propuesta, hay que acordarlo entre los tres.** Las celdas marcadas «(rellenar tras el ensayo)» se completan con lo que salga de verdad en el ensayo del martes 6, no antes. **Ensayo y demo con el servidor en exclusiva (`NUM_PARALLEL=1`): la salida es determinista y el directo repite el ensayo. Aun así no se promete ningún valor concreto de los enums: se enseña lo que salga en el ensayo.**
+Demo en directo ante 4i, **miércoles 7/10** (hito, presencial). El mismo guion sirve para la presentación final del **miércoles 14/10**. **Borrador de Antonio (rol C): el reparto de quién habla es una propuesta, hay que acordarlo entre los tres.** Las salidas que se citan son las del ensayo del 7/10 (`output/demo_ensayo/`). **Ensayo y demo con el servidor en exclusiva (`NUM_PARALLEL=1`): la salida es determinista y el directo repite el ensayo. Aun así no se promete ningún valor concreto de los enums: se enseña lo que salga en el ensayo.**
 
 ## Idea que queremos que se lleven
 
@@ -22,17 +22,30 @@ Demo en directo ante 4i, **miércoles 7/10** (hito, presencial). El mismo guion 
 
 ## Demo en directo (2:30–5:30)
 
-Comando (ya con el venv activo y las variables `DOCUMIND_OLLAMA_URL` y `DOCUMIND_MODEL` exportadas):
+Comandos (ya con el venv activo y las variables `DOCUMIND_OLLAMA_URL` y `DOCUMIND_MODEL` exportadas). **Justo antes de lanzar, se descarga el modelo:** con el servidor en exclusiva y el modelo recién cargado, el directo sale idéntico al ensayo, carácter a carácter (comprobado el 7/10: 6/6 salidas iguales). Si se lanza con el modelo ya cargado, cambia el texto de `accion` del primer ticket; los enums no.
 
 ```bash
+curl http://<host>:11434/api/generate -d '{"model": "qwen2.5:14b-instruct-q4_K_M", "keep_alive": 0}'
 python src/batch_runner.py data/demo/tickets --salida output/demo
+python src/informe.py output/demo
 ```
 
-Son 6 tickets a ~2,5 s cada uno: caben en directo, unos 15 s. Después se abre `output/demo/` y se enseña:
+Son 6 tickets, unos 20 s el lote (el primero tarda más porque incluye la carga del modelo). Salida del ensayo del 7/10, que es la que debe repetirse:
+
+| Ticket | `categoria` | `prioridad` | `sentimiento` | Frente al ground truth |
+| --- | --- | --- | --- | --- |
+| `demo_01` | `acceso` | `alta` | `frustrado` | GT `media` y `neutro` |
+| `demo_02` | `hardware` | `media` | `neutro` | GT `baja` |
+| `demo_03` (PDF) | `hardware` | `critica` | `frustrado` | ✓ |
+| `demo_04` | `facturacion` | `baja` | `neutro` | GT `media` |
+| `demo_05` | `facturacion` | `baja` | `neutro` | GT `consulta` |
+| `demo_06` | `software` | `media` | `frustrado` | GT `conexion`; `media` ✓ |
+
+Después se abre `output/demo/` y se enseña:
 
 1. `demo_03.pdf` → su JSON. Es el ticket que entra como PDF: se ve el PDF y el JSON al lado. Ticket urgente (TPV caído); en el ground truth es `critica`.
-2. `demo_05.json` → una pregunta sin urgencia (licencias e importes del plan); en el ground truth es `consulta` · `baja`. **Mensaje:** «distingue una urgencia (`demo_03`) de una pregunta sin urgencia (`demo_05`)», es decir, el contraste está en `prioridad`. Si en el ensayo `demo_05` sale con otra categoría (por ejemplo `facturacion` en lugar de `consulta`), contarlo con naturalidad: pregunta por licencias e importes, así que es una confusión razonable; no se enseña como «distingue pregunta de incidencia». Qué versión se usa se decide tras el ensayo del martes 6.
-3. `resumen_lote.json` → contadores del lote (cuántos `ok`, `degradado`, descartados).
+2. `demo_05.json` → una pregunta sin urgencia (licencias e importes del plan); en el ground truth es `consulta` · `baja`. **Mensaje:** «distingue una urgencia (`demo_03`) de una pregunta sin urgencia (`demo_05`)», es decir, el contraste está en `prioridad`. Si en el ensayo `demo_05` sale con otra categoría (por ejemplo `facturacion` en lugar de `consulta`), contarlo con naturalidad: pregunta por licencias e importes, así que es una confusión razonable; no se enseña como «distingue pregunta de incidencia». En el ensayo del 7/10 salió `facturacion`, así que se usa el contraste en `prioridad`.
+3. `informe.md` → lo que se entrega: contadores del lote, prioridad por categoría, degradados, descartados y una tabla por ticket.
 
 Mostrar siempre el campo `meta.evidencia`: el fragmento literal del ticket que justifica la extracción. Es lo que permite comprobar que no se inventa nada.
 
@@ -42,9 +55,9 @@ Los tickets `demo_01`, `demo_04` y `demo_06` tienen `prioridad: media` en el gro
 
 | Ticket | Ground truth | Salida del modelo local |
 | --- | --- | --- |
-| `demo_01` | `media` | (rellenar tras el ensayo) |
-| `demo_04` | `media` | (rellenar tras el ensayo) |
-| `demo_06` | `media` | (rellenar tras el ensayo) |
+| `demo_01` | `media` | `alta` |
+| `demo_04` | `media` | `baja` |
+| `demo_06` | `media` | `media` ✓ |
 
 Qué decir: «en los 30 tickets falla de forma sistemática, y esto importa porque `media` es el nivel que ordena una cola de soporte. En un sondeo con una descripción más estricta de `media` no mejora (22/30 frente a 23/30 con el ground truth revisado): el modelo no aplica un criterio que ya está escrito». Si en el ensayo acierta alguno, decirlo igual y recordar que con 3 tickets no se concluye nada.
 
@@ -72,7 +85,9 @@ Decir siempre, junto a la tabla:
 - [ ] Servidor AMD en exclusiva y Tailscale conectado en el portátil de la demo.
 - [ ] Venv activado, variables `DOCUMIND_OLLAMA_URL` y `DOCUMIND_MODEL` exportadas (probar con un solo ticket).
 - [ ] `python -m pytest` en verde.
-- [ ] Ensayo completo con cronómetro el **martes 6**, y **guardar la salida del ensayo** en `output/demo_ensayo/` (para el plan B). Rellenar la tabla de `media` y decidir la versión del ejemplo de `demo_05` con esa salida.
+- [x] Ensayo completo y salida guardada en `output/demo_ensayo/` (para el plan B), con su `informe.md`. Hecho el 7/10; la tabla de `media` y el ejemplo de `demo_05` salen de ahí.
+- [ ] Descargar el modelo justo antes de lanzar el lote (ver «Demo en directo»).
+- [ ] Al terminar, devolver el servidor a `NUM_PARALLEL=3` y avisar al grupo.
 - [ ] Terminal con letra grande, un solo comando preparado para pegar.
 - [ ] Este guion impreso o en el móvil.
 
