@@ -260,7 +260,7 @@ documind/
 └── tests/          # Tests de reparación y reintentos, sin GPU ni red
 ```
 
-Los tests se lanzan desde la raíz con `python -m pytest` (103 tests, menos de un segundo). No necesitan el servidor: sustituyen Ollama por un servidor falso (`tests/servidor_falso.py`).
+Los tests se lanzan desde la raíz con `python -m pytest` (110 tests, menos de un segundo). No necesitan el servidor: sustituyen Ollama por un servidor falso (`tests/servidor_falso.py`).
 
 ## 10. Equipo
 
