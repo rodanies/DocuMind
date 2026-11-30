@@ -4,11 +4,19 @@ Pipeline de NLP que extrae información estructurada de tickets de soporte técn
 
 Proyecto FullStack · Empresa colaboradora: 4i Intelligent Insights.
 
+> **Estado: proyecto cerrado (noviembre 2026).** Proyecto de fin de curso, mentorizado y desarrollado en equipo con la colaboración de 4i Intelligent Insights. Sin mantenimiento activo.
+>
+> **Reproducirlo:** el servidor Ollama del proyecto ya no está disponible. Instala [Ollama](https://ollama.com), ejecuta `ollama pull qwen2.5:14b-instruct-q4_K_M` y apunta `DOCUMIND_OLLAMA_URL` a tu instancia (`http://localhost:11434`). Los tests (`python -m pytest`) no necesitan servidor.
+>
+> **Licencia:** MIT (ver [`LICENSE`](LICENSE)). El modelo Qwen2.5-14B-Instruct se distribuye con su propia licencia (Apache-2.0).
+
 ---
 
 ## 1. Qué hace
 
 Recibe tickets de soporte técnico sin estructurar (`.txt`, `.pdf`) desde una carpeta y devuelve, por cada uno, un JSON validado según el esquema del proyecto más un informe legible (Markdown). No es una web ni una API REST: el motor de razonamiento es el LLM.
+
+Todos los tickets del repositorio (`data/`) son **sintéticos**: se redactaron para el proyecto y no contienen datos reales de clientes ni de la empresa colaboradora.
 
 ## 2. Arquitectura
 
@@ -55,7 +63,7 @@ Ejemplo (ticket `data/demo/tickets/demo_03.pdf`, ground truth en `data/demo/grou
 ```
 ## 4. Instalación
 
-Requisitos: **Python 3.13** (probado con 3.13.13 y 3.13.16), acceso al servidor Ollama del proyecto (ver sección 7) y `git`. No hace falta GPU en la máquina cliente: la inferencia ocurre en el servidor.
+Requisitos: **Python 3.13** (probado con 3.13.13 y 3.13.16), `git` y un servidor Ollama alcanzable con el modelo descargado. El servidor original del proyecto ya no está disponible; la forma más sencilla de reproducirlo es una instancia propia (ver más abajo). Para ejecutar el pipeline no hace falta GPU en la máquina cliente si el servidor está en otra máquina; en local, ten en cuenta que el modelo de 14B cuantizado necesita unos 10-12 GB de memoria.
 
 ```bash
 git clone https://github.com/rodanies/DocuMind.git
@@ -75,7 +83,17 @@ export DOCUMIND_OLLAMA_URL=http://<host>:11434
 export DOCUMIND_MODEL=qwen2.5:14b-instruct-q4_K_M
 ```
 
-`<host>` es la dirección del servidor Ollama, que tiene que ser alcanzable desde el cliente, en LAN o por VPN. El equipo usa Tailscale para trabajar en remoto (sección 7). El puerto 11434 no debe exponerse a internet, porque Ollama no tiene autenticación.
+**Con Ollama en local:**
+
+```bash
+ollama pull qwen2.5:14b-instruct-q4_K_M
+export DOCUMIND_OLLAMA_URL=http://localhost:11434
+export DOCUMIND_MODEL=qwen2.5:14b-instruct-q4_K_M
+```
+
+`<host>` es la dirección del servidor Ollama, que tiene que ser alcanzable desde el cliente, en LAN o por VPN. El equipo usó Tailscale para trabajar en remoto (sección 7). El puerto 11434 no debe exponerse a internet, porque Ollama no tiene autenticación.
+
+Las métricas de este README se midieron en el hardware de la sección 2; en otro equipo los tiempos serán distintos y, por la sección 7, el texto libre puede variar.
 
 **Comprobación.** Los tests no usan servidor ni red, así que sirven para saber si la instalación es correcta:
 
@@ -161,8 +179,8 @@ El montaje completo del nodo principal (Ubuntu 26.04 + ROCm + Ollama + Tailscale
 
 Estado de verificación (Semana 1):
 
-- El servidor responde por Tailscale desde los equipos de Ángela y Antonio.
-- Ángela ha ejecutado el runbook, con lo que el procedimiento ya no depende solo de Daniel.
+- El servidor respondía por Tailscale desde los equipos de Ángela y Antonio.
+- Ángela ejecutó el runbook, con lo que el procedimiento no dependía solo de Daniel.
 
 `num_ctx` = **4096**, mismo valor en el cliente y en el benchmark (Semana 2). El prompt más largo medido ocupa 1678 tokens con el esquema actual y la salida ronda los 200, así que con `num_predict = 1024` el techo son ~2700 y sobra margen; la guarda `truncado_sospechoso` avisa si un ticket nuevo se acerca al límite, y ese ticket queda como `degradado`, no como bueno. Hace falta: con `num_ctx = 512` el modelo vio 258 de los 1630 tokens del prompt de entonces y aun así devolvió un JSON conforme al esquema. No se sube a 8192 porque no hace falta, no por VRAM: el KV cache pasaría de 2,25 a 4,50 GiB (el coste por token se paga tres veces, una por slot de `OLLAMA_NUM_PARALLEL=3`) y aun así cabría en los 24 GB. Medición en el runbook, §7.1.
 
@@ -254,7 +272,7 @@ El refinado del esquema de la Semana 3 y su efecto medido están en `documind.md
 ```text
 documind/
 ├── src/            # Código del pipeline
-├── data/           # Tickets de ejemplo + ground truth revisado a mano
+├── data/           # Tickets sintéticos + ground truth revisado a mano
 ├── benchmarks/     # Benchmark 14B vs 32B y decisión de modelo
 ├── docs/           # Guía de infraestructura
 └── tests/          # Tests de reparación y reintentos, sin GPU ni red
@@ -270,6 +288,10 @@ Los tests se lanzan desde la raíz con `python -m pytest` (110 tests, menos de u
 | B — Pipeline y datos | Ángela | Ingesta, orquestación del lote, validación, informe |
 | C — Prompts, pruebas y documentación | Antonio | Dataset, prompts, ground truth, casos de validación, README, demo |
 
+## 11. Licencia
+
+Código y documentación bajo licencia [MIT](LICENSE), © 2026 los autores del proyecto (sección 10). El modelo Qwen2.5-14B-Instruct no forma parte del repositorio y se rige por su propia licencia (Apache-2.0); las dependencias de `requirements.txt` conservan las suyas.
+
 ---
 
-*Documento vivo — última revisión: Semana 4 (6/10/2026).*
+*Proyecto cerrado — última revisión: 30/11/2026. El contenido técnico y las mediciones corresponden al estado de la Semana 4 (6/10/2026).*
